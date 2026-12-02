@@ -237,7 +237,6 @@ AI agents wrote this text, and the AI and Software Discussion at
 the end of the Introduction (page~\pageref{intro:ai}) and
 Appendix~\ref{ch:ai} describe how.
 \clearpage
-\clearpage
 \chapter*{A remark by Levent Alp\"oge}
 \begingroup
 \newcommand{\remarkdate}[1]{\textbf{#1}}
@@ -528,7 +527,11 @@ It also states that the method
 gives the generalized Riemann hypothesis and that the arguments are
 formalized in Lean without assumptions. The note contains a
 timeline of twenty steps. It gives no proof of the theorem. The
-argument is published only as the Lean archive.
+argument was published on 20 November 2026 as the Lean archive
+only. On 25 November 2026 L.~Sernau and collaborators published a
+shorter Lean proof of the same theorems \cite{Sernau2026}, in an
+edition of about $300{,}000$ lines and a compact edition of about
+$76{,}000$ lines. These notes follow the original archive.
 
 These notes explain that argument for professional mathematicians
 and graduate students. They state the main theorem, show how the
@@ -584,7 +587,8 @@ $q>(g+1)^4$ and $m=\sqrt q$ this gives
 one vanishing condition at each point, because $m$ is a power of
 the characteristic and the map $f\mapsto f^m$ is additive. In
 general the error is at most the sum of two terms, $(g+1)q/m$ from
-the vanishing conditions and $2gm$ from the linear algebra that
+the bound on pole orders that non-vanishing needs and $2gm$ from the
+linear algebra that
 produces the function (Proposition~\ref{prop:balancing}). The first
 term falls as $m$ grows and the second rises. They have the same
 order at $m\approx\sqrt q$, and no choice of the parameters gives
@@ -596,8 +600,8 @@ poles is the product formula. For a nonzero integer $\Delta$,
   \sum_p\ord_p(\Delta)\log p=\log|\Delta| .
 \]
 If $\Delta$ is known to be divisible by $p^{v_p}$ for many primes
-$p$, then $\sum_pv_p\log p\le\log|\Delta|$. Chebyshev's bound for
-the primes between $n$ and $2n$ is this inequality for the
+$p$, then $\sum_pv_p\log p\le\log|\Delta|$. A bound of Chebyshev's
+type for the primes between $n$ and $2n$ is this inequality for the
 binomial coefficient $\Delta=\binom{2n}{n}$
 (Proposition~\ref{prop:chebyshev}). It has multiplicity one, and it
 gives the right order of magnitude without a square-root error.
@@ -675,7 +679,8 @@ given lattices (Remark~\ref{rem:periodmap}).
 Chapter~\ref{ch:assembly} gives the proof of
 Theorem~\ref{thm:main} with each tool as a black box.
 Figure~\ref{fig:dag} shows the dependencies. Fix a primitive
-Dirichlet character $\psi$. The proof has four parts (Figure~\ref{fig:chapter-map}).
+Dirichlet character $\psi$. The proof has four parts
+(Figure~\ref{fig:chapter-map}).
 
 The first part is the analytic end. To $\psi$ is attached a
 combination
@@ -722,7 +727,7 @@ slope comparison between many source lattices and one target
 lattice. Chapter~\ref{ch:covolume} states the covolume bound for
 lattices of integral automorphic forms
 (Theorem~\ref{thm:covolume}). This theorem is the one place where
-arithmetic geometry enters the argument.
+Arakelov geometry enters the argument.
 Chapter~\ref{ch:chebyshev} combines these results in the gap bound
 (Theorem~\ref{thm:gap}) and deduces the inequality. The exponent
 $1/2$ comes from Proposition~\ref{prop:sqrtx}.
@@ -778,18 +783,17 @@ statement and the kind of each proof are marked where the statement
 occurs (Section~\ref{sec:conventions}). Table~\ref{tab:bb-status}
 shows what the notes give for each black box, and
 Remark~\ref{rem:bb-open} lists the points that the later chapters
-leave open. Two open points are the main ones. The first is the
-step from the windows $[Y,Y^2]$ of the Sha bound to the windows
-$[W,W^{3/2}]$ of the supply of hosts: the smaller window lies in
-the larger one and Theorem~\ref{thm:zero-free-primitive} accepts
-every window exponent $\lambda>1$, so the open question is only
-whether the scale also changes between the two statements
-(Question~\ref{q:window-exponent},
-Remark~\ref{rem:window-exponent}). The second is
+leave open. The main one is
 Hypothesis~\ref{H2} of the sign-only argument, a vanishing
 statement in \'etale cohomology that the bound of
 Theorem~\ref{thm:sign} assumes and that is not proved
 (Question~\ref{q:sign-h2}).
+The Sha bound holds on windows $[Y,Y^2]$ and the supply of hosts
+on windows $[W,W^{3/2}]$. The second kind of window is not obtained
+from the first by inclusion: the scale changes by a constant factor
+between the two statements
+(Proposition~\ref{prop:window-rescaling},
+Remark~\ref{rem:window-exponent}).
 
 \section*{Prerequisites and conventions}
 
@@ -874,9 +878,10 @@ Opus~5.5 (\texttt{claude-opus-5-5}) \cite{ClaudeOpus55}, in Claude
 Code \cite{ClaudeCode}. The model \texttt{claude-fable-5-2} drafted
 this introduction. Appendix~\ref{ch:ai} gives the methods, the
 citations for all software that was used, which includes the
-software used for the drafts, and the token accounting. No human
-has reviewed the text.
-\clearpage
+software used for the drafts, and the token accounting. On
+2026-12-01 AI agents (\texttt{claude-fable-5-2}) reviewed the text
+adversarially and revised it. No human has reviewed the text.
+This has not been checked by the author.
 \clearpage
 \chapter{The basic idea}
 \label{ch:idea}
@@ -888,10 +893,10 @@ proof. Over a finite field the Riemann hypothesis for curves has an
 elementary proof, due to Stepanov \cite{Stepanov1969} and put in
 general form by Bombieri \cite{Bombieri1974}. One builds a nonzero
 function that vanishes to order at least $m$ at every rational point
-and whose number of poles is controlled. Since a nonzero function has
-as many zeros as poles, one gets
+except one and whose number of poles is controlled. Since a nonzero
+function has as many zeros as poles, one gets
 \[
-  (\text{number of rational points}) \cdot m
+  (\text{number of rational points}-1) \cdot m
   \;\le\; (\text{number of poles}),
 \]
 and the choice $m \approx \sqrt q$ gives the Weil bound.
@@ -967,7 +972,8 @@ rational functions $f$ on $C$ defined over $\F_q$ with $f = 0$ or
 $\operatorname{div}(f) + D \ge 0$, and let $\ell(D) = \dim \Lsp(D)$.
 
 Two facts from the theory of curves are used; for both see
-\cite[Exercises~16.3.E and~18.4.B, \S18.5.3]{Vakil2025}. The
+\cite[Exercises~16.3.E and~18.4.B, \S18.5.3,
+\S19.2.5]{Vakil2025}. The
 first is Riemann's inequality $\ell(D) \ge \deg D + 1 - g$ for every
 $D$, with equality when $\deg D \ge 2g - 1$; both statements are
 part of the Riemann--Roch theorem. The second is that a nonzero
@@ -1011,7 +1017,7 @@ Propositions~\ref{prop:adapted-basis} and~\ref{prop:independence}.
 The second idea is that linear algebra produces an auxiliary
 function. Consider the $\F_q$-linear map
 \[
-  \Phi \colon \Lsp(Bx_0)^r \to \Lsp\bigl((mA + B)x_0\bigr), \qquad
+  \Xi \colon \Lsp(Bx_0)^r \to \Lsp\bigl((mA + B)x_0\bigr), \qquad
   (v_1, \dots, v_r) \mapsto \sum_{i=1}^r s_i^m v_i .
 \]
 By Riemann--Roch its source has dimension at least
@@ -1021,7 +1027,7 @@ $mA + B + 1 - g$ when $mA + B \ge 2g - 1$. So if
   (A + 1 - g)(B + 1 - g) > mA + B + 1 - g ,
   \qquad A + 1 - g > 0 ,
 \end{equation}
-then $\Phi$ has a nonzero kernel element $(v_1, \dots, v_r)$. Put
+then $\Xi$ has a nonzero kernel element $(v_1, \dots, v_r)$. Put
 \[
   f = \sum_{i=1}^r s_i^m v_i^q .
 \]
@@ -1030,7 +1036,7 @@ most $mA + qB$.
 
 The third idea is to count zeros against poles. Let $P \ne x_0$ be a
 rational point. The values $v_i(P)$ lie in $\F_q$, so $v_i(P)^q = v_i(P)$
-and $f(P) = \Phi(v_1, \dots, v_r)(P) = 0$. But
+and $f(P) = \Xi(v_1, \dots, v_r)(P) = 0$. But
 $f = \bigl(\sum_i s_i v_i^{q/m}\bigr)^m$ is an $m$-th power of a
 function that is regular at $P$, so one vanishing condition gives
 vanishing to order $m$. Counting zeros against poles,
@@ -1077,8 +1083,9 @@ values of $A$ and $B$ the kernel condition fails when $m$ exceeds
 about $\sqrt q$. A larger $B$ restores the condition and adds to
 the order of the pole. In general the error is at most
 $(g+1)q/m + 2gm$ (Proposition~\ref{prop:balancing}): the first
-term is the price of the vanishing conditions and falls as $m$
-grows, and the second is the price of the kernel condition and
+term comes from the constraint $mA < q$, which keeps the function
+nonzero, and falls as $m$ grows; the second is the price of the
+kernel condition and
 rises. The two terms have the same order at $m \approx \sqrt q$,
 and no choice of the parameters makes the method give an error
 $o(\sqrt q)$ (Proposition~\ref{prop:sqrtq-forced}).
@@ -1222,7 +1229,8 @@ $20\log2$ (Proposition~\ref{prop:chebyshev}).}
 \label{fig:product-formula}
 \end{figure}
 
-\begin{proposition}[Chebyshev]\label{prop:chebyshev}
+\begin{proposition}[Chebyshev's bound, binomial form]
+\label{prop:chebyshev}
 Let $n \ge 1$ be an integer. Then
 $\sum_{n < p \le 2n} \log p < 2n \log 2$, the sum running over
 primes.
@@ -1234,9 +1242,12 @@ so it divides $\Delta = \binom{2n}{n}$. Apply \eqref{eq:div-size}
 with $v_p = 1$ for those primes, and $\Delta < (1+1)^{2n}$.
 \end{proof}
 
-Chebyshev's argument is Stepanov's method with multiplicity one and
-without a good main term. It gives upper bounds of the right order
-of magnitude for prime sums \cite{Chebyshev1852}, but no asymptotic.
+This argument is Stepanov's method with multiplicity one and
+without a good main term. It is the simplest form of Chebyshev's
+method \cite{Chebyshev1852}, whose memoir uses a quotient of five
+factorials in place of the binomial coefficient. The method gives
+upper bounds of the right order of magnitude for prime sums, but no
+asymptotic.
 Two things must be added: an exact cancellation of main terms, and
 multiplicity. The four steps below supply them.
 
@@ -1279,8 +1290,8 @@ nothing.}
 \label{fig:gz-size}
 \end{figure}
 
-Alp\"oge's note calls the switch to this sum one of the decisive
-steps: ``Guinand--Weil had the sign''
+Alp\"oge's note records a definitive switch to this sum and adds
+``Guinand-Weil had the sign''
 \cite[p.~3, step~5]{AlpogeRemark2026}. Since
 $\sum_{n \le x}\Lambda(n)(x/n - 1) = x\sum_{n\le x}\Lambda(n)
 \int_n^x t^{-2}\,dt$, we have
@@ -1342,8 +1353,9 @@ analytic in $\operatorname{Re} s > \sigma_c$, has no analytic
 continuation to any neighbourhood of $s = \sigma_c$.
 \end{theorem}
 
-The substitution $x = e^u$ turns this into the statement for Laplace
-transforms of nondecreasing functions, which is the form quoted as
+The substitution $x = e^u$ turns this into the statement for
+Laplace--Stieltjes integrals with a nondecreasing integrator, which
+is the form quoted as
 Theorem~\ref{thm:landau} in Chapter~\ref{ch:landau}.
 
 \begin{proposition}[One-sided criterion]\label{prop:idea-landau}
@@ -1364,13 +1376,13 @@ $\operatorname{Re} s > 0$, with poles only at $s = \theta$ and at
 the zeros of $\zeta$.
 
 The residue of the expression at $s = \theta$ is
-$1 + m/(\theta(\theta - 1))$, where $m \ge 0$ is the order of
-vanishing of $\zeta$ at $\theta$. It is not zero: if $m \ge 1$ then
-$m/(\theta(1-\theta)) \ge 4$. So the expression has a pole at
+$1 + r/(\theta(\theta - 1))$, where $r \ge 0$ is the order of
+vanishing of $\zeta$ at $\theta$. It is not zero: if $r \ge 1$ then
+$r/(\theta(1-\theta)) \ge 4$. So the expression has a pole at
 $s = \theta$. At a real zero $\beta \in (0,1)$ of $\zeta$ of
-multiplicity $m$, other than $\theta$, its residue is
+multiplicity $r$, other than $\theta$, its residue is
 \[
-  \frac{m}{\beta(\beta - 1)} \;=\; -\frac{m}{\beta(1-\beta)} \;<\; 0 .
+  \frac{r}{\beta(\beta - 1)} \;=\; -\frac{r}{\beta(1-\beta)} \;<\; 0 .
 \]
 
 Let $\sigma_c$ be the infimum of the real $s$ for which the integral
@@ -1431,7 +1443,8 @@ Proposition~\ref{prop:which-bound}). Because of the reversal, an
 upper bound for the counterpart of $\Gz$ is a
 \emph{lower} bound for point counts, so the one-sided bound of
 this section is not the transcription of the Stepanov--Bombieri
-upper bound (Figure~\ref{fig:sign-direction}). Proposition~\ref{prop:idea-landau} plays the role of
+upper bound (Figure~\ref{fig:sign-direction}).
+Proposition~\ref{prop:idea-landau} plays the role of
 Theorem~\ref{thm:route2prime}, and for a bound in this direction no
 second bound is needed (Remark~\ref{rem:one-sided-curves}).
 \begin{figure}[tbp]
@@ -1478,7 +1491,8 @@ arithmetic analogue of ``zeros $=$ poles'' then gives
   \;\le\;
   \underbrace{\log(\text{size})}_{\text{archimedean side}} .
 \]
-Figure~\ref{fig:outline-status} maps the steps and their status. The arithmetic side is, up to error, $b\,\Sz(a/b)$ for parameters
+Figure~\ref{fig:outline-status} maps the steps and their status.
+The arithmetic side is, up to error, $b\,\Sz(a/b)$ for parameters
 $a, b$. The archimedean side is computed from periods. The main
 terms of the two sides cancel, by a period formula of
 Chowla--Selberg type, and what remains is an upper bound for
@@ -1579,9 +1593,11 @@ containing one from each complex-conjugate pair. It is encoded
 there as a subset $\Phi \subset (\Z/\ell)^\times$ containing exactly
 one of $g$ and $-g$ for each $g$, together with a dual type. Which
 primes $p$ gain is decided by the class of $p^i$ modulo $\ell$
-relative to $\Phi$, and $\Phi$ together with its dual type sees
-every prime except those congruent to $\pm 1$, up to an error of
-about $a/\ell$. This is how the full sum $b\,\Sz(a/b)$ appears.
+relative to $\Phi$. The type $\Phi$ and its dual type together count
+exactly once every prime power $n \le a/b$ prime to $\ell$ whose
+class modulo $\ell$ is not $\pm 1$, so that the two sums differ
+from $b\,\Sz(a/b)$ by at most about $(a/\ell)\log^2(a/b)$. This is
+how the full sum $b\,\Sz(a/b)$ appears.
 
 The archimedean main term involves $\log\Omega$. The Chowla--Selberg
 formula \cite{ChowlaSelberg1967} expresses the periods of CM
@@ -1596,16 +1612,20 @@ of $\gamma$, $\log\pi$ and $L'/L(1,\chi)$, the constants in the main
 terms of $\Gz$ and of its twisted analogues. This is the mechanism
 by which the main terms can cancel.
 
-One point of these notes is unresolved. The readable statements do
-not show how the parameter $b$ enters the archimedean side: the size
-quoted above has main term $a\log a$, while
-\eqref{eq:smoothed-factorial} has $a\log(a/b)$. The archive's
-abelian estimate takes the needed relation between the periods as a
+The size quoted above has main term $a\log a$, while
+\eqref{eq:smoothed-factorial} has $a\log(a/b)$. The parameter $b$
+enters the archimedean side through an auxiliary prime: in the
+archive's abelian estimate the difference is supplied by a prime
+$T_0 \equiv 1 \pmod\ell$. The hypotheses of the estimate include a
+term $-a\log T_0$ in the archimedean size and the lower bound
+$\log T_0 \ge m\log(bv/\pi) - (\text{error})$, for an auxiliary
+parameter $v$. The relation between the periods is also a
 hypothesis,
-$\gamma + \log(\pi/v) - \ell' \le (\log\Omega_1 + \log\Omega_2)/2$
-for auxiliary parameters $v$ and $\ell'$
+$\gamma + \log(\pi/v) - \ell' \le (\log\Omega_1 + \log\Omega_2)/2$,
+for an auxiliary parameter $\ell'$
 \cite[\nolinkurl{Formalism/ProductFormula/StatementOCCM.lean}]
-{AlpogeArchive2026}.
+{AlpogeArchive2026}. These are fields of a hypothesis structure;
+the readable statements do not say how such a prime is produced.
 
 The argument as developed in this book keeps the mechanism and
 changes the cast. The CM field is an imaginary quadratic field
@@ -1741,9 +1761,8 @@ $\Q(\zeta_\ell)$. The four terms are read here as follows.
 \item $x/m$: the fixed loss in the divisibility at each prime is
 shared among $m$ copies. This is the term $q/m$ of
 Section~\ref{sec:stepanov}.
-\item $xm/k$: each copy costs archimedean size. This is the
-constraint that $m$ cannot exceed about $\sqrt q$ in
-Section~\ref{sec:stepanov}.
+\item $xm/k$: each copy costs archimedean size. The cost falls as
+$k$ grows, and $k$ is limited by the term $k\ell$ below.
 \item $x/\ell$: a CM type sees a prime only through its class
 modulo $\ell$, and prime powers near $\ell$ are miscounted.
 \item $k\ell$: a larger CM field costs size.
@@ -1762,8 +1781,9 @@ $\operatorname{Re} s > 3/4$, would be far beyond any known zero-free
 region, so it should be read as a description of the method, not as
 an established result.
 
-To reach $1/2$, the first two terms alone require
-$m \approx \sqrt x$ and $k \approx x$. The coupling $k\ell$ between
+To reach $1/2$, the first two terms require $m \ge \sqrt x$ and
+$k \ge m\sqrt x \ge x$; the least choice is $m \approx \sqrt x$,
+$k \approx x$. The coupling $k\ell$ between
 the order of the jets and the size of the CM field must then
 disappear. A further off-path statement
 \cite[\nolinkurl{Formalism/HalfLinks/Statement.lean}]
@@ -1826,8 +1846,8 @@ there.
 \subsection{What a theta lift is}
 
 For theta correspondences see \cite{Howe1989,Rallis1984}, and for
-algebraic modular forms see \cite{Gross1999}. Let $K$ be a CM field.
-Let $V$ be a Hermitian space over $K$ that is \emph{totally
+algebraic modular forms see \cite{Gross1999}. Let $F$ be a CM field.
+Let $V$ be a Hermitian space over $F$ that is \emph{totally
 definite}, meaning positive definite at every infinite place. Then
 the unitary group $U(V)$ is compact at infinity, and an automorphic
 form on $U(V)$ of a given level is a function on a \emph{finite}
@@ -1872,7 +1892,7 @@ correspondences is not described here.
 \label{subsec:lifts-derivatives}
 
 The following summarizes the note
-\cite[pp.~3--4, steps 8--12]{AlpogeRemark2026} together with the
+\cite[p.~4, steps 8--12]{AlpogeRemark2026} together with the
 statements above. The connecting argument is an interpretation; it
 is not proved here.
 
@@ -1894,9 +1914,11 @@ Weyl's dimension formula control the norms and ranks along the
 chain. These give the archimedean side of
 Proposition~\ref{prop:slope}. Unlike $m$-fold differentiation, the
 cost does not couple to the size of the CM field.
-\item \emph{The length of the chain.} Balancing $x/m$ against
-$xm/k$ as in Section~\ref{sec:multiplicity} gives
-$m \approx \sqrt x$, as $m \approx \sqrt q$ in
+\item \emph{The length of the chain.} In the argument of the book
+$xm \le k$, so the term $xm/k$ is bounded, and the term that grows
+with the chain is of size $m$ (Proposition~\ref{prop:sqrtx}).
+Balancing $x/m$ against $m$ gives $m \approx \sqrt x$, as
+$(g+1)q/m$ against $2gm$ gives $m \approx \sqrt q$ in
 Section~\ref{sec:stepanov}.
 \end{enumerate}
 Figure~\ref{fig:theta-chain} draws the chain.
@@ -1950,8 +1972,8 @@ of lifted periods at all inert $p$ at once.
 
 The outline above leaves out everything that makes the bounds
 uniform, and most of the book is about those costs. The note lists
-them \cite[steps 11, 14--19]{AlpogeRemark2026}. Twisting over a
-$2$-power cyclotomic tower kills unwanted contributions. A weakened
+them \cite[steps 11, 14--19]{AlpogeRemark2026}. Twisting kills
+unwanted contributions, and an Iwasawa tower is used. A weakened
 form of Vandiver's conjecture bounds the classes in
 $H^1(\mathcal O_F[1/\ell], \Q_\ell/\Z_\ell(-e))$, for certain CM
 fields $F$, that twisting cannot kill. The archive claims a proof
@@ -1998,7 +2020,6 @@ book differ from them, this chapter says so. The account of the
 error terms and of the role of the theta lifts is an
 interpretation.
 \end{remark}
-\clearpage
 \clearpage
 \newcommand{\fffloat}[2][tbp]{\begin{figure}[#1]\centering
   \let\fftikz\tikzpicture \let\endfftikz\endtikzpicture
@@ -2107,7 +2128,8 @@ irreducible curve $C/\F_q$ of genus $g$, the places are the closed
 points of $C$, $\calL(D)=H^0(C,\calO_C(D))$ is the space of sections
 of a line bundle, and $N_n=\#C(\F_{q^n})$; see
 \cite[Theorem~16.3.3]{Vakil2025} for
-the equivalence between curves and function fields and
+the equivalence between regular projective curves and function
+fields and
 \cite[App.~B]{Stichtenoth2009} for the comparison of the two
 languages. Figure~\ref{fig:places-divisors} illustrates the
 definition. The notation $\calL(D)$, $\ell(D)$ is that of
@@ -2150,10 +2172,11 @@ sections.
 \item\label{S1} Weak approximation: for distinct places
 $P_1,\dots,P_s$, elements $z_1,\dots,z_s\in K$ and an integer $n$
 there is $z\in K$ with $v_{P_j}(z-z_j)\ge n$ for all $j$
-\cite[\S1.3]{Stichtenoth2009}.
+\cite[Ch.~1]{Stichtenoth2009}.
 \item\label{S2} $\deg(z)_0=\deg(z)_\infty=[K:\F_q(z)]$ for
-$z\notin\F_q$ \cite[Exercises~16.3.E and~18.4.E]{Vakil2025},
-\cite[\S1.4]{Stichtenoth2009}; so a
+$z\notin\F_q$
+\cite[Exercises~16.3.E, 18.4.D and~18.4.E]{Vakil2025},
+\cite[Ch.~1]{Stichtenoth2009}; so a
 principal divisor has degree $0$, an effective divisor has
 nonnegative degree, a function without zeros or poles is constant,
 and $\calL(D)=0$ if $\deg D<0$.
@@ -2161,22 +2184,22 @@ and $\calL(D)=0$ if $\deg D<0$.
 $\ell(D)=\deg D+1-g+\ell(W-D)$ for a canonical divisor $W$, with
 $\deg W=2g-2$; so $\ell(D)\ge\deg D+1-g$, with equality if
 $\deg D\ge2g-1$
-\cite[Exercise~18.4.B, \S18.5.3, Exercise~18.5.A]{Vakil2025},
-\cite[\S1.5]{Stichtenoth2009}.
+\cite[Exercise~18.4.B, \S18.5.3, Exercise~18.5.A,
+\S19.2.5]{Vakil2025}, \cite[Ch.~1]{Stichtenoth2009}.
 \item\label{S4} For $r\ge1$ the compositum $K_r=K\F_{q^r}$ is a
 function field with full constant field $\F_{q^r}$, and over a place
 of $K$ of degree $m$ lie $\gcd(m,r)$ places of $K_r$, each of degree
 $m/\gcd(m,r)$ over $\F_{q^r}$; so $K_r$ has $N_r$ places of degree
-one \cite[\S3.6, \S5.1]{Stichtenoth2009}.
+one \cite[\S3.6 and Ch.~5]{Stichtenoth2009}.
 \item\label{S5} $\F_q(x)$ has $q+1$ places of degree one and
-finitely many of each degree \cite[\S1.2]{Stichtenoth2009}.
+finitely many of each degree \cite[Ch.~1]{Stichtenoth2009}.
 \item\label{S6} $K/\F_q(x)$ is finite and separable for some
 $x\in K$ \cite[Theorem~10.5.17]{Vakil2025},
 \cite[\S3.10]{Stichtenoth2009}.
 \item\label{S7} In a finite extension $E/F$ of function fields each
 place of $F$ has between $1$ and $[E:F]$ places above it, and
 $\Gal(E/F)$ permutes them transitively if $E/F$ is Galois
-\cite[\S3.1, \S3.7]{Stichtenoth2009}.
+\cite[Ch.~3, in particular \S3.7]{Stichtenoth2009}.
 \item\label{S8} $\Gal(\F_{q^f}/\F_q)$ is cyclic of order $f$,
 generated by $\Fr_q\colon c\mapsto c^q$; the group
 $\F_{q^f}^\times$ is cyclic; and $\F_q=\{c:c^q=c\}$.
@@ -2261,13 +2284,17 @@ divisors, so $h\le A_{\deg D_0}$.
 \end{proof}
 
 \begin{definition}\label{def:zeta}
-Let $K/\F_q$ be a function field. Its \emph{zeta function} is
+Let $K/\F_q$ be a function field.
+\begin{enumerate}
+\item The \emph{zeta function} of $K$ is
 \[
 Z(t)=Z_K(t)=\sum_{n\ge0}A_nt^n\in\Z[[t]],
 \]
 where $A_n$ is the number of effective divisors of $K$ of degree
-$n$; and $\delta\ge1$ denotes the positive generator of the image of
-the degree map on divisors.
+$n$.
+\item $\delta=\delta_K\ge1$ is the positive generator of the image
+of the degree map on divisors.
+\end{enumerate}
 \end{definition}
 
 Unique factorisation of effective divisors into places gives the
@@ -2293,13 +2320,22 @@ is surjective, and $(f)=(f')$ exactly when $f/f'\in\F_q^\times$, by
 \ref{S2}.
 \end{proof}
 
-\begin{proposition}\label{prop:rationality-delta}\label{def:n0-F}
-Let $K/\F_q$ be a function field of genus $g$ with $h$ divisor
-classes of degree $0$, let $\delta$ be the positive generator of the
-image of the degree map on divisors, let $n_0$ be the least multiple
-of $\delta$ with $n_0\ge\max(0,2g-1)$, and let
+\begin{definition}\label{def:n0-F}
+Let $K/\F_q$ be a function field of genus $g$, and let $\delta$ be
+as in Definition~\ref{def:zeta}.
+\begin{enumerate}
+\item $n_0=n_0(K)$ is the least multiple of $\delta$ with
+$n_0\ge\max(0,2g-1)$.
+\item $F=F_K$ is the polynomial
 $F(t)=\sum_{0\le\deg c\le2g-2}q^{\ell(c)}t^{\deg c}$, the sum
-running over divisor classes $c$ of $K$. Then
+running over the divisor classes $c$ of $K$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:rationality-delta}
+Let $K/\F_q$ be a function field of genus $g$ with $h$ divisor
+classes of degree $0$, and let $\delta$, $n_0$ and $F$ be as in
+Definitions~\ref{def:zeta} and~\ref{def:n0-F}. Then
 \begin{equation}\label{eq:rationality}
 (q-1)Z(t)=F(t)+h\,q^{1-g}\frac{(qt)^{n_0}}{1-(qt)^\delta}
 -\frac{h}{1-t^\delta}.
@@ -2573,7 +2609,7 @@ if and only if it holds for all.
 
 \begin{remark}\label{rem:bombieri-injectivity}
 Bombieri proves the same injectivity with the roles of the two
-spaces exchanged \cite[pp.~236--237]{Bombieri1974}. Let $K/\F_q$
+spaces exchanged \cite[pp.~236--238]{Bombieri1974}. Let $K/\F_q$
 be a function field, $P_0$ a place of degree one, $q=MM'$ with $M$
 a power of $p$, and $a,b\ge0$ integers. Bombieri takes a basis
 $s_1,\dots,s_r$ of $\calL(bP_0)$ with
@@ -2631,7 +2667,7 @@ $r=\ell(aP_0)$ (Proposition~\ref{prop:adapted-basis}).
 \emph{Step 1: a Siegel lemma, by pigeonhole.} This step produces
 coefficients with a linear relation. Consider the map
 \[
-\Lambda\colon\calL(bP_0)^r
+\calL(bP_0)^r
 \to\calL\bigl(MaP_0+b\,\sigma(P_0)\bigr),\qquad
 (v_i)\mapsto\sum_iu_i^M\sigma(v_i).
 \]
@@ -2688,7 +2724,7 @@ $N(K,\sigma)\le\deg P_0+\deg Z_\sigma$.
 \end{proof}
 
 For $\sigma=\mathrm{id}$, \eqref{eq:sb-bound} is Bombieri's
-inequality (7) \cite[p.~238]{Bombieri1974}.
+inequality (7) \cite[p.~239]{Bombieri1974}.
 Figure~\ref{fig:zero-pole-budget} draws the count of Step~4. The
 function $f$ of Section~\ref{sec:stepanov} is $w^M$: the inequality
 $m(N-1)\le mA+qB$ there is \eqref{eq:sb-bound} multiplied by $M$.
@@ -2901,7 +2937,8 @@ Figure~\ref{fig:constants} compares the constants.
 \label{sec:route1}
 
 An upper bound for point counts is half of
-Theorem~\ref{thm:weil}. Following \cite[p.~240]{Bombieri1974}, the
+Theorem~\ref{thm:weil}. Following \cite[pp.~239--240]{Bombieri1974},
+the
 other half comes from the same upper bound, applied to all the
 twists of a Galois cover of the projective line at once: the total
 of their point counts is known exactly, so if none is too large,
@@ -3378,10 +3415,18 @@ statement is the whole difficulty. The next proposition shows that
 formal properties do not give it.
 \end{remark}
 
+\begin{definition}\label{def:formal-cex}
+Let $q=9$, $\rho=(7+\sqrt{13})/2$ and $\rho'=9/\rho$.
+\begin{enumerate}
+\item $L^*(t)=1-7t+9t^2=(1-\rho t)(1-\rho't)$.
+\item $Z^*(t)=L^*(t)/((1-t)(1-9t))$.
+\item $N_n^*=9^n+1-\rho^n-\rho'^n$ for $n\ge1$.
+\end{enumerate}
+\end{definition}
+
 \begin{proposition}[a formal counterexample]\label{prop:formal-cex}
-Let $q=9$ and $L^*(t)=1-7t+9t^2=(1-\rho t)(1-\rho't)$, with
-$\rho=(7+\sqrt{13})/2$ and $\rho'=9/\rho$, and put
-$Z^*=L^*/((1-t)(1-9t))$ and $N_n^*=9^n+1-\rho^n-\rho'^n$. Then:
+Let $q=9$, and let $\rho$, $\rho'$, $L^*$, $Z^*$ and $N_n^*$ be as
+in Definition~\ref{def:formal-cex}. Then:
 \begin{enumerate}
 \item\label{item:cex-euler} $Z^*=\prod_d(1-t^d)^{-B_d^*}$ with
 integers $B_d^*$, and $N_n^*=\sum_{d\mid n}dB_d^*$;
@@ -3770,18 +3815,22 @@ $f^{\ell-k-1}f^c((\ell-k+c)f'v+fv')$. Each step raises the degree
 of a jet coefficient by at most $d-1$.
 \end{proof}
 
-\begin{theorem}\label{thm:variantJ}\label{def:tJB}
-Let $p$ be an odd prime, let $f\in\F_p[X]$ be a polynomial of odd
-degree $d$ with $3\le d<p$, and put $c=(p-1)/2$ and $D=(p-d)/2$. Let
-$\ell$ be an even integer with $2\le\ell\le p-d-1$, and put
+\begin{definition}\label{def:tJB}
+Let $p$ be an odd prime, $d$ an odd integer with $3\le d<p$, and
+$\ell$ an even integer with $2\le\ell\le p-d-1$. Put
 \[
 t=\Bigl\lfloor\frac{\ell^2d}{2(p-d-\ell)}\Bigr\rfloor+1,\qquad
 B=d+\frac{(d+1)p-2d-2}{2\ell}+\frac{(t-1)p}{\ell}.
 \]
-For $a=\pm1$ let $S_a=\{x\in\F_p:f(x)^c=a\}$, and let
-$N^{\mathrm{aff}}$ be the number
-of points of the affine curve $y^2=f(x)$ over $\F_p$. Then for
-both values of $a$
+\end{definition}
+
+\begin{theorem}\label{thm:variantJ}
+Let $p$ be an odd prime, let $f\in\F_p[X]$ be a polynomial of odd
+degree $d$ with $3\le d<p$, and let $c=(p-1)/2$ and $D=(p-d)/2$.
+Let $\ell$ be an even integer with $2\le\ell\le p-d-1$, and let $t$
+and $B$ be as in Definition~\ref{def:tJB}. Let $S_a$, for
+$a=\pm1$, and $N^{\mathrm{aff}}$ be as in Definition~\ref{def:Sa}.
+Then for both values of $a$
 \begin{equation}\label{eq:variantJ}
 \lvert S_a\rvert\le\frac p2+B
 \le\frac p2+d+\frac{(d+1)p}{2\ell}+\frac{\ell d}2\cdot
@@ -3790,8 +3839,6 @@ both values of $a$
 and $\lvert N^{\mathrm{aff}}-p\rvert\le2B+d$.
 \end{theorem}
 
-The sets $S_a$ and the count $N^{\mathrm{aff}}$ are those of
-Definition~\ref{def:Sa}.
 
 \begin{proof}
 \emph{Step 1: a Siegel lemma.} This step chooses the coefficients
@@ -3859,7 +3906,7 @@ $\lvert S_a\rvert\le p/2+O(d\sqrt p)$
 (Figure~\ref{fig:J-balance}). The constant is not Weil's. Minimising
 $B$ over even $\ell$, the ratio of $2B+d$ to Weil's $(d-1)\sqrt p$ is
 $2.78$ for $(p,d)=(1009,3)$, at $\ell=24$; $2.45$ for $(1009,5)$;
-$2.54$ for $(10007,3)$; $2.21$ for $(10007,7)$; and $2.26$ for
+$2.55$ for $(10007,3)$; $2.21$ for $(10007,7)$; and $2.25$ for
 $(100003,5)$.
 \end{remark}
 \ffbookfloat{J-balance}
@@ -3883,22 +3930,25 @@ derivative form needs Hasse derivatives \cite{Schmidt1976}.
   \texorpdfstring{$qN = M^k + R$}{qN = M\textasciicircum k + R}}
 \label{sec:identity}
 
-We now turn to the second argument. Alp\"oge's note mentions a proof
-of the Weil and Deligne bounds over finite fields that ``uses only
-a sign'', written as $qN = M^k + R$ \cite{AlpogeRemark2026}, and
+We now turn to the second argument. Alp\"oge's note mentions a
+``sign-only proof of Weil and Deligne'', written
+$qN = M^k + R$ \cite{AlpogeRemark2026}, and
 says that the plan for the integers was to combine ``two quite
 different ideas present in a toy setting''. We read the two ideas
 as Stepanov's multiplicity, which is
 Sections~\ref{sec:upper}--\ref{sec:variantJ}, and the sign-only
-proof. The note calls the second one ``new and shocking'' and its
-ideas ``Fourier-analytic''.
+proof. The note calls one of the two ideas ``new and shocking'',
+and speaks of ``simple, new, Fourier-analytic ideas in the toy
+setting''; we take both to refer to the sign-only proof.
 
 \subsection{Where the identity appears}\label{sec:source}
 
-The identity appears twice in the note. In the introduction it is
-called the sign-only proof of Weil and Deligne. In the timeline,
+The identity appears three times in the note. At the end of part~1
+it is called the sign-only proof of Weil and Deligne. In the
+timeline,
 item~3 reads, in part, ``$qN = M^k + R$, using
-$x_1 \cdot x_2 + \cdots + x_{k-1}\cdot x_k$''. A footnote, attached
+$x_1 \cdot x_2 + \cdots + x_{k-1}\cdot x_k$''. In part~2 a footnote,
+attached
 to the phrase ``the definite sign of the left-hand side'', sketches
 the proof in one paragraph:
 \begin{quote}
@@ -3977,7 +4027,8 @@ not elementary in the way Stepanov's is.
 From here to the end of Section~\ref{sec:role} the letters $M$,
 $N$, $R$, $k$ and $t$ have the meaning they have in the note's
 identity. They no longer denote the multiplicity, a point count of
-a function field, a radius and an exponent as in
+a function field, a radius, an exponent and the variable of the
+zeta function as in
 Sections~\ref{sec:setting}--\ref{sec:variantJ}; in particular $M$
 is now a complex number, and $k$ is the number of variables of a
 quadratic form.
@@ -4202,7 +4253,8 @@ $k \to \infty$.
 The argument depends on the shape of the path. For a general
 quadratic form one would diagonalise and evaluate Gauss sums. The
 note says ``Gauss sum cancellation replaced by iterated Parseval'':
-for the path, each variable meets only the next one, and Parseval suffices (Figure~\ref{fig:path-parseval}). The
+for the path, each variable meets only the next one, and Parseval
+suffices (Figure~\ref{fig:path-parseval}). The
 same proof works for the form
 $Q_a=\sum_ia_ix_ix_{i+1}$ with all $a_i\in\F_q^\times$, since it
 only needs $ha_i\ne0$.
@@ -4712,7 +4764,8 @@ and nothing can escape.
 
 The bound on $R$ loses a fixed factor $q^{3/2}$, and the eigenvalue
 $\alpha_j$ appears as $\alpha_j^k$. Taking $k$-th roots turns the
-fixed loss into $q^{3/(2k)}$, which tends to $1$ (Figure~\ref{fig:k-exponents}). This is the
+fixed loss into $q^{3/(2k)}$, which tends to $1$
+(Figure~\ref{fig:k-exponents}). This is the
 tensor power trick, the same device as
 Proposition~\ref{prop:power-sums} in the first proof, where the
 fixed loss was the constant $A$ and the parameter sent to infinity
@@ -5097,8 +5150,9 @@ Proposition~\ref{prop:independence}, Section~\ref{sec:zeta},
 Section~\ref{sec:route1} apart from the definition of Frobenius
 places, and Propositions~\ref{prop:power-sums}
 and~\ref{prop:landau} do not use the characteristic. Stepanov
-treated $y^2=f(x)$ over prime fields and W.~Schmidt the general
-case \cite[p.~234]{Bombieri1974}, \cite{Schmidt1973}.
+treated special cases, among them Kummer and Artin--Schreier
+coverings of the line, and W.~Schmidt the general case
+\cite[p.~234]{Bombieri1974}, \cite{Stepanov1969,Schmidt1973}.
 
 \subsection{Number fields}
 
@@ -5126,7 +5180,6 @@ arise. Questions~\ref{q:real-zero} and~\ref{q:smoothed} close the
 summary of Route~2 in Section~\ref{sec:route2}, and
 Question~\ref{q:sign-h2} follows the list of
 Section~\ref{subsec:not-checked}.
-\clearpage
 \clearpage
 \chapter{The argument assembled}
 \label{ch:assembly}
@@ -5392,8 +5445,9 @@ determines a primitive Dirichlet character $\chi_\theta$. A
 cyclotomic field cut out by the conditions
 $a\equiv\pm1\pmod{2^{\nu+2}}$, $\psi(a)=1$, $(a/q)=1$ and $(a/d)=1$
 (Definition~\ref{def:psifield}); the host fields used for $\psi$ are
-of this kind, with $\nu$ adapted to the scale, so their degree is
-about $x^{2+8\eps}$.
+of this kind, with $\nu$ chosen so that the order of the group $A$
+of the frame lies between $x^{2+8\eps}$ and $2x^{2+8\eps}$, so their
+degree is about $x^{2+8\eps}$.
 
 A host is used together with a finite set $\Top\subset A$ of
 \emph{top places}. The host \emph{satisfies the explicit-formula
@@ -5439,7 +5493,8 @@ integers subject to the inequalities of Definition~\ref{def:ranks};
 $m$ is the number of theta lifts. Over a host field there is a tower
 of hermitian spaces: definite spaces $X_0,\dots,X_m$, whose unitary
 groups carry algebraic automorphic forms, and spaces $W_1,\dots,W_m$
-of signature $(p_j,q_j)=(k+j-1,m-j)$, whose unitary groups carry
+of signature $(p_j,q_j)=(k+j-1,m-j)$, whose unitary groups,
+indefinite for $j<m$ and definite for $j=m$, carry
 Shimura varieties (Definition~\ref{def:spaces}). A \emph{package}
 $\mathcal P$ is the automorphic input at one scale: a host, a ranks
 datum, the tower, forms on the unitary groups of the tower with
@@ -5550,10 +5605,12 @@ the weak sense above.
 
 \noindent\emph{Why it is needed.} It is used twice. The Sha bound of
 Section~\ref{sec:bb-sha} bounds the eigenspaces of the wrong parity
-through automorphic points of ordinary deformation rings; these
-points are the Galois representations attached to regular algebraic
-polarized cuspidal representations of $\mathrm{GL}_3$ and
-$\mathrm{GL}_4$ over imaginary quadratic fields, with the local
+through automorphic points of ordinary deformation rings. These
+points are of two kinds: Galois representations attached to regular
+algebraic polarized cuspidal representations of $\mathrm{GL}_3$ and
+$\mathrm{GL}_4$ over imaginary quadratic fields, and sums
+$W\vert_{G_{\mathbb K}}\oplus1$ with $W$ attached to a newform
+(Chapter~\ref{ch:sha}). They have the local
 properties that part~\ref{item:gr-lgc} supplies
 (Remark~\ref{thm:lgc-to-sha}). The admissible-family data of
 Section~\ref{sec:bb-families} use the weak local Langlands maps of
@@ -5709,17 +5766,24 @@ Proposition~\ref{prop:bounded-twist-bounds} of
 Chapter~\ref{ch:hosts} with the Sha bound. One pair $(q,d)$ serves
 both the goodness and the Sha window. The Sha bound gives windows
 $[Y,Y^2]$, and the supply of hosts is stated with windows
-$[W,W^{3/2}]$. The step that turns the exponent $2$ into $3/2$ is
-not reconstructed in this book. It is
-Question~\ref{q:window-exponent}, which follows the proof of
-Theorem~\ref{thm:host-supply} in Chapter~\ref{ch:families}.
+$[W,W^{3/2}]$. The exponent $2$ becomes $3/2$ by a change of scale
+by a constant. Let $c_\psi$ be the constant of
+Theorem~\ref{thm:fields-exist} and
+$\kappa_\psi=c_\psi^{1/(2+8\eps)}\ge1$. The Sha bound is applied at
+$x'\in[W,W^2]$ with $\nu$ adapted to $(\eps,x')$, and the host has
+the scale $x=\kappa_\psi x'$, so that
+$x^{2+8\eps}\le c_\psi2^\nu\le2x^{2+8\eps}$. Since
+$(\kappa_\psi W)^{3/2}\le W^2$ for $W\ge\kappa_\psi^3$, the scales
+$x$ fill $[\kappa_\psi W,(\kappa_\psi W)^{3/2}]$
+(Proposition~\ref{prop:window-rescaling}).
 
 \section{Black box: the covolume bound}
 \label{sec:bb-covolume}
 
 For a member of a family and a lift index $1\le j\le m$, let $M_j$ be
-the lattice of integral forms on the indefinite unitary group
-$U(W_j)$, of signature $(p_j,q_j)=(k+j-1,m-j)$, formed at a
+the lattice of integral forms on the unitary group
+$U(W_j)$, of signature $(p_j,q_j)=(k+j-1,m-j)$ (indefinite for
+$j<m$, definite for $j=m$), formed at a
 \emph{point} of the member, that is, at a choice of auxiliary
 integral data. The \emph{point conditions} are compatibility
 conditions on such a choice. A point carries weights $w(j,\rho)$, a
@@ -6047,7 +6111,8 @@ $w\colon H\times\{0,\dots,m-1\}\times\GG\to\R$.
 Suppose that the record satisfies the size data
 (Definition~\ref{def:size-data}), that the identification clause, the
 window conditions with $c_W$ and $e_K$ and the bounds on $B_0$ and
-$N_c$ (Definition~\ref{def:window-hyps}) hold, and that
+$N_c$ (Definition~\ref{def:window-hyps}) hold, that $a_\tau>0$ for
+every $\tau\in\Top$, and that
 \[
 \log x\le x^\eps\qquad\text{and}\qquad
 200(1+c_W)^2(1+c_{\mathrm{sp}})(1+e_K)\le x^\eps.
@@ -6219,7 +6284,9 @@ G_\lev(x)\le x^{1/2+(e_D+e_L+6)\eps}+4o\,x^{1/2+\eps}
 \]
 for large $x\in\Win$. The last step absorbs the term
 $4o\,x^{1/2+\eps}$, and for this it uses $e_D+e_L\ge0$, which holds
-because $e_D,e_L\ge0$ by the window conditions.
+because $0\le e_{\mathrm{div}}\le e_D$ and
+$0\le e_{\mathrm{loss}}\le e_L$; the first inequality of each pair
+is a window condition.
 
 \begin{remark}[the square-root gain]\label{rem:shape}
 The factorial comparison alone yields Chebyshev bounds of the
@@ -6318,7 +6385,7 @@ $L(s,\chi')\ne0$ for every primitive Dirichlet character $\chi'$ and
 every $s$ with $\operatorname{Re}s>1/2$, where $s\ne1$ when $\chi'$
 is the character modulo~$1$.
 
-\begin{theorem}[Riemann, Hecke \cite{Davenport2000,Riemann1859};
+\begin{theorem}[functional equation {\cite[Ch.~9]{Davenport2000}};
 restated from Theorem~\ref{thm:fe}]
 \label{bb:fe}
 Let $\chi$ be a primitive Dirichlet character modulo $N$. Then there is
@@ -6536,13 +6603,20 @@ Five numbers pass from box to box, and each has one origin.
 \item The bound $\eps<1/52$ is fixed once, in the definition of a
 scale. Only small values of $\eps$ are used in the end.
 \item The constant $401$ of the Sha bound makes the budget cover
-$\lfloor x^{401}\rfloor$ Tate twists; the number of twists needed is
-the rank parameter $t$, which satisfies $t\le x^{400}$
-(Remark~\ref{rem:windows-origin}).
+$\lfloor x'^{401}\rfloor$ Tate twists at the scale $x'$ at which the
+Sha bound is applied. The host at the scale $x=\kappa_\psi x'$ needs
+$t$ twists, where the rank parameter $t$ satisfies $t\le x^{400}$,
+and $(\kappa_\psi x')^{400}\le x'^{401}$ once
+$x'\ge\kappa_\psi^{400}$. So the margin of one in the exponent
+absorbs the constant $\kappa_\psi^{400}$
+(Proposition~\ref{prop:window-rescaling},
+Remark~\ref{rem:windows-origin}).
 \item The window exponent is $2$ in the Sha bound, and $3/2$ in the
 supply of hosts (step~\ref{item:main-s3}) and in the application of
-the Landau criterion (step~\ref{item:main-s5}). How the $2$ becomes
-$3/2$ is Question~\ref{q:window-exponent}. The exponent $3/2$ does
+the Landau criterion (step~\ref{item:main-s5}). The $2$ becomes
+$3/2$ by the change of scale $x=\kappa_\psi x'$ of
+Proposition~\ref{prop:window-rescaling}. Any exponent below $2$
+could be used in place of $3/2$. The exponent $3/2$ does
 not come from Green's theorem, which enters at
 step~\ref{item:main-s4}, between the two. It is the window exponent
 of the supply of hosts, and Green's theorem is not an analytic input
@@ -6724,7 +6798,9 @@ standard method. It is not Alp\"oge's proof, and nothing later
 depends on it.
 \end{enumerate}
 Not every box is closed by a complete proof in the later chapters.
-Figure~\ref{fig:bb-status-map} places every box on the dependency structure of the proof of Theorem~\ref{thm:main}. Only the boxes marked ``proof'' in Table~\ref{tab:bb-status} are
+Figure~\ref{fig:bb-status-map} places every box on the dependency
+structure of the proof of Theorem~\ref{thm:main}. Only the boxes
+marked ``proof'' in Table~\ref{tab:bb-status} are
 proved completely in this book. For the others the book gives what
 the table says, and for a proof it can only refer to the archive,
 which it has not checked, or to the cited source.
@@ -6768,7 +6844,7 @@ Theorem~\ref{bb:windowed-landau} & Alp\"oge & \ref{ch:landau} &
 proof (outline)\\
 Theorem~\ref{bb:level-criterion} & Alp\"oge & \ref{ch:landau} &
 proof\\
-Theorem~\ref{bb:fe} & Riemann, Hecke & \ref{ch:landau} & cited\\
+Theorem~\ref{bb:fe} & classical & \ref{ch:landau} & cited\\
 Proposition~\ref{bb:imprimitive} & --- & \ref{ch:landau} & proof\\
 Theorem~\ref{bb:zero-free-primitive} & Alp\"oge &
 \ref{ch:families} & proof\\
@@ -6837,10 +6913,16 @@ part~\ref{item:gr-lgc} (Remark~\ref{thm:lgc-to-sha}).
 
 \begin{remark}[the scan of the archive for assumptions]\label{rem:ai-scan}
 The $4081$ naive hits of a scan of the archive for assumptions are not
-assumptions. The scans find no axiom declaration, no proof placeholder
-and no unsafe or kernel-bypassing construct. The hits are macros,
-imports and meta-programming commands. The scans also count $37$
-declarations with conclusion \emph{False}, $124$ uses of
+assumptions. The scans find no axiom declaration, no proof
+placeholder, no \texttt{unsafe} declaration and no kernel-bypassing
+construct; $37$ uses of the elaborator option
+\texttt{allowUnsafeReducibility} do not affect kernel checking. The
+hits are macros,
+imports and meta-programming commands. The scans also count at
+least $37$
+declarations with conclusion \emph{False} (those whose statement is
+written on one line; a text search that allows statements of
+several lines finds about $230$ more), $124$ uses of
 kernel-checked decision and $11$ declarations of a trivially true
 type, of which only a sample was read. The scans are static: the
 archive was not built (Section~\ref{sec:ai-formalization}).
@@ -6875,9 +6957,11 @@ integrals, the Casselman--Wallach theory and Minkowski's bound on
 finite subgroups of $\mathrm{GL}_n(\Z)$
 (Definition~\ref{def:admissible} and the discussion of
 Theorem~\ref{thm:packages}).
-\item Some named results are not used. Clozel's purity lemma, the
-main theorem of complex multiplication and the theorem of Deligne
-and Ribet do not enter the Sha bound
+\item Some named results do not enter where one might look for
+them. Clozel's purity lemma, the main theorem of complex
+multiplication and the theorem of Deligne and Ribet are inputs of
+the archive's derivation of the Sha bound but enter none of the
+steps outlined in Chapter~\ref{ch:sha}
 (Remark~\ref{rem:unused-inputs}), and no height of a CM point and no
 Colmez-type sum of logarithmic derivatives enters the main term
 (Remark~\ref{rem:no-colmez}).
@@ -6887,8 +6971,11 @@ Colmez-type sum of logarithmic derivatives enters the main term
 \begin{remark}[transcribed theorems in the archive]\label{rem:ai-transcribed}
 The statements of the archive that transcribe published theorems are
 neither all genuine nor all hollow. Of $30$ sampled, $27$ are genuine
-statements about Mathlib objects. Of the $195$ theorems that produce
-them, $182$ cite theorems proved inside the archive.
+statements about Mathlib objects and one is the proposition
+\emph{True}; the three top-level slots are weaker than the theorems
+they are named after. Separately, of the $195$ theorems of the
+archive whose names end in \texttt{\_of\_literature}, $182$ cite
+theorems proved inside the archive.
 \end{remark}
 
 \begin{remark}[imports in the archive]\label{rem:ai-imports}
@@ -6905,14 +6992,6 @@ open, and the reader of the assembly should know of them.
 \begin{enumerate}[label=(\arabic*)]
 \item Whether the windowed Landau criterion is new as stated is a
 question (Question~\ref{q:landau-new}).
-\item In the supply of good pairs, the constant $4$ of the pointwise
-clause must be uniform in the exponent $\Delta$. The route described
-in Chapter~\ref{ch:hosts} gives a constant depending on $\Delta$,
-and the sharper bound on $L'(1,\chi)/L(1,\chi)$ that uniformity
-requires is not reconstructed there.
-\item The constant $401$ leaves a margin of one in the exponent
-over the $x^{400}$ twists that are needed; no step that uses the
-margin is identified (Remark~\ref{rem:windows-origin}).
 \item The bounds for the eigenspaces of the wrong parity inside the
 Sha bound are of the type of Vandiver's and Greenberg's conjectures,
 and Chapter~\ref{ch:sha} records that no published result of this
@@ -6926,13 +7005,8 @@ outlined, and the compact-group statement used in the construction
 of the Galois representations
 (Proposition~\ref{prop:compact-group}) is stated without an outline
 of proof.
-\item The step from the window exponent $2$ of the Sha bound to the
-exponent $3/2$ of the supply of hosts is
-Question~\ref{q:window-exponent}; see also
-Remark~\ref{rem:window-exponent}.
 \end{enumerate}
 \end{remark}
-\clearpage
 \clearpage
 \chapter{Smoothed Chebyshev functions and a windowed Landau criterion}
 \label{ch:landau}\label{sec:landau}
@@ -6967,7 +7041,7 @@ corresponding $L$-functions have no zero in $\operatorname{Re}s>
 \sigma_0$. Two features of the converse are used throughout. It needs
 only an \emph{upper} bound, provided
 the prime sum is a combination of twisted sums with positive weights.
-It needs the bound only on \emph{windows} $[Y,Y^\lambda]$ for
+It needs the bound only on \emph{windows} $[Y,Y^{1+\delta}]$ for
 arbitrarily large $Y$, not for all large $x$.
 
 \section[Conventions]%
@@ -7018,7 +7092,8 @@ and let $\chi$ be a Dirichlet character modulo $N$.
 \Sz(x)=\sum_{1\le n\le x}\Lambda(n)\Bigl(\frac{x}{n}-1\Bigr),
 \]
 and its \emph{normalised form} is $\Gz(x)=\Sz(x)-x\log x+(1+\gamma)x$.
-\item The \emph{real twisted function} of $\chi$ is
+\item For nonprincipal $\chi$, the \emph{real twisted function} of
+$\chi$ is
 \[
 G_\chi(x)=\sum_{1\le n\le x}\Lambda(n)\operatorname{Re}\chi(n)
 \Bigl(\frac{x}{n}-1\Bigr)+x\operatorname{Re}
@@ -7087,9 +7162,9 @@ integrated form:
 \]
 The double pole at $s=1$ contributes exactly $x\log x-(1+\gamma)x$,
 the pole at $s=0$ contributes $\log2\pi$, and the trivial zeros
-contribute $O(1/x)$. Hence
+contribute $O(x^{-2})$. Hence
 \[
-\Gz(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(1/x),
+\Gz(x)=\log2\pi-\sum_\rho\frac{x^\rho}{\rho(\rho-1)}+O(x^{-2}),
 \]
 the sum running over the nontrivial zeros of $\zeta$ and converging
 absolutely. For $\chi\ne1$ the term $xL'(1,\chi)/L(1,\chi)$ removes
@@ -7126,7 +7201,8 @@ functions $g_\chi$.
 \begin{definition}[character families]\label{def:charfamily}
 A \emph{character family} $F$ is a finite list of pairs
 $(\chi_i,a_i)$, where each $\chi_i$ is a Dirichlet character modulo
-some $N_i$ that is either the character modulo~$1$ or nontrivial, and
+some $N_i$ that is either the character modulo~$1$ or nonprincipal,
+and
 each $a_i>0$ is a real \emph{weight}. Its \emph{weighted Chebyshev
 function} is $G_F(y)=\sum_ia_i\operatorname{Re}g_{\chi_i}(y)$.
 \end{definition}
@@ -7142,8 +7218,12 @@ neighbourhood of $s=\sigma_c$.
 \end{theorem}
 
 \noindent See also \cite{Widder1941} and, for Dirichlet series,
-\cite{MontgomeryVaughan2007}. Applied to
-$\int_1^\infty(Cy^{\sigma_0}-G_F(y))y^{-s-1}\,dy$, it gives the
+\cite{MontgomeryVaughan2007}. Suppose that
+$G_F(y)\le Cy^{\sigma_0}$ for all $y\ge y_0$. Applied to
+$\int_{y_0}^\infty(Cy^{\sigma_0}-G_F(y))y^{-s-1}\,dy$, the theorem
+shows that this integral converges for
+$\operatorname{Re}s>\sigma_0$. The transform of $G_F$ is then
+holomorphic there, which gives the
 statement below with the bound assumed for \emph{all} large $y$. The
 version used in the argument assumes it only on windows.
 \begin{figure}[tbp]
@@ -7161,57 +7241,56 @@ the character modulo~$1$.
 \end{theorem}
 
 Step~(2) of the proof below uses how much of the mass of a Gamma
-kernel lies in one window. The next two statements give the correct
-rate and show that it does not improve as the expansion point moves
-to the right.
+kernel lies in one window. The next two statements give the rate
+and show that it does not improve as the expansion point moves to
+the right.
 
-For $k\ge0$ and $\lambda>0$ let $\mu_{k,\lambda}$ be the probability
-measure $\frac{\lambda^{k+1}}{k!}u^ke^{-\lambda u}\,du$ on $(0,\infty)$.
-It is the law of $Z/\lambda$, where $Z$ has the Gamma distribution
-with density $z^ke^{-z}/k!$; its mean is $(k+1)/\lambda$.
+For $k\ge0$ and $\eta>0$ let $\mu_{k,\eta}$ be the probability
+measure $\frac{\eta^{k+1}}{k!}u^ke^{-\eta u}\,du$ on $(0,\infty)$.
+It is the law of $Z/\eta$, where $Z$ has the Gamma distribution
+with density $z^ke^{-z}/k!$; its mean is $(k+1)/\eta$.
 
 \begin{proposition}[Gamma tails]\label{prop:gamma-tails}
-Let $k\ge0$, $\lambda>0$ and $0<t<1$, and put $h(t)=t-\log(1+t)$.
+Let $k\ge0$, $\eta>0$ and $0<t<1$, and put $h(t)=t-\log(1+t)$.
 Then $h(t)>0$ and
 \[
-\mu_{k,\lambda}\Bigl(\Bigl\{u:\Bigl|\frac{\lambda u}{k+1}-1\Bigr|
+\mu_{k,\eta}\Bigl(\Bigl\{u:\Bigl|\frac{\eta u}{k+1}-1\Bigr|
 \ge t\Bigr\}\Bigr)\le2e^{-(k+1)h(t)}.
 \]
 \end{proposition}
 
 \begin{proof}
 The function $h$ vanishes at $0$ and has derivative $t/(1+t)>0$, so
-$h(t)>0$. The variable $Z=\lambda u$ has moment generating function
+$h(t)>0$. The variable $Z=\eta u$ has moment generating function
 $\int_0^\infty e^{\theta z}z^ke^{-z}\,dz/k!=(1-\theta)^{-(k+1)}$ for
 $\theta<1$. Put $n=k+1$. For $0<\theta<1$, Markov's inequality applied
 to $e^{\theta Z}$ gives
-$\mu_{k,\lambda}(Z\ge n(1+t))\le(1-\theta)^{-n}e^{-\theta n(1+t)}$;
+$\mu_{k,\eta}(Z\ge n(1+t))\le(1-\theta)^{-n}e^{-\theta n(1+t)}$;
 with $\theta=t/(1+t)$ the right side is $e^{-nh(t)}$. Applied to
 $e^{-\theta Z}$ with $\theta=t/(1-t)$, it gives
-$\mu_{k,\lambda}(Z\le n(1-t))\le(1+\theta)^{-n}e^{\theta n(1-t)}
+$\mu_{k,\eta}(Z\le n(1-t))\le(1+\theta)^{-n}e^{\theta n(1-t)}
 =e^{-n(-t-\log(1-t))}$. The power series
 $-t-\log(1-t)=\sum_{j\ge2}t^j/j$ and $t-\log(1+t)=\sum_{j\ge2}
 (-1)^jt^j/j$ show $-t-\log(1-t)\ge h(t)$. Adding the two tails gives
 the claim.
 \end{proof}
 
-The rate $e^{-(k+1)h(t)}$ does not depend on $\lambda$, and nothing
+The rate $e^{-(k+1)h(t)}$ does not depend on $\eta$, and nothing
 better is true: the next proposition shows that the mass outside a
-window is not $O(\lambda^{-k})$, which is what an earlier version of
-step~(2) asserted.
+window is not $O(\eta^{-k})$.
 
 \begin{proposition}\label{prop:gamma-no-sigma-gain}
-For every $\lambda>0$, $U>0$ and $k\ge1$,
+For every $\eta>0$, $U>0$ and $k\ge1$,
 \[
-\mu_{k,\lambda}\bigl((0,\infty)\setminus[U,2U]\bigr)\ge8^{-(k+1)}.
+\mu_{k,\eta}\bigl((0,\infty)\setminus[U,2U]\bigr)\ge8^{-(k+1)}.
 \]
-In particular, for fixed $\lambda>8$ there is no constant $C'$ such
+In particular, for fixed $\eta>8$ there is no constant $C'$ such
 that, for arbitrarily large $U$, some $k\ge U$ has
-$\mu_{k,\lambda}((0,\infty)\setminus[U,2U])\le C'\lambda^{-k}$.
+$\mu_{k,\eta}((0,\infty)\setminus[U,2U])\le C'\eta^{-k}$.
 \end{proposition}
 
 \begin{proof}
-Put $a=\lambda U$; in the variable $z=\lambda u$ the claim is that
+Put $a=\eta U$; in the variable $z=\eta u$ the claim is that
 $Z\notin[a,2a]$ with probability at least $8^{-(k+1)}$. If
 $a\ge k/2$, then
 \[
@@ -7225,9 +7304,9 @@ $a<k/2$, then $2a<k$ and
 \mu(Z>2a)\ge\frac1{k!}\int_k^{k+1}z^ke^{-z}\,dz
 \ge\frac{k^k}{k!}e^{-(k+1)}\ge e^{-(k+1)}\ge8^{-(k+1)} .
 \]
-For the second sentence, $8^{-(k+1)}\le C'\lambda^{-k}$ forces
-$C'\ge(\lambda/8)^k/8$, which is unbounded as $k\ge U\to\infty$ when
-$\lambda>8$.
+For the second sentence, $8^{-(k+1)}\le C'\eta^{-k}$ forces
+$C'\ge(\eta/8)^k/8$, which is unbounded as $k\ge U\to\infty$ when
+$\eta>8$.
 \end{proof}
 
 The proof compares two estimates for the Taylor coefficients of a
@@ -7264,18 +7343,21 @@ $c_k(s_0)=\frac1{k!}\int_0^\infty g(u)u^ke^{-s_0u}\,du$. The
 kernel $u^ke^{-\sigma u}$ peaks at $u=k/\sigma$. Fix the window
 $W=[U,(1+\delta)U]$ with $U\ge1$; in the variable $y=e^u$ it is the
 window $[Y,Y^{1+\delta}]$ with $Y=e^U$
-(Figure~\ref{fig:gamma-kernel}). Put $\lambda=\sigma-2$, assume
-$\lambda\ge4/\delta$, and choose $k$ with
-$k+1=\lceil\lambda(1+\delta/2)U\rceil$, so that $k+1\ge\lambda U$.
+(Figure~\ref{fig:gamma-kernel}). Put $\eta=\sigma-2$, assume
+$\eta\ge4/\delta$, and choose $k$ with
+$k+1=\lceil\eta(1+\delta/2)U\rceil$, so that $k+1\ge\eta U$.
 With $t=\delta/(4+3\delta)$, every $u\notin W$ has
-$|\lambda u/(k+1)-1|\ge t$, so by Proposition~\ref{prop:gamma-tails}
+$|\eta u/(k+1)-1|\ge t$, so by Proposition~\ref{prop:gamma-tails}
 \[
-\mu_{k,\lambda}\bigl((0,\infty)\setminus W\bigr)\le
+\mu_{k,\eta}\bigl((0,\infty)\setminus W\bigr)\le
 2e^{-(k+1)h(t)} .
 \]
-The rate depends on $\delta$ but not on $\sigma$; by
-Proposition~\ref{prop:gamma-no-sigma-gain} no bound of the form
-$C'\sigma^{-k}$ holds.
+The rate depends on $\delta$ but not on $\sigma$. No bound of the
+form $C'\sigma^{-k}$ holds: for $\delta\le1$ this is
+Proposition~\ref{prop:gamma-no-sigma-gain}, since then
+$W\subset[U,2U]$, and for $\delta>1$ the proof of that proposition,
+with the cases split at $a\ge k/(1+\delta)$, gives a lower bound of
+the same form with another constant in place of $8$.
 \item\label{item:landau-s3}
 \emph{The window bound.} We may take $C\ge0$. By
 Proposition~\ref{prop:realcomplex}\ref{item:rc-integral} and
@@ -7284,49 +7366,105 @@ On $W$ we have $g\le R(u):=Ce^{\sigma_0u}$, hence
 $|g|+g\le2R$ there, and off $W$ we have $|g|+g\le2Ae^{2u}$. Since
 $g$ is real,
 \[
+\begin{aligned}
 |c_k(\sigma+it_0)|+\operatorname{Re}c_k(\sigma)
-\le\frac1{k!}\int_0^\infty(|g|+g)u^ke^{-\sigma u}\,du
-\le\frac{2C}{(\sigma-\sigma_0)^{k+1}}
+&\le\frac1{k!}\int_0^\infty(|g|+g)u^ke^{-\sigma u}\,du\\
+&\le\frac{2C}{(\sigma-\sigma_0)^{k+1}}
 +\frac{4Ae^{-(k+1)h(t)}}{(\sigma-2)^{k+1}} .
+\end{aligned}
 \]
 If $\sigma$ is so large in terms of $\delta$ that
 $e^{-h(t)}(\sigma-\sigma_0)<\sigma-2$, the right side is at most
 $C''(\sigma-\sigma_0)^{-(k+1)}$ with $C''=2C+4A$.
-\item \emph{The contradiction.} A zero with $\operatorname{Re}\rho>
-\sigma_0$ gives, through the pole of $\widehat g_F$ nearest to
-$\sigma$ (real, or an isolated nearest complex pole after a choice
-of $t_0$), a lower bound $c\,r^{-(k+1)}$ on the Taylor coefficients
-for all large $k$, with $c>0$ and $r$ the distance from the expansion
-point to the pole used. That pole has real part $>\sigma_0$, so
-$r<\sigma-\sigma_0$, and the lower bound contradicts
-step~\ref{item:landau-s3} once $k$ is large, that is, once $U$ is
-large ($k+1\ge(\sigma-2)U$). One window per coefficient suffices,
-because the
-lower bound holds for all large $k$ and not only along a subsequence.
+\item \emph{The contradiction.} Let $Z$ be the set of poles of
+$\widehat g_F$ in $\operatorname{Re}s>0$, keep $\sigma$ as in
+step~\ref{item:landau-s3}, and suppose that some $\rho_0\in Z$ has
+$\operatorname{Re}\rho_0>\sigma_0$. The closed disc
+$|s-\sigma|\le\sigma-\sigma_0$ lies in $\operatorname{Re}s>0$ and
+contains only finitely many points of $Z$. One of two cases holds.
+
+\emph{Case A.} There are a real $\beta\in Z$ with $\beta>\sigma_0$
+and $r$ with $\sigma-\beta<r\le\sigma-\sigma_0$ such that $\beta$ is
+the only pole in $|s-\sigma|<r$. By step~(1) the residue $c$ at
+$\beta$ is positive, and for $\sigma-\beta<r'<r$ Cauchy's estimate
+applied to $\widehat g_F(s)-c/(s-\beta)$ gives
+$c_k(\sigma)=c\,(\sigma-\beta)^{-(k+1)}+O(r'^{-k})$. So
+$|c_k(\sigma)|+\operatorname{Re}c_k(\sigma)\ge
+c\,(\sigma-\beta)^{-(k+1)}$
+for all large $k$. With $t_0=0$ this contradicts
+step~\ref{item:landau-s3}, because $\sigma-\beta<\sigma-\sigma_0$.
+
+\emph{Case B.} Otherwise there are $D\le\sigma-\sigma_0$ and
+$\rho_1\in Z$ such that no pole lies in $|s-\sigma|<D$ and
+$\sigma-\operatorname{Re}\rho_1<D$. (If the closed disc contains no
+pole, take $D=\sigma-\sigma_0$ and $\rho_1=\rho_0$. Otherwise let
+$D$ be the least distance from $\sigma$ to a pole. If a nonreal pole
+lies on $|s-\sigma|=D$, take it as $\rho_1$. If only the real point
+$\sigma-D$ does, then either $D<\sigma-\sigma_0$ and we are in
+Case~A, or $D=\sigma-\sigma_0$ and $\rho_1=\rho_0$ serves.) The
+point $\sigma+i\operatorname{Im}\rho_1$ is at distance less than $D$
+from $\rho_1$. Hence for all but finitely many $t_0$ near
+$\operatorname{Im}\rho_1$ exactly one pole $\rho$ is nearest to
+$\sigma+it_0$, at a distance $d<D$. The residue at $\rho$ is nonzero
+by step~(1), which uses the positivity of the weights. So
+$|c_k(\sigma+it_0)|\ge c\,d^{-(k+1)}$ for all large $k$, with some
+$c>0$. Since $\widehat g_F$ is holomorphic in $|s-\sigma|<D$,
+Cauchy's estimate gives $|c_k(\sigma)|\le MD'^{-k}$ for any $D'$
+with $d<D'<D$. Therefore
+\[
+|c_k(\sigma+it_0)|+\operatorname{Re}c_k(\sigma)\ge
+c\,d^{-(k+1)}-MD'^{-k}\ge\tfrac c2\,d^{-(k+1)}
+\]
+for all large $k$, which contradicts step~\ref{item:landau-s3}
+because $d<D\le\sigma-\sigma_0$.
+
+In both cases the lower bound holds for all large $k$, and not only
+along a subsequence, so one window per coefficient suffices. Also
+$k$ is large once $U$ is large, because $k+1\ge(\sigma-2)U$. It is
+natural
+to expect that the pole of $\widehat g_F$ nearest to $\sigma$ has
+real part greater than $\sigma_0$ once some pole does. In fact it
+need not: with $\sigma_0=0.6$, $\sigma=100$ and a hypothetical zero
+at $0.7+10^6i$, the pole nearest to $\sigma$ is the first zero of
+$\zeta$, with real part $1/2$. This is why the proof uses a
+pole-free disc about $\sigma$ and a second expansion point.
 \qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[a correction]\label{rem:gamma-correction}
-An earlier version of step~(2) asserted that all but a proportion
-$C'/\sigma^k$ of the kernel's mass lies in the window. That is false
-(Proposition~\ref{prop:gamma-no-sigma-gain}). Hilaf Hasson found the
-error, with an AI-assisted reading of the earlier version, and gave
-the counterexample of Proposition~\ref{prop:gamma-no-sigma-gain}.
-Steps~(2) and~(3) above use the correct rate of
-Proposition~\ref{prop:gamma-tails} instead. The rate
+\begin{remark}[the rate of the Gamma kernel]
+\label{rem:gamma-correction}
+One might expect that all but a proportion $C'/\sigma^k$ of the
+kernel's mass lies in the window, since the kernel
+$u^ke^{-\sigma u}$ decays faster as $\sigma$ grows. That is false:
+the counterexample of Proposition~\ref{prop:gamma-no-sigma-gain} is
+due to Hilaf Hasson. Steps~(2) and~(3) above use the rate of
+Proposition~\ref{prop:gamma-tails}. The rate
 $e^{-(k+1)h(t)}$ suffices because $k+1$ is of size $\sigma U$, so it
 beats the trivial growth $e^{2u}$ of $g$ once $\sigma$ is large in
-terms of~$\delta$. Steps~(1) and~(4) are unchanged, and the outline
-remains an outline: step~(4), including the choice of $t_0$ when the
-nearest pole is not real, is not written out here.
+terms of~$\delta$. The corresponding Lean lemma bounds the
+unnormalised
+integral
+$\int_{(0,\infty)\smallsetminus W}u^ke^{-(\sigma-2)u}\,du/k!$ by
+$C\sigma^{-k}$, for one $\sigma$ depending on $\delta$. Since the
+full integral is $(\sigma-2)^{-(k+1)}$, this is the statement
+$\mu_{k,\sigma-2}((0,\infty)\smallsetminus W)\le
+C(\sigma-2)(1-2/\sigma)^k$, which agrees with
+Proposition~\ref{prop:gamma-tails}. It is not a bound
+$C'\sigma^{-k}$ for the proportion of mass.
 \end{remark}
 
 \begin{remark}[why the weights must be positive]\label{rem:positivity}
 Theorem~\ref{thm:windowed-landau} assumes only an upper bound for
-$G_F$. This suffices because, with positive weights, the residues of
-$\widehat g_F$ at real zeros in $(0,1)$ all have one sign, so a
-hypothetical real zero cannot be cancelled by another. The argument
+$G_F$. This suffices because, with positive weights, the residue of
+$\widehat g_F$ at every zero is a nonzero multiple of
+$-1/(\rho(\rho-1))$, so no zero is cancelled by another, and at a
+real zero in $(0,1)$ the residue is positive. It is natural to
+expect that the positivity used is that of the coefficients
+$\Lambda(n)$. In fact the sign of the coefficients
+$\Lambda(n)\chi(n)$ plays no part: the windowed argument uses the
+inequality $|g|+g\le2R$ on the window and nothing about the sign of
+$g$ elsewhere. The argument
 must therefore produce an upper bound for a \emph{positive}
 combination of $\Gz$ and the functions $\operatorname{Re}g_\psi$. The
 weights that occur are $1$ and $(3o+1)^{-1}$
@@ -7348,7 +7486,8 @@ where $c_\beta>0$ is the sum of the weights times the multiplicities
 of $\beta$ (step~(1) of the proof), and positive weights
 give all such residues one sign.
 The Taylor expansion at a point $\sigma$ far to the right then
-has every coefficient bounded below, which contradicts the bound on
+has all coefficients of large index bounded below, after the sign
+$(-1)^k$, which contradicts the bound on
 windows. The disc is drawn as an ellipse because the two axes have
 different scales.}
 \label{fig:landau}
@@ -7384,7 +7523,8 @@ finite sets of primitive characters closed under inversion.
 \item A \emph{level} $\lev$ consists of a finite set $\Kept(\lev)$ of
 primitive Dirichlet characters that contains the character
 modulo~$1$ and is closed under inversion, an optional
-\emph{exceptional character} $\psi_{\mathrm{exc}}\in\Kept(\lev)$, and
+\emph{exceptional character} $\psi_{\mathrm{exc}}\in\Kept(\lev)$,
+which is real and odd, and
 a natural number $o(\lev)$. The elements of $\Kept(\lev)$ are its
 \emph{kept characters}.
 \item The \emph{weight} of $\psi\in\Kept(\lev)$ is $\wt(\psi)=1$ if
@@ -7431,7 +7571,8 @@ window criterion at $\lambda$.
 Let $F$ be the character family whose pairs are $(1,1)$, for the
 character modulo~$1$, and $(\psi,\wt(\psi))$ for
 $\psi\in\Kept(\lev)$, $\psi\ne1$. A primitive character is either the
-character modulo~$1$ or nontrivial, and every weight is positive, so
+character modulo~$1$ or nonprincipal, and every weight is positive,
+so
 $F$ is a character family. Since $g_1=G=\Gz$ on $y>0$
 (Proposition~\ref{prop:realcomplex}\ref{item:rc-zeta}), $G_F=G_{\lev}$. Let
 $\sigma_0\in(0,1)$ and suppose that $\{x:G_{\lev}(x)\le x^{\sigma_0}\}$
@@ -7444,7 +7585,7 @@ nonvanishing.
 
 The windows that occur are pictured in Figure~\ref{fig:windows}: the
 Sha bound gives exponent $2$, the supply of hosts is stated with
-$3/2$ (Question~\ref{q:window-exponent}), and
+$3/2$ (Proposition~\ref{prop:window-rescaling}), and
 Theorem~\ref{thm:level-criterion} accepts any exponent $\lambda>1$.
 
 \begin{figure}[htbp]
@@ -7456,9 +7597,10 @@ every range $[X^{1/J},X]$ a pigeonhole argument over the at most $R$
 exceptional Tate twists finds a window on which all of them are small
 (Theorem~\ref{thm:windows-pigeonhole},
 Remark~\ref{rem:windows-origin}). The supply of hosts is stated
-with windows $[W,W^{3/2}]$; a window $[Y,Y^2]$ contains
-$[Y,Y^{3/2}]$, and the step between the two statements is not
-reconstructed (Question~\ref{q:window-exponent}).
+with windows $[W,W^{3/2}]$. They come from the windows $[Y,Y^2]$ by
+a change of scale by a constant, and not from the inclusion
+$[Y,Y^{3/2}]\subset[Y,Y^2]$
+(Proposition~\ref{prop:window-rescaling}).
 Theorem~\ref{thm:windowed-landau} needs only windows
 $[Y,Y^{1+\delta}]$ for arbitrarily large $Y$. Here $R=3$; positions
 and widths are illustrative.}
@@ -7478,14 +7620,18 @@ primitive Dirichlet character $\chi'$ and every $s$ with
 $\operatorname{Re}s>1/2$, where $s\ne1$ when $\chi'$ is the character
 modulo~$1$.
 
-\begin{theorem}[Riemann, Hecke \cite{Davenport2000,Riemann1859}]
+\begin{theorem}[functional equation {\cite[Ch.~9]{Davenport2000}}]
 \label{thm:fe}
 Let $\chi$ be a primitive Dirichlet character modulo $N$. Then there is
 $\epsilon(\chi)\in\C$ with $|\epsilon(\chi)|=1$ and
 $\xi(s,\chi)=\epsilon(\chi)\xi(1-s,\overline\chi)$ for all $s\ne0,1$.
 \end{theorem}
 
-\noindent For $N=1$ this is Riemann's functional equation.
+\noindent For $N=1$ this is Riemann's functional equation
+\cite{Riemann1859}. For real characters the equation was first
+given by Hurwitz in 1882, and the proof for a general primitive
+character, by the transformation formula of a theta function, is
+in \cite[Ch.~9]{Davenport2000}.
 
 \begin{proposition}\label{prop:imprimitive}
 Let $\chi$ be a Dirichlet character modulo $N$, induced by the
@@ -7552,14 +7698,15 @@ $L(s,\chi^*)$ by part~\ref{item:imprim-euler}, so it lies on the line.
 Now let $\zeta(s)=0$ with $s\ne1$ and $s\notin\{-2,-4,\dots\}$. By
 part~\ref{item:imprim-zeta} and (H) for the character modulo~$1$,
 $\operatorname{Re}s\le1/2$. If $0<\operatorname{Re}s<1$, then
-$\operatorname{Re}s=1/2$ by the first paragraph. If
-$\operatorname{Re}s\le0$, then $\operatorname{Re}(1-s)\ge1$, so
-$\zeta(1-s)\ne0$ by (H). For $s\ne0$ the functional equation
+$\operatorname{Re}s=1/2$ by the first paragraph. Let
+$\operatorname{Re}s\le0$. The case $s=0$ does not
+occur, as $\zeta(0)=-1/2$. For $s\ne0$ we have $1-s\ne1$ and
+$\operatorname{Re}(1-s)\ge1$, so
+$\zeta(1-s)\ne0$ by (H). The functional equation
 $\pi^{-s/2}\Gamma(s/2)\zeta(s)=\pi^{-(1-s)/2}\Gamma((1-s)/2)
 \zeta(1-s)$ then has a nonzero finite right-hand side, so
 $\zeta(s)=0$ forces a pole of $\Gamma(s/2)$, that is,
-$s\in\{-2,-4,\dots\}$, which was excluded. The case $s=0$ does not
-occur, as $\zeta(0)=-1/2$.
+$s\in\{-2,-4,\dots\}$, which was excluded.
 \end{proof}
 
 \begin{remark}[the step to the Riemann hypothesis]
@@ -7576,7 +7723,6 @@ part~\ref{item:imprim-line}, it is applied to $\overline\chi$ at a
 zero of $\xi(s,\chi)$, so the root number multiplies zero and none of
 its properties is used.
 \end{remark}
-\clearpage
 \clearpage
 \chapter{Host fields and averaging over auxiliary primes}
 \label{ch:hosts}\label{sec:hosts}
@@ -7644,7 +7790,7 @@ $2$-power cyclotomic part through $h_0$ and the part cut out by
 $\psi$.
 
 \begin{definition}[hosts]\label{def:host}
-Let $\phi$ be a frame.
+Let $\phi$ be a frame with $\nu\ge2$.
 \begin{enumerate}[label=(\arabic*)]
 \item A \emph{host} $\mathcal H$ for $\phi$ consists of:
 \begin{enumerate}[label=(\roman*)]
@@ -7659,7 +7805,8 @@ through the first sign of $\{\pm1\}^2$, and with an embedding
 $E\hookrightarrow\Q(\zeta_{Q_Sqd})$;
 \item an Artin map $(\Z/Q_Sqd\Z)^\times\to\GG$, compatible with the
 cyclotomic action, sending $-1$ to $c$, compatible with $h_0$ on the
-$2$-power part, with inertia at $d$ of order at most $2$ and inertia
+$2$-power part, with inertia at $d$ contained in $\{1,\iota\}$ and
+inertia
 at $q$ of exponent $2$.
 \end{enumerate}
 \item The \emph{modulus} of $\mathcal H$ is $N_{\mathcal H}=Q_Sqd$.
@@ -7829,7 +7976,9 @@ are a frame $\phi$ with exponent $\nu$ and $|A|=c_\psi2^\nu$, and a host
 $\mathcal H$ for $\phi$ with auxiliary primes $q,d$, such that, for
 $S=\Kept(\lev_\psi)$: the index of $\phi$ is $o(\lev_\psi)$, the host
 has kept characters in $X_+$, it keeps the exceptional character of
-$\lev_\psi$, and it has twist form for $\psi$.
+$\lev_\psi$, and it has twist form for $\psi$. Moreover
+$N_\psi\mid Q_S$ and $Q_S\mid\operatorname{lcm}(2^{\nu+2},N_\psi)$;
+in particular every prime divisor of $Q_S$ divides $2N_\psi$.
 \end{theorem}
 
 \begin{proof}[Idea of proof]
@@ -7877,7 +8026,9 @@ divides $d+1$.
 \end{definition}
 
 The upper bound $\eps<1/52$ is fixed once and for all and recurs in
-the statements below. Only small values of $\eps$ are used in the end:
+the statements below. One place where it is used is the constant $4$
+of a good pair (proof outline of Theorem~\ref{thm:good-pairs}). Only
+small values of $\eps$ are used in the end:
 the proof of Theorem~\ref{thm:zero-free-primitive} lets $\eps\to0$.
 
 For a window pair, $d\equiv-1\pmod p$ for every odd prime
@@ -7911,9 +8062,13 @@ the scale. From $\pi_i\equiv1$ modulo $N_{\mathcal H}$ one gets
 $\varpi_i\equiv1\pmod{N_{\mathcal H}}$, so $\varpi_i$ splits
 completely in $\Q(\zeta_{N_{\mathcal H}})$ and hence in $E$. The norm
 primes are level primes at which the local type of the automorphic
-forms is prescribed; they enter the later chapters only through
+forms is prescribed; they enter the slope record only through
 $\lgv$, in the upper link (Definition~\ref{def:upper-link}) and in the
-ties (Definition~\ref{def:tied}). They are distinct from the auxiliary
+ties (Definition~\ref{def:tied}). Packages, the vanishing condition
+of the upper link, the member hypothesis of the covolume condition
+(Definition~\ref{def:covolume-condition}) and the uniformity
+conditions of a family also refer to them. They are distinct from
+the auxiliary
 primes $q,d$ and from the core generator $\alpha_0$ of the frame.
 
 \begin{definition}[shares and the explicit-formula condition]
@@ -8069,17 +8224,24 @@ possible exceptional zero (Remark~\ref{rem:classical-inputs}), gives
 cancellation, unless the character is determined by the
 progression. The hypothesis on $m_0$ says that $m_0$
 has no prime factor in $(Y^{\eps/5},Z]$. The terms $n=p^r$ whose
-symbol is constant on the progression ($p\le Y^{\eps/5}$, or $r$
+symbol is constant on the progression ($p\mid m_0$, hence
+$p\le Y^{\eps/5}$; or $r$
 even) contribute $O(y^{1/2}+Y^{\eps/5}\log Y)$ to the head sum,
-which is within the bound. This is a large-sieve type argument.
+which is within the bound.
 \end{proof}
 
 \begin{remark}[a heuristic]\label{rem:indep-signs}
-For $n\le(\log q)^{O(1)}$ the values $(n/q)$ behave like independent
-signs as $q$ runs over primes, by the prime number theorem in
-progressions to the modulus $\prod_{p\le n}p$, which is small on the
-logarithmic scale of $q$. This is why the head sums are small on
-average. In this step no circularity with the Riemann hypothesis
+For $n,n'\le(\log q)^{O(1)}$ with $nn'$ not a square, the symbol
+$(nn'/q)$ averages to nearly $0$ as $q$ runs over the primes of a
+progression, by the prime number theorem in progressions to a
+modulus $\ll nn'm_0$, whose logarithm is small compared with
+$\log q$. So the terms of a head sum are orthogonal in pairs on
+average over $q$, which is why the head sums are small in mean
+square. Joint independence of the signs $(p/q)$, $p\le n$, is not
+used, and it is not available by this route: it would need the
+modulus $\prod_{p\le n}p\approx e^n$, which is far larger than $q$
+in the range of $n$ used. In this step
+no circularity with the Riemann hypothesis
 appears: the moduli of the progressions are far smaller than $q$.
 \end{remark}
 
@@ -8123,10 +8285,12 @@ Then $|B|\le CQ^{1/4}$.
 
 \begin{proof}[Idea of proof]
 The input is a zero-density estimate for boxes near
-$\operatorname{Re}s=1$ \cite{MontgomeryVaughan2007}: the number of
+$\operatorname{Re}s=1$, summed over the primitive characters of
+conductor at most $Q$ \cite[Theorem~12.2]{Montgomery1971}; see also
+\cite[Theorem~6]{Gallagher1970}. It shows that the number of
 primitive characters of conductor at most $Q$ with a zero in
-$\operatorname{Re}s>1-1/400$, $|\operatorname{Im}s|\le Q$, is a small
-power of $Q$. Since $q>r_1\ge r$, distinct $q\in B$ give characters
+$\operatorname{Re}s>1-1/400$, $|\operatorname{Im}s|\le Q$, is
+$O(Q^{1/4})$. Since $q>r_1\ge r$, distinct $q\in B$ give characters
 of distinct conductors $rq$, so $|B|$ is at most that count.
 \end{proof}
 
@@ -8157,10 +8321,12 @@ $|\operatorname{Im}s|\le Q$, the contour can be moved to
 $\operatorname{Re}s=1-1/400$ below height $Q$, at a cost of
 $Z^{-1/400}=Y^{-\Delta}$ times factors polynomial in $\log Q\le
 Y^{\eps/4}$; the truncation error is controlled because $Q$ is large
-compared with $\log Z$. The head of $L'/L(1,\chi)$ is at most $\log Z\ll
-\Delta\log Y$. Our route therefore gives $C$ depending on $\Delta$;
-the statement has $C$ uniform in $\Delta$, and we do not reconstruct
-the sharper bound on $L'(1,\chi)/L(1,\chi)$ that this requires. This
+compared with $\log Z$. The constant $C$ is uniform in $\Delta$.
+The head of $L'/L(1,\chi)$ truncated at $Z$ would only be
+$\ll\Delta\log Y$. For the bound on $L'(1,\chi)/L(1,\chi)$ the
+series is therefore truncated at $Y^{400}$ and not at $Z$, the tail
+estimate being the case $\Delta=1$, and the head is then at most
+$400\log Y+O(1)$. This
 is of
 Littlewood type
 \cite{Littlewood1928}, with the zero-free box in place of the
@@ -8168,7 +8334,8 @@ generalised Riemann hypothesis. Littlewood's bound is for
 $L(1,\chi)$, and the bound here is for $L'(1,\chi)/L(1,\chi)$.
 \end{proof}
 
-With these four estimates good pairs exist at every large scale (Figure~\ref{fig:averaging-flow}).
+With these four estimates good pairs exist at every large scale
+(Figure~\ref{fig:averaging-flow}).
 
 \begin{theorem}[Alp\"oge]\label{thm:good-pairs}
 Let $M>0$ be an integer, $0<\eps<1/52$ and $\Delta\ge1$. There is
@@ -8196,8 +8363,17 @@ same way with $q$ fixed, taking $\kappa=\xi\chi_q^i$ for the twists
 with $j=1$, in the class $d\equiv-1$ modulo
 $q\prod_{3\le p\le Y^{\eps/5}}p$, so that $(q,d)$ is a window pair
 (Definition~\ref{def:scales}). The constant $4$ in
-clause~\ref{item:gp-pointwise} uses that the constant $C$ of
-Proposition~\ref{prop:box-from-headsum} does not depend on $\Delta$.
+clause~\ref{item:gp-pointwise} does not come from the constant $C$
+of Proposition~\ref{prop:box-from-headsum}. It comes from a second
+bound of Littlewood type: a nonprincipal
+character $\chi$ of modulus at most $Q$ with a zero-free box of
+height $Q$ satisfies
+$\lvert L'(1,\chi)/L(1,\chi)\rvert\le1000\log\log Q+O(1)$, by
+truncation of the series at $(\log Q)^{1000}$. For the heights that
+occur, $\log Q\le3Y^{\eps/5}\log^2Y$, so
+$\log\log Q\le(\eps/5)\log Y+2\log\log Y+O(1)$ and the bound is
+$200\,\eps\log Y+o(\log Y)$. This is at most $4\log Y$ for large $Y$
+because $\eps<1/52$.
 \end{proof}
 
 Good pairs give the pointwise clause of
@@ -8264,8 +8440,10 @@ The classical inputs to the averaging are of the following kinds.
 \item Siegel's theorem \cite{Siegel1935}, with its Siegel--Walfisz
 form in progressions \cite{Walfisz1936}.
 \item The Deuring--Heilbronn phenomenon in the Linnik range
-\cite{Linnik1944}.
-\item A log-free zero-density estimate \cite{Gallagher1970}, behind
+\cite{Linnik1944a}; see also \cite{Linnik1944}.
+\item A zero-density estimate near $\operatorname{Re}s=1$
+\cite[Theorem~12.2]{Montgomery1971},
+\cite[Theorem~6]{Gallagher1970}, behind
 Proposition~\ref{prop:zero-box}.
 \item Mean squares of real character sums
 \cite{Montgomery1971,HeathBrown1995}, behind
@@ -8276,7 +8454,6 @@ None of
 Propositions~\ref{prop:meansq}--\ref{prop:box-from-headsum} assumes a
 hypothesis of Riemann type.
 \end{remark}
-\clearpage
 \clearpage
 \chapter{The balance identity and Fourier analysis on the Galois group}
 \label{ch:balance}\label{sec:balance}
@@ -8382,6 +8559,7 @@ $I_p=0$ for every prime $p\notin S\cup\{d\}$, $I_p\subset\Phi$ and
 $\Frob_p\in\Phi$ for every $p\in S$, and $I_d=\{0,s_0\}$.
 \item The data $D$ satisfy the \emph{host facts} if $q_1$ and $d$ are
 distinct odd primes and $D$ is split outside $d$ on $\{2,q_1\}$.
+This is the case of a host whose $Q_S$ is a power of $2$.
 \item Let $\mathcal H$ be a host (Definition~\ref{def:host}) with
 modulus $N=N_{\mathcal H}$, auxiliary primes $q,d$ and Artin map
 $\mathrm{Art}\colon(\Z/N\Z)^\times\to\GG$, with $H=A$. The
@@ -8408,6 +8586,33 @@ which is defined because $\chi_\theta\ne1$ for $\theta\ne\theta_0$, so
 that $\GPsi_\theta=g_{\chi_\theta}$ (Definition~\ref{def:chebyshev}).
 The ties of Definition~\ref{def:tied} impose this choice. For the
 identity below, $\ell$ is arbitrary.
+
+\begin{proposition}\label{prop:host-split}
+Let $\mathcal H$ be a host (Definition~\ref{def:host}) with modulus
+$Q_Sqd$. Its arithmetic data are split outside $d$ on the set $S$ of
+primes dividing $Q_Sq$.
+\end{proposition}
+
+\begin{proof}
+We have $2\in S$ since $2^{\nu+2}\mid Q_S$, and $q\in S$. Also
+$d\notin S$, since $\gcd(Q_S,qd)=1$ and $q\ne d$. A prime
+$p\nmid N_{\mathcal H}$ has $I_p=0$ by definition. Let $p\in S$. The
+field $K=\Q(\sqrt{-d})$ has discriminant $-d$, so it is unramified
+at $p$ and $I_p\subset\Phi$. The prime $p$ splits in $K$: for $p=2$
+because $d\equiv7\pmod8$, for $p=q$ because $(-d/q)=1$, and for an
+odd $p\mid Q_S$ by the definition of a host. So $\Frob_p\in\Phi$.
+Finally $I_d\subset\{0,s_0\}$ by condition (iv) of
+Definition~\ref{def:host}, where $s_0$ is the element $\iota$ in
+additive notation, and $I_d\ne0$ because $d$ ramifies in
+$K\subset E$.
+\end{proof}
+
+\noindent The proof uses condition (iv) of
+Definition~\ref{def:host} in full. The weaker condition that the
+inertia at $d$ has order at most $2$ would not give
+$I_d=\{0,s_0\}$: a group of order $2$ can also be generated by $c$
+or by an element $((-1,1),\alpha)$ with $2\alpha=0$ and
+$\alpha\ne0$.
 
 \begin{definition}[prime sum, main term and defect]\label{def:ask}
 Let $D$ be arithmetic data for $\GG=V_4\times H$
@@ -8671,12 +8876,14 @@ Definition~\ref{def:ask} for $D$, $\ell$ and $N$.
 \end{enumerate}
 \end{definition}
 
-\noindent At the sizes used later, $b=\exp(x^\eps)$, $a_\tau\approx
-xb$, $X^\flat=\exp(x^{\eps/3})$ and $b'=a/X^\flat$
+\noindent At the sizes used later, $b=\exp(x^\eps)$ and
+$a_\tau\approx xb$ (Definition~\ref{def:scales}),
+$X^\flat=\exp(x^{\eps/3})$ and $b'=xb/X^\flat$
 (Definition~\ref{def:scales}). A thick weight therefore tests
 $\GPsi_\theta$ at $a_\tau/w\approx x$, and a thin weight tests it at
 $a_\tau/w\ge X^\flat/2$ approximately, where the thin-scale bound, an
-estimate of prime number theorem type, applies (Figure~\ref{fig:thick-thin}). The bound is required
+estimate of prime number theorem type, applies
+(Figure~\ref{fig:thick-thin}). The bound is required
 from $X^\flat/3$ on because the exact lower bound is
 $a_\tau/w\ge(x-1)b/(2b')$, and the factor $(x-1)/x$ that this loses
 against $X^\flat/2$ is absorbed by passing from $1/2$ to $1/3$.
@@ -8736,7 +8943,8 @@ $6f(x+1)(\eta+1)\le b/x$.
 \end{definition}
 
 \noindent Proposition~\ref{prop:sqrtx} shows that, under the rest-size
-conditions, $xm\le k$ and $m\le x^{1/2+\eps/2}$, the bracket divided by
+conditions, $xm\le k$, $m\le x^{1/2+\eps/2}$ and $n_{T_2}\le n$, the
+bracket divided by
 $n_Tmb$ is of size $x^{1/2+O(\eps)}$. The square root in the final
 bound comes from that computation.
 
@@ -8891,7 +9099,8 @@ and $\Xi\subset X_+\subset\Psi(A_0)$.
 \item\label{item:ah-s3}
 The characters of $\GG$ trivial on $0\times A$ are $\theta_0$,
 $\omega$, $\chi_K$ and $\chi_K\omega$, and only $\theta_0$ and $\omega$
-take the value $1$ at $s_0$ (Figure~\ref{fig:kept-grid}). So the kept characters of weight $1$ are
+take the value $1$ at $s_0$ (Figure~\ref{fig:kept-grid}). So the
+kept characters of weight $1$ are
 $\theta_0$ and, when the level has an exceptional character, $\omega$,
 with $\chi_\omega=\chi_{\omega_q}=\psi_{\mathrm{exc}}$ because the host
 keeps the exceptional character. This matches the weights of
@@ -8946,7 +9155,8 @@ Then $G_A(x)\le x^{1/2+(C+3)\eps}+\Sigma_A(x)$.
 \end{theorem}
 
 \begin{proof}[Proof (outline)]
-The argument has five elementary steps (Figure~\ref{fig:core-steps}). Its only analytic input is
+The argument has five elementary steps
+(Figure~\ref{fig:core-steps}). Its only analytic input is
 the classical prime number theorem behind the thin-scale bound.
 \begin{enumerate}[label=(\arabic*)]
 \item Write $\gap(u_0)$ through the balance identity, as displayed
@@ -8974,8 +9184,11 @@ the share clause of the character conditions
 are collected in $\Sigma_A(x)$.
 \item Divide by $|\Top|\,m\,b\,\delta_2/2$, where
 $\delta_2=|\Top_2|/n$ is the proportion of thick shifts. By
-Proposition~\ref{prop:sqrtx} and the rest-size conditions, the
-bracket $x^{C\eps}\Err$ then becomes at most $x^{1/2+(C+3)\eps}$ for
+Proposition~\ref{prop:sqrtx}, which applies because
+$\Top_2\subset H$ gives $n_{T_2}\le n$, by the rest-size conditions
+and by $2/\delta_2\le2x^\eps$, the
+bracket $x^{C\eps}\Err$ then becomes at most
+$20\,x^{1/2+(C+21/8)\eps}\le x^{1/2+(C+3)\eps}$ for
 large $x$.
 \end{enumerate}
 \end{proof}
@@ -8991,7 +9204,6 @@ Theorem~\ref{thm:chebyshev-windows}.
 \end{figure}
 
 \FloatBarrier
-\clearpage
 \clearpage
 \chapter{Hermitian lattices, the theta tower and slope records}
 \label{ch:theta}\label{sec:slopes}
@@ -9150,9 +9362,11 @@ functions (the archimedean normalisations).
 \item The \emph{column} is the $m$-fold composite
 $\operatorname{col}=\Theta_{m-1}\circ\dots\circ\Theta_0$, the
 \emph{theta chain} from $U(X_0)$ to $U(X_m)$.
-\item Let $\mathrm L_z$ be the map that evaluates a form at level $m$
-at the anisotropic vector $z\in X_m$ of the spaces and then applies a
-fixed linear lowering map to a space of row vectors, and let
+\item Let $\mathrm L_z$ be a fixed linear map from forms at level
+$m$ to a space of row vectors: an evaluation map attached to the
+anisotropic vector $z\in X_m$ of the spaces, followed by a fixed
+linear lowering map. Both are part of the data and are not written
+out. Let
 $\langle\ ,\ \rangle$ be a fixed bilinear pairing of row vectors with
 test forms. The \emph{period} of a form $\phi$ at level $m$ against a
 test form $F$ is $P(\phi,F)=\langle\mathrm L_z\phi,F\rangle$. The
@@ -9222,8 +9436,11 @@ for each $u\in\Words$ a hermitian lattice $N_u$ (the \emph{ramified
 forms}), an $L$-linear map $B_u\colon N_u\otimes L\to R^\vee\otimes L$
 (the \emph{period map}) and a real number $h_u$; and a real number
 $\Delta_R$ (the \emph{spread}). They are required to satisfy
-$B_u(N_u)\subset R^\vee$, and $\operatorname{ht}(B_u)\le h_u$ whenever
-$B_u\ne0$ (Definition~\ref{def:hlat}\ref{item:hl-height}).
+$s+\mu_{\max}(R)\le\Delta_R$, with $s$ the frame slope below.
+Integrality, $B_u(N_u)\subset R^\vee$, and the height bound
+$\operatorname{ht}(B_u)\le h_u$
+(Definition~\ref{def:hlat}\ref{item:hl-height}) are conditions of
+the upper link (Definition~\ref{def:upper-link}).
 \item The \emph{frame slope} of the data is
 \[
 s=\frac{\sum_{u\in\Words}\rk(N_u)\bigl(\mu(N_u)-h_u\bigr)}
@@ -9246,7 +9463,10 @@ $\mathfrak d_{E/K}=\mathfrak b\mathfrak b^c$; the norm primes
 $\varpi_0,\varpi_1$ of the host (Definition~\ref{def:norm-primes});
 an ideal of $\mathcal O_K$ supported
 on split primes; the top places $\Top$ with top sizes $a_\tau$
-($\tau\in\Top$); the set $\Top_2$; weights $w(j,\rho)>0$ for the lift
+($\tau\in\Top$); a finite set $T_2$ of nonnegative integers, whose
+image $\{s\alpha_0:s\in T_2\}$ in the core $A_0$ of the frame is the
+set $\Top_2$ of Chapter~\ref{ch:balance}; weights $w(j,\rho)>0$ for
+the lift
 indices $1\le j\le m$ and $\rho\in\Phi$; and a finite set $\Words$ of
 words, each with a level prime $T(u)$.
 \item Spaces of $\mathbf k$ over $E/F$ (Definition~\ref{def:spaces}).
@@ -9279,7 +9499,8 @@ Definitions~\ref{def:upper-link} and~\ref{def:lower-link} attach the
 inequalities to a package.
 
 \begin{definition}[size data; schematic]\label{def:size-datum}
-Let $\mathcal P$ be a package, $x>1$ and $\eps>0$. A \emph{size datum}
+Let $\mathcal P$ be a package, $x>1$ and $\eps\in(0,1/52)$. A
+\emph{size datum}
 for $\mathcal P$ at scale $x$ and $\eps$ consists of a scale
 $(x,\eps,J)$ (Definition~\ref{def:scales}) and of local sizes of
 $\mathcal P$ at the places of a finite set of places of its
@@ -9308,8 +9529,10 @@ p}$ the ramification index of $\mathfrak p$ over $\Q$. The
 \sum_j\operatorname{gain}_j(\mathfrak p)-\mathrm{ta}_{\mathfrak p}
 \Bigr).
 \]
-The constraints that a size datum imposes on its local sizes are
-omitted (Section~\ref{sec:conventions}).
+In the archive the gains at a set of dropped primes, which is part
+of the size datum, are omitted from $\Ga$. This and the constraints
+that a size datum imposes on its local sizes are not written out
+here (Section~\ref{sec:conventions}).
 
 The comparison of slopes that the argument rests on goes back to Bost.
 
@@ -9411,15 +9634,15 @@ bijection $e_T$ of that clause, and we write $\Top$ for both.
 symbol & meaning once tied & clauses\\
 \midrule
 $a_\tau$, $n_T$, $\Sigma a$ & top sizes, the number of top places,
-their total & (ii)--(v)\\
+their total & (ii)--(iv), (vi)--(viii)\\
 $w(u_0,j,\rho)$ & weight of the member at the shift $u_0$, lift
 index $j+1$, node $e_P(\rho)$ & (v)\\
 $\rk(u)$, $T(u)$ & rank of the ramified lattice $N_u$; level prime of
-the word $u$ & (ii), (iv), (v)\\
+the word $u$ & $\rk(u)$: (ix), (x); $T(u)$: (ii), (iv), (v), (vii)\\
 $\mu_N(u)$, $\mu_N^{\max}(u)$ & slope and maximal slope of $N_u$ &
-(vii), (ix)\\
+(vii), (ix), (x)\\
 $h(u)$ & the height bound $h_u$ for the period map $B_u$ & (ii),
-(iv), (ix)\\
+(iv), (ix), (x)\\
 $\mu_M(u)$, $\mu_M^{\max}(u)$ & slope and maximal slope of the form
 lattice of $u$ & (vi), (vii)\\
 $\Cg_j(u)$, $\Cg(u)$ & congruence size of $u$ at lift index $j+1$,
@@ -9446,7 +9669,9 @@ $\beta_0$ & rank defect of the member & (ix), (xi)\\
 \caption{The entries of a slope record (Definition~\ref{def:record})
 and their meanings once the record is tied
 (Definition~\ref{def:tied}), with the clauses of
-Definition~\ref{def:size-data} in which they occur.}
+Definition~\ref{def:size-data} in which they occur. Occurrences
+through $s$, $u_F$, $\Lo_P$ and $\Lo_Q$ are counted; the positivity
+clause (i) is not listed.}
 \label{tab:record-glossary}
 \end{table}
 \FloatBarrier
@@ -9537,7 +9762,9 @@ $\IO$ and $\Cg_j(u)$ become sums of local sizes over the
 support of a size datum, and $\PS$ becomes the sum of the prime sums
 $\PS_{\tau,w}$ of Definition~\ref{def:ask}. The spread $\Delta_R$ and
 the defects $\beta_1,\beta_2$ are set by no tie. They are constrained
-only by the clauses above. Figure~\ref{fig:clause-map} shows which entries of the record each clause connects. The hypotheses of clause~\ref{item:sd-slope} follow
+only by the clauses above. Figure~\ref{fig:clause-map} shows which
+entries of the record each clause connects. The hypotheses of
+clause~\ref{item:sd-slope} follow
 from
 clauses~\ref{item:sd-pos}, \ref{item:sd-spread} and~\ref{item:sd-def}.
 \begin{figure}[tbp]
@@ -9634,7 +9861,8 @@ theorem $s$ plays the role of the frame slope of
 Definition~\ref{def:period-lattice}, $u$ is the excess of the most
 unstable source over the mean, $\Delta$ is the spread of the mean
 over the target, and $\beta_0,\beta_1,\beta_2$ measure how far the
-normalised maps at $\sigma$ are from a tight frame (Figure~\ref{fig:near-tight}): $\beta_0$ the
+normalised maps at $\sigma$ are from a tight frame
+(Figure~\ref{fig:near-tight}): $\beta_0$ the
 proportion of extra coordinates, $\beta_1$ the spread of the
 eigenvalues of $Q$, and $\beta_2$ the distance of each weighted
 $\widetilde B_i$ from an isometry.
@@ -9655,8 +9883,10 @@ B_i$ have Hilbert--Schmidt defect at most $\beta_2\sum\rk N_i$ and the
 trace condition with $\beta_1$ holds, then the images of subspaces of
 small codimension in the $V_i$ span all of $\C^{J\sqcup J_1}$ except a
 proportion bounded by $\beta_1+4\sqrt{\beta_2}$ plus four times the
-codimension. In this route, a layer-cake summation over the slopes between $s$
-and $s+u$ produces the term $4u\log(1+\Delta/u)$, the missing
+codimension. In this route, a layer-cake summation over the depths
+$\tau\in[0,\Delta]$ below $s$, in which the proportion of pieces of
+slope below $s-\tau$ is at most $u/(u+\tau)$, produces the term
+$4u\log(1+\Delta/u)$, the missing
 proportion times the spread $\Delta$ produces the term
 $(\beta_1+4\sqrt{\beta_2})\Delta$, and the factor $(1-\beta_0)^{-1}$
 comes from passing from $J\sqcup J_1$ to $J$. The term $\log|I|$ is
@@ -9791,11 +10021,14 @@ with
 \[
 \log\Omega=\gamma+\log(\pi/v)-\frac{L'(1,\chi_{-d})}{L(1,\chi_{-d})},
 \]
-where $v$ is the half root discriminant of the host field
-(Definition~\ref{def:host}). This is a period of Chowla--Selberg or
-Kronecker-limit type for CM by
-$K$; compare \cite{ChowlaSelberg1967}, which gives the product formula
-for CM periods. The $m$ lifts contribute $m$ copies of this term. The
+where $v$ is the half root discriminant of the host field $E$
+(Definition~\ref{def:host}). The number
+$\gamma+\log(2\pi/\sqrt d)-L'(1,\chi_{-d})/L(1,\chi_{-d})$ is the
+logarithm of a period of Chowla--Selberg or Kronecker-limit type
+for CM by $K$; compare \cite{ChowlaSelberg1967}, which gives the
+product formula for CM periods. Since $v$ belongs to $E$ and not to
+$K$, the number $\Omega$ is that period times $\sqrt d/(2v)$. The
+$m$ lifts contribute $m$ copies of this term. The
 quotient $L'(1,\chi_{-d})/L(1,\chi_{-d})$ enters the argument at this
 point.
 \end{remark}
@@ -9827,18 +10060,20 @@ datum. Let $C$ be a constant of the link, put
 \]
 for a prime $p$, and let $\lambda_{\mathrm{lo}}(p)$ be a lower-order
 term of the same kind: $C$ times size quantities of the datum times
-$\log_p(2a)$, plus, for inert $p<X^\sharp$, correction terms, each a
-multiple of $\log x$ by size quantities of the scale, whose exact form
+$\log_p(2a)$, plus, for inert $p<X^\flat$, correction terms built
+from size quantities of the scale, whose exact form
 is omitted (Section~\ref{sec:conventions}).
 \begin{enumerate}[label=(\arabic*)]
 \item For a lift index $j$, $\tau\in\Top$ and a prime $p$, the
 \emph{Legendre sum} is
 \[
 L_{j,\tau}(p)=\sum_{i\ \mathrm{odd}}\Bigl(\frac{a_\tau}{p^i}
--w^{\pt}_{j,\tau}\Bigr)_+,
+-w^{\pt}_{j,\tau}(p,i)\Bigr)_+,
 \]
-where $w^{\pt}_{j,\tau}$ is the partner weight of the package at
-level $j$ (compare Definition~\ref{def:ask}\ref{item:ask-partner}).
+where $w^{\pt}_{j,\tau}(p,i)$ is the partner weight of the package
+at level $j$, place $\tau$, prime $p$ and exponent $i$ (compare
+Definition~\ref{def:ask}\ref{item:ask-partner}); it is at least $1$,
+so the sum is finite.
 \item The package satisfies the \emph{Legendre-type gain condition} if
 at every place $\mathfrak p$ above a prime $p\le X^\sharp$ inert in $K$, and for
 every lift index $j$,
@@ -9879,7 +10114,6 @@ polynomial to high order plays in Stepanov's
 method~\cite{Stepanov1969} is played here by $p$-adic divisibility of
 lifted periods at all inert $p$ at once, forced by weights $a\ge p$.
 \end{remark}
-\clearpage
 \clearpage
 \chapter{Families and the covolume bound}
 \label{ch:covolume}\label{sec:covolume}
@@ -9927,7 +10161,7 @@ of $x$ and $i$;
 uniformity conditions: for each $x$, all members at $x$ share
 their ranks (Definition~\ref{def:ranks}), the primes $q$ and $d$ and
 the integer $Q_S$ of their hosts (Definition~\ref{def:host}), the set
-$\Top_2$, the Artin data, the auxiliary primes $\varpi_0,\varpi_1$ and
+$\Top_2$, the Artin data, the norm primes $\varpi_0,\varpi_1$ and
 their sets of words, through fixed identifications; and for every
 member and every shift there is a member with that shift and the same
 top sizes;
@@ -10009,13 +10243,13 @@ where $f$ and $r$ are the derived quantities of the ranks of
 $\mathcal P$ (Definition~\ref{def:ranks}) and $(x,\eps,J)$ is the
 scale of $Z$. Then $\log[F_O:\Q]\le P_O$ and
 $\log|\operatorname{disc}F_O|/[F_O:\Q]\le P_O$.
-\item (Local types at the norm primes.) For $k=0,1$, write
-$G_k=\mathrm{GL}_r(\F_{\varpi_k})$. There is a labelling of the
-irreducible characters of $G_k$ by polynomials over
-$\F_{\varpi_k}$, of the kind used in Green's parametrization
+\item (Local types at the norm primes.) For $i=0,1$, write
+$G_i=\mathrm{GL}_r(\F_{\varpi_i})$. There is a labelling of the
+irreducible characters of $G_i$ by polynomials over
+$\F_{\varpi_i}$, of the kind used in Green's parametrization
 (Theorem~\ref{thm:green}) and built on the character of
-$\F_{\varpi_k}^\times$ that $\mathcal P$ fixes at $\varpi_k$, such
-that for every polynomial $P$ the idempotent of $\C[G_k]$ that
+$\F_{\varpi_i}^\times$ that $\mathcal P$ fixes at $\varpi_i$, such
+that for every polynomial $P$ the idempotent of $\C[G_i]$ that
 $\mathcal P$ attaches to $P$ is the sum of the central idempotents
 of the irreducible characters with label $P$.
 \end{enumerate}
@@ -10029,7 +10263,8 @@ which covolumes are normalised.
 Let $\mathfrak z$ be a point of a member $\mathcal P$, with weights
 $w(j,\rho)$ and period $\Omega$, and let $C\ge0$ and $x>1$. For a lift
 index $1\le j\le m$, let $M_j$ be the lattice of integral forms on the
-indefinite unitary group $U(W_j)$ attached to $\mathfrak z$, and let
+unitary group $U(W_j)$ attached to $\mathfrak z$ (indefinite for
+$j<m$, definite for $j=m$), and let
 $(p_j,q_j)=(k+j-1,m-j)$ be the signature of $W_j$
 (Definition~\ref{def:spaces}). The point satisfies the \emph{covolume
 inequality} with constant $C$ at $x$ if for every lift index $j$
@@ -10119,15 +10354,20 @@ coefficients is not too large.
 \end{figure}
 
 \begin{proof}[On the proof]
-We do not reproduce the proof. The bound rests on the following
-inputs, all of which are cited theorems of arithmetic geometry in the
-forms described in Remark~\ref{rem:ag-strength} and
-Figure~\ref{fig:ag-inputs}.
+We do not reproduce the proof. In the archive the bound is derived
+from fifteen named hypotheses, one of which is a record of
+twenty-eight further statements. Each of them states a theorem of
+the literature. The list below covers all of them. For
+items~(1), (2), (4) and~(5) the forms in which the theorems are
+used are described in Remark~\ref{rem:ag-strength} and
+Figure~\ref{fig:ag-inputs}. For the other items we name the theorem
+that the hypothesis states and do not compare the formulations.
 \begin{enumerate}[label=(\arabic*)]
 \item Toroidal compactifications of the unitary Shimura varieties of
 the groups $U(W_j)$ and of Siegel modular varieties
-\cite{FaltingsChai1990,Lan2013}, and resolution of singularities in
-characteristic zero \cite{Hironaka1964}.
+\cite{FaltingsChai1990,Lan2013}, and resolution of singularities
+and principalisation of ideal sheaves in characteristic zero
+\cite{Hironaka1964,Hironaka1964a}.
 \item The arithmetic Hilbert--Samuel theorem
 \cite{GilletSoule1992,AbbesBouche1995} for a smooth metric, applied
 once, as an upper bound for a counting volume on the projective image
@@ -10141,6 +10381,58 @@ statement for good metrics of Mumford type \cite{Mumford1977}.
 Nadel vanishing \cite{Nadel1990}.
 \item Integral models of the Shimura varieties, through
 Grothendieck--Messing deformation theory \cite{Messing1972}.
+\item Three statements of intersection theory: a formula of
+Poincar\'e--Lelong type, which computes the integral of
+$\log\lVert s\rVert$ against Chern forms from the divisor of a
+section $s$ \cite{Lelong1957,GilletSoule1990,BostGilletSoule1994};
+the invariance of arithmetic self-intersection numbers under
+birational morphisms \cite{GilletSoule1990}; and the equality of a
+geometric intersection number with the integral of a Chern form
+\cite{Lazarsfeld2004}.
+\item The asymptotic Riemann--Roch formula for nef classes
+\cite[Corollary~1.4.41]{Lazarsfeld2004}.
+\item A seminegativity statement: for a semi-abelian scheme $G$ over
+a smooth projective curve over a field of characteristic zero, the
+determinant of every subbundle of the Lie algebra of $G$ has degree
+at most $0$. This is the dual form of the semipositivity of Hodge
+bundles; compare \cite{Fujita1978,Kawamata1981}.
+\item Zarhin's trick: an abelian scheme with a relatively ample line
+bundle is a direct factor of a principally polarised abelian scheme
+\cite{Zarhin1974,MoretBailly1985}.
+\item The exactness of the Hodge--Tate sequence of a $p$-divisible
+group over the ring of integers of a complete algebraically closed
+field, in the form of an orthogonality between the kernels of the
+Hodge--Tate maps of the group and of its dual \cite{Tate1967},
+\cite[Ch.~II, \S1]{FarguesGenestierLafforgue2008}.
+\item Effective separation of points by sections on klt pairs
+\cite[Theorem~5.9]{Kollar1997}, a form of the theorem of Angehrn
+and Siu \cite{AngehrnSiu1995}.
+\item The remaining statements of the record of twenty-eight.
+Several repeat items above in other forms. The others are of the
+following kinds. From the theory of abelian schemes: semistable
+reduction and the extension of homomorphisms of semi-abelian
+schemes \cite[Ch.~I]{FaltingsChai1990}, the de~Rham cohomology of
+an abelian scheme with its Hodge filtration, the number of
+$n$-torsion points, the dimension of the space of sections of a
+principal polarisation, and the prismatic Dieudonn\'e theory of
+\cite{AnschutzLeBras2023}. From Arakelov geometry: the calculus of
+arithmetic intersection numbers \cite{GilletSoule1990}, heights of
+cycles and Chow forms \cite{BostGilletSoule1994}, and the
+comparison of arithmetic volumes of nef hermitian line bundles with
+self-intersection numbers \cite{Moriwaki2009}. From algebraic and
+complex geometry: the numerical properties of nef and big line
+bundles \cite{Lazarsfeld2004}, an $L^2$ extension theorem of
+Ohsawa--Takegoshi type \cite{OhsawaTakegoshi1987}, the comparison of
+algebraic and holomorphic sections \cite{Serre1956}, and the
+algebraisation of formal schemes and of their morphisms
+\cite{EGAIII1}. From number theory: the existence of ray class
+fields, the Hasse norm theorem for quadratic extensions, Landherr's
+local--global theorem for hermitian forms, and strong approximation
+for special unitary groups. From representation theory: Green's
+parametrisation of the characters of $\mathrm{GL}_n$ over a finite
+field \cite{Green1955} and the simplicity of the induced modules of
+$\mathrm{GL}_N$ in characteristic $p$ whose highest weight lies in
+the lowest alcove.
 \end{enumerate}
 \end{proof}
 
@@ -10163,11 +10455,16 @@ Definition~\ref{def:size-data}.}
 \label{fig:covolume-main}
 \end{figure}
 
-\noindent Summed over $j$, the main terms of
-Theorem~\ref{thm:covolume} give the term $-ma_\tau\log\Omega$ of the
+\noindent The main terms of
+Theorem~\ref{thm:covolume} are the source of the term
+$-ma_\tau\log\Omega$ of the
 divisor bound of the upper link
 (Definition~\ref{def:upper-link}\ref{item:ul-link}\ref{item:ul-div}):
-the lattice of rows is built from the $M_j$.
+the lattice of rows is built from the $M_j$. The bookkeeping that
+passes from the one to the other, including the signs and the
+passage from the weights $w(j,\rho)$ to the top sizes $a_\tau$, is
+part of the proof of the upper link and is omitted
+(Section~\ref{sec:conventions}).
 \begin{figure}[tbp]
 \centering
 \input{book/figs/ch08-ag-inputs.tex}
@@ -10177,10 +10474,12 @@ the lattice of rows is built from the $M_j$.
 
 \begin{remark}[one output of the arithmetic geometry]
 \label{rem:covol-supply}
-The theorems of arithmetic geometry used by the argument (resolution
-of singularities, arithmetic Hilbert--Samuel, Moriwaki's bigness
-theorem, toroidal compactifications, Kawamata--Viehweg and Nadel
-vanishing, Grothendieck--Messing theory) do not enter the argument at
+The theorems of arithmetic geometry used by the argument are
+listed in the note on the proof of Theorem~\ref{thm:covolume}.
+Among them are resolution of singularities, the arithmetic
+Hilbert--Samuel theorem, Moriwaki's bigness theorem, toroidal
+compactifications, Kawamata--Viehweg and Nadel vanishing, and
+Grothendieck--Messing theory. They do not enter the argument at
 separate steps. All of them enter through the one covolume bound,
 Theorem~\ref{thm:covolume}.
 Nothing in the argument bounds heights of CM points
@@ -10216,7 +10515,8 @@ Theorem~\ref{thm:covolume}.
 
 \begin{remark}[the forms of the arithmetic-geometry inputs]
 \label{rem:ag-strength}
-Each input of Theorem~\ref{thm:covolume} is used in a specific
+The inputs of items~(1), (2), (4) and~(5) of the note on the proof
+of Theorem~\ref{thm:covolume} are each used in a specific
 formulation, which need not have the generality of the theorem it is
 named after. The formulations range from near-general to special or
 weakened.
@@ -10274,7 +10574,6 @@ be the arithmetic intersection pairing of \cite{Moriwaki2009}. This
 is not checked here, so for~(2)(a) the implication is not claimed.
 \end{remark}
 \clearpage
-\clearpage
 \chapter{The Chebyshev inequality on windows}
 \label{ch:chebyshev}\label{sec:chebwin}
 
@@ -10286,8 +10585,8 @@ The proof combines the slope records of Chapter~\ref{ch:theta} with
 the balance identity and the core bound of Chapter~\ref{ch:balance},
 through the gap bound, Theorem~\ref{thm:gap}. The proof of the gap
 bound is given in outline: its steps are written out, but its last
-step, an estimation of error terms by linear arithmetic in which the
-largeness of $x$ absorbs the constants, is not. In
+step, an estimation of error terms in which the largeness of $x$
+absorbs the constants, is not. In
 Chapter~\ref{ch:assembly} the Chebyshev inequality on windows is a
 black box. It is applied in the last step of the proof of the main
 theorem, inside Theorem~\ref{thm:zero-free-primitive} of
@@ -10297,7 +10596,8 @@ Chapter~\ref{ch:landau}).
 
 A slope record
 (Definitions~\ref{def:record} and~\ref{def:size-data}) is a list of
-real numbers subject to eleven inequalities. The prime sum and the
+real numbers subject to eleven clauses of inequalities. The prime
+sum and the
 gap of Chapter~\ref{sec:balance} are attached to arithmetic data. Two
 hypotheses connect them: an identification clause, which says that the
 record's prime sum, top sizes and weights are those of the arithmetic
@@ -10484,8 +10784,13 @@ size datum; $\IO(u_0)$ is a sum over the support of
 local quantities of the size datum; and $\beta_0(u_0)$ is the rank
 defect of the member.
 \item (Arithmetic ties.) $D$ are the arithmetic data built from the
-Artin map of the host of $\mathcal P_{x,i_0}$; $\Top$, $\Top_2$ and
-$a$ are those of the members; $w(u_0,j,\cdot)$ are the weights of
+Artin map of the host of $\mathcal P_{x,i_0}$; $\Top$ and
+$a$ are those of the members;
+$\Top_2=\{s\alpha_0:s\in T_2\}$, where $T_2$ is the set of
+nonnegative integers of the members
+(Definition~\ref{def:package}) and $\alpha_0$ generates the core
+$A_0$ of the frame, so that $\Top_2\subset A_0$;
+$w(u_0,j,\cdot)$ are the weights of
 $\mathcal P_{x,\mathrm{mem}(u_0)}$ at lift index $j+1$; and
 $\ell(\theta)=L'(1,\chi)/L(1,\chi)$ whenever $\theta\ne\theta_0$ and
 $\chi$ is a primitive Dirichlet character with $\chi(n)=\theta_D(n)$
@@ -10497,7 +10802,8 @@ $c_{\mathrm{sp}}\le c_S$.
 (Definition~\ref{def:size-data}); the window conditions with $c_W$ and
 $e_K$, the identification clause and the bounds on $B_0$ and $N_c$
 (Definition~\ref{def:window-hyps}); the size conditions of
-Definition~\ref{def:thick} for every $u_0\in A$, and the thin-scale
+Definition~\ref{def:thick} for every $u_0\in A$, which is more than
+that definition asks, and the thin-scale
 bound; the bound on the values at $x$ with $C_L$; the cost conditions
 with $f=|\Phi|$; and the rest-size conditions with $n=|A|$,
 $n_T=|\Top|$, $n_{T_2}=|\Top_2|$ and $a_E=a$
@@ -10542,7 +10848,8 @@ $w\colon H\times\{0,\dots,m-1\}\times\GG\to\R$.
 Suppose that the record satisfies the size data
 (Definition~\ref{def:size-data}), that the identification clause, the
 window conditions with $c_W$ and $e_K$ and the bounds on $B_0$ and
-$N_c$ (Definition~\ref{def:window-hyps}) hold, and that
+$N_c$ (Definition~\ref{def:window-hyps}) hold, that $a_\tau>0$ for
+every $\tau\in\Top$, and that
 \[
 \log x\le x^\eps\qquad\text{and}\qquad
 200(1+c_W)^2(1+c_{\mathrm{sp}})(1+e_K)\le x^\eps.
@@ -10559,7 +10866,8 @@ $m$, and $a_E=a$.
 \begin{proof}[Proof (outline)]
 By Proposition~\ref{prop:main-terms}\ref{item:mt-gap},
 $\gap(u_0)=\PS(u_0)-\Main(u_0)$,
-so it suffices to bound $\PS(u_0)$ by $\Main(u_0)$ plus errors (Figure~\ref{fig:gap-flow}). Fix
+so it suffices to bound $\PS(u_0)$ by $\Main(u_0)$ plus errors
+(Figure~\ref{fig:gap-flow}). Fix
 $u_0$; all record quantities below are taken at $u_0$, and for a
 function $X$ on the words we write
 \[
@@ -10622,11 +10930,35 @@ $c_{\mathrm{fs}}n_Ta\Upsilon_a(1+m/k)$.
 \Bigr)+c_{\mathrm{fs}}n_Ta\Upsilon_a\Bigl(1+\frac mk\Bigr).
 \end{aligned}
 \]
+The slack $\sigma$ needs a bound for the excess $u_F$. For words
+$u,u'$, both inequalities of clause~\ref{item:sd-qs},
+clause~\ref{item:sd-fs}, clause~\ref{item:sd-cg}, and
+clause~\ref{item:sd-ht} with the last part of
+clause~\ref{item:sd-ct} give
+$\bigl(\mu_N^{\max}(u)-h(u)\bigr)-\bigl(\mu_N(u')-h(u')\bigr)\le
+\bar U$, where
+\[
+\begin{aligned}
+\bar U={}&c_{\mathrm{fs}}n_Ta\Upsilon_a\Bigl(2+\frac mk\Bigr)
++2c_{\mathrm{cg}}mB_0+c_{\mathrm{ht}}(n_Ta\Upsilon_a+mB_0)\\
+&+c_{\mathrm{ct}}\Sigma a\log k+c_{\mathrm{qs}}mB_0
++\max_{u'}\Lo_Q(u').
+\end{aligned}
+\]
+Averaging over $u'$ and taking the maximum over $u$ gives
+$u_F\le\bar U$. The function $y\mapsto y\log(1+\Delta/y)$ is
+increasing, and $\Delta_R\le x^{c_{\mathrm{sp}}}b$ by
+clause~\ref{item:sd-spread}, so
+$4u_F\log(1+\Delta_R/u_F)\le4\log(1+x^{c_{\mathrm{sp}}})(\bar U+b)$.
+The term $(\beta_1+4\sqrt{\beta_2})\Delta_R$ is bounded by the
+defect smallness, and $(1-\beta_0)^{-1}\le2$.
+
 The error terms on the right are then estimated under the window
 conditions and the bounds on $B_0$ and $N_c$ (with
-$\IO\le\Lo_P$ from clause~\ref{item:sd-loss} and $\log T(u)\le c_{\mathrm{ct}}
-m\Upsilon$ from clause~\ref{item:sd-ct} inside $\Lo_Q$). This estimation, linear
-arithmetic in which the largeness of $x$ absorbs the constants, gives
+$\IO\le\Lo_P$ from clause~\ref{item:sd-loss} and
+$\log T(u)\le c_{\mathrm{ct}}
+m\Upsilon$ from clause~\ref{item:sd-ct} inside $\Lo_Q$). With the
+largeness of $x$ absorbing the constants, the estimation gives
 the bracket $x^{(e_{\mathrm{div}}+e_{\mathrm{loss}}+3)\eps}\Err$.
 \end{enumerate}
 \end{proof}
@@ -10720,11 +11052,12 @@ the exponent.
 
 \begin{figure}[htbp]
 \centering
-\input{alpoge/figs/v2/exponents.tex}
+\input{book/figs/ch09-exponents.tex}
 \caption{Exponents of $x$ in the three terms of
 $\Err/(n_Tmb)\ll(x/m+m+x^{1/2})x^{O(\eps)}$
-(Proposition~\ref{prop:sqrtx}), with $m=x^\mu$ and the factors
-$x^{O(\eps)}$ ignored. The largest term is smallest at $m=x^{1/2}$.
+(Proposition~\ref{prop:sqrtx}), as functions of $\log m/\log x$,
+with the factors $x^{O(\eps)}$ ignored. The largest term is
+smallest at $m=x^{1/2}$.
 The shaded band is the range $x^{1/2-\eps}\le m\le x^{1/2+\eps/2}$,
 drawn at $\eps=0.05$; this range is part of the hypotheses of
 Theorem~\ref{thm:chebyshev-windows}, through the ties of
@@ -10755,10 +11088,12 @@ for every $x\in\Win$ with $x\ge x_1$.
 \end{theorem}
 
 \begin{proof}[Proof (outline)]
-The first step discards the geometric data (Figure~\ref{fig:exponent-ledger}). At each $x\in\Win$
+The first step discards the geometric data
+(Figure~\ref{fig:exponent-ledger}). At each $x\in\Win$
 with $x\ge x_0$, the
 tie provides a slope record, arithmetic data of a host and the data
-$\ell,N,\Top,\Top_2,a,w,\eta,X^\flat,\vartheta$; dropping the ties
+$\ell,N,\Top,\Top_2,a,w,\eta,X^\flat,\vartheta$, with
+$\Top_2\subset A_0$ by the arithmetic ties; dropping the ties
 themselves and the bound on the values at $x$ leaves hypotheses on
 real numbers only. Since $e_{\mathrm{div}}\le e_D$ and
 $e_{\mathrm{loss}}\le e_L$, Theorem~\ref{thm:gap} bounds the gap by
@@ -10773,7 +11108,8 @@ with $G_\lev$ and bounds $\Sigma_A(x)$ by $4o\,x^{1/2+\eps}$. So
 G_\lev(x)\le x^{1/2+(e_D+e_L+6)\eps}+4o\,x^{1/2+\eps},
 \]
 which is at most $x^{1/2+(e_D+e_L+7)\eps}$ for large $x$, since
-$e_D,e_L\ge0$ by the window conditions.
+$0\le e_{\mathrm{div}}\le e_D$ and $0\le e_{\mathrm{loss}}\le e_L$
+by the window conditions and the ties.
 \end{proof}
 
 \begin{remark}[no vacuity]\label{rem:no-vacuity}
@@ -10818,7 +11154,6 @@ side of clause~\ref{item:sd-div}; no sieve is used.
 \end{remark}
 
 \FloatBarrier
-\clearpage
 \clearpage
 \chapter{Tate--Shafarevich groups of Tate twists}
 \label{ch:sha}\label{sec:sha}
@@ -10907,7 +11242,7 @@ Let $t\ge1$ be an integer and $B\ge0$ a real number, and let $\psi$
 be a primitive Dirichlet character.
 \begin{enumerate}[label=(\arabic*)]
 \item A number field $E$ has \emph{Sha budget} $(t,B)$ if
-$\shalen_p(e)<\infty$ for every prime $p$ and every
+$\shalen_l(e)<\infty$ for every prime $l$ and every
 $0<e<t$, and
 \[
 \sum_{l\in S}\log l\sum_{1\le e<t}\shalen_l(e)\le B
@@ -11017,7 +11352,7 @@ Let $E$ be a CM field, $l$ a prime and $e\in\Z$.
 \begin{enumerate}[label=(\arabic*)]
 \item The \emph{plus part} and the \emph{minus part} of
 $\Sha_l(E,e)$ are its eigenspaces for complex conjugation with
-eigenvalues $1$ and $-1$.
+eigenvalues $(-1)^e$ and $(-1)^{e+1}$.
 \item A character $\eta$ of $\Gal(E/\Q)$ is \emph{critical} for $e$ if
 $\eta(-1)=(-1)^{e+1}$, and \emph{plus} for $e$ if $\eta(-1)=(-1)^e$.
 \item A \emph{host datum} $\mathfrak h$ consists of a primitive Dirichlet
@@ -11069,7 +11404,12 @@ odd order;
 \end{enumerate}
 \end{definition}
 
-\noindent The projection $\operatorname{pr}_r$ keeps the component in
+\noindent The signs in the first item depend on $e$. Complex
+conjugation acts on the eigenspace of a character $\eta$ by
+$\eta(-1)$, so the plus part is the sum of the eigenspaces of the
+characters that are plus for $e$, and its eigenvalue is $(-1)^e$,
+which is $-1$ for odd $e$. The projection $\operatorname{pr}_r$
+keeps the component in
 the factor $(\Z/r^{v_r(N)}\Z)^\times$ of the Chinese remainder
 decomposition. It is not the projection onto the Sylow $r$-subgroup:
 the factor $(\Z/r^{v_r(N)}\Z)^\times$ has order prime to $r$ in
@@ -11094,7 +11434,9 @@ is in Case~II, IV or~V.
 \noindent The prime $l=2$ lies outside the case split, and the minus
 part is treated separately (Theorem~\ref{thm:minus}). The
 $2$-parts of the lengths are bounded by the first clause of
-Theorem~\ref{thm:windows-pigeonhole}. Figure~\ref{fig:case-plane} shows, for one $\psi$, where the cases lie in the plane of $(l,e)$, and Figure~\ref{fig:cases} shows the
+Theorem~\ref{thm:windows-pigeonhole}. Figure~\ref{fig:case-plane}
+shows, for one $\psi$, where the cases lie in the plane of $(l,e)$,
+and Figure~\ref{fig:cases} shows the
 case split with the result that bounds each case.
 \begin{figure}[tbp]
 \centering
@@ -11299,11 +11641,15 @@ Theorem~\ref{thm:plus-gk} applies: $l$ is odd and prime to the
 auxiliary data, the twist $e$ is not divisible by $(l-1)/2$, and
 $\mathbb K$ is not contained in the field cut out by the mod-$l$
 cyclotomic character and $\chi'_l(\eta)$, so that these characters
-stay distinct on $G_{\mathbb K}$. For an abelian CM field $E$ the
-length of the plus part of
-$\Sha_l(E,e)$ is a sum of eigen-lengths over the plus characters of
-$\Gal(E/\Q)$, after the values of the characters are adjoined to the
-coefficients; this is how the counts below bound the plus part.
+stay distinct on $G_{\mathbb K}$. For an abelian CM field $E$ and
+an odd prime $l$ that does not divide $[E:\Q]$, the length of the
+plus part of $\Sha_l(E,e)$ is a sum of eigen-lengths over the plus
+characters of $\Gal(E/\Q)$, after the values of the characters are
+adjoined to the coefficients. When $l$ divides $[E:\Q]$ the plus
+part and the sum of the eigen-lengths differ by a kernel and a
+cokernel of restriction, and the archive carries, beside the
+eigen-lengths, the lengths of local invariants at the primes
+dividing $lN$. This is how the counts below bound the plus part.
 
 \begin{theorem}[Alp\"oge]\label{thm:plus-gk}
 Let $\mathbb K$ be a number field. There are
@@ -11338,15 +11684,23 @@ of Chapter~\ref{sec:galois}.
 \begin{proof}[Proof (outline)]
 We give Alp\"oge's route at the level of its main steps.
 Fix $\mathbb K$, $e$, $N$, $H'$ and $p$, and let $\sigma$ be a
-Frobenius element at $p$. A nonzero class in the eigenspace of $\eta$,
+Frobenius element at a place $w$ of $\mathbb K$ above $p$, of norm
+$q\in\{p,p^2\}$. A nonzero class in the eigenspace of $\eta$,
 of the wrong parity, gives a nontrivial tangent vector, of weight $-1$
 for the torus action, at the Eisenstein point $\Psi\oplus1\oplus
 \Psi^{-1}$ of an ordinary deformation ring of a residually reducible
 three-dimensional representation of $G_{\mathbb K}$, where $\Psi$ is
 built from $\eta$ and the cyclotomic character. The length of the
 class is bounded by the length of a graded piece of the cotangent space
-of this ring at the Eisenstein point. Every characteristic-zero point
-of the ring is automorphic. This automorphy-lifting theorem of $R=T$
+of this ring at the Eisenstein point. Two kinds of
+characteristic-zero point of the ring are shown to be automorphic:
+the points whose restriction to $G_{\mathbb K}$ is irreducible, and
+the points that on $G_{\mathbb K}$ are the sum of an irreducible
+two-dimensional representation and the trivial character. A shape
+statement of the argument says that the points that enter the
+congruence bound are of these two kinds. Automorphy is not stated
+for every characteristic-zero point of the ring. This
+automorphy-lifting theorem of $R=T$
 type for residually reducible representations is part of Alp\"oge's
 argument, and is not taken from the literature: it is proved from a
 patching statement for residually reducible determinant rings,
@@ -11365,19 +11719,21 @@ these points, where $t_{\mathrm{Eis}}$ is the trace of the Eisenstein
 point at $\sigma$. It is nonzero because the automorphic traces are
 smaller than the Eisenstein trace. In the unitary normalisation the
 Jacquet--Shalika estimate \cite{JacquetShalika1981} gives
-$p^{-1/2}<|\alpha|<p^{1/2}$ for each Satake parameter $\alpha$ at $p$
-of a unitary cuspidal representation of $\mathrm{GL}_n$, and so, for
-a three-dimensional point, only $|\operatorname{tr}\rho(\sigma)|<
-3p^{1/2}$. The bound $|\operatorname{tr}\rho(\sigma)|\le\sqrt p+2$
-used here follows when the eigenvalues of $\rho(\sigma)$ have the form
-$\{\zeta,\alpha,\alpha^{-1}\}$ with $|\zeta|=1$, as for the points
-$W|_{G_{\mathbb K}}\oplus1$ when $\det W(\sigma)=1$: then
-$|\operatorname{tr}\rho(\sigma)|\le1+|\alpha|+|\alpha|^{-1}<1+p^{1/2}
-+p^{-1/2}<\sqrt p+2$. That the eigenvalues have this form at all the
-automorphic points is assumed here, not derived; it is where
-conjugate self-duality enters. With the bound $\sqrt p+2$ the
-Eisenstein trace is larger (Figure~\ref{fig:plus-route-b} shows the
-case $e=1$, with $q$ in the role of $p$).
+$q^{-1/2}<|\alpha|<q^{1/2}$ for each eigenvalue $\alpha$ of
+$\rho(\sigma)$ at an automorphic point, and the product of the three
+eigenvalues has absolute value $1$, because the central character
+of a unitary representation is unitary. The sum of three positive
+numbers with product $1$ in the interval $(q^{-1/2},q^{1/2})$ is
+less than $q^{1/2}+1+q^{-1/2}$, since the sum is a convex function
+of the logarithms. So
+$|\operatorname{tr}\rho(\sigma)|<\sqrt q+2$. The bound does not
+use the form $\{\zeta,\alpha,\alpha^{-1}\}$, $|\zeta|=1$, of the
+eigenvalues. Conjugate self-duality gives that form only at an
+inert place $w$: at a split place it relates the eigenvalues at $w$
+to those at the conjugate place. The Eisenstein trace has absolute
+value at least $q^e-1-q^{-e}$, which is larger
+(Figure~\ref{fig:plus-route-b} shows the
+case $e=1$).
 \end{proof}
 
 \begin{theorem}[Alp\"oge]\label{thm:plus}
@@ -11416,7 +11772,10 @@ Definition~\ref{def:cases}, and with two fixed primes
 $r_1,r_2>30N_\psi p_K$ in the role of $p$. The discriminant of
 $\mathbb K$ is $-p_K$ and its class number is $h^*$, and both $p_K$ and
 the prime divisors of $h^*$ lie in $B_\psi$; this is why $l\notin
-B_\psi$ is imposed. The sum over $l$ costs nothing, since
+B_\psi$ is imposed. Two primes are needed because
+Theorem~\ref{thm:plus-gk} excludes $l=p$. The conditions
+$q,d>r_1,r_2$ give $r_i\nmid N_{\mathfrak h}$. The sum over $l$
+costs nothing, since
 $\sum_l v_l(\mathcal N)\log l=\log|\mathcal N|$, and the
 bound on $\log|\mathcal N|$ is polynomial in $N_{\mathfrak h}$ and $t$.
 \end{proof}
@@ -11427,7 +11786,8 @@ Theorem~\ref{thm:plus-gk} is not proved as a converse to Ribet's
 theorem \cite{Ribet1976} by a lattice argument on a unitary group in
 three variables. The route is a cotangent bound on a deformation ring together
 with the automorphy of
-all its characteristic-zero points, and no unitary group occurs in the
+its characteristic-zero points of two kinds (proof outline of
+Theorem~\ref{thm:plus-gk}), and no unitary group occurs in the
 statements. The group in the background is
 $\mathrm{GL}_3\rtimes\{\pm1\}$, which encodes conjugate self-duality.
 A lattice construction in the style of Ribet appears only in the
@@ -11447,11 +11807,11 @@ ring, and its length is bounded by the congruences between the trace
 at one Frobenius and the traces at the automorphic points. (b) For
 $e=1$, $|t_{\mathrm{Eis}}|\ge q-1-q^{-1}>\sqrt q+2$ once $q\ge6$, so a
 trace with $|t|\le\sqrt q+2$ differs from the Eisenstein trace. This is
-the bound of the proof of Theorem~\ref{thm:plus-gk}, which follows from
-the Jacquet--Shalika estimate when the eigenvalues at the point pair
-off as $\alpha,\alpha^{-1}$; the general Jacquet--Shalika bound
-$3\sqrt q$ separates the traces only for $q\ge13$. The argument takes
-$q\ge7$.}
+the bound of the proof of Theorem~\ref{thm:plus-gk}. It follows from
+the Jacquet--Shalika estimate and the fact that the product of the
+eigenvalues has absolute value $1$. The cruder bound $3\sqrt q$
+would not separate the traces at the primes $7$ and $11$. The
+argument takes $p\ge7$.}
 \label{fig:plus-route}
 \end{figure}
 
@@ -11485,6 +11845,9 @@ $\eta$ and $W$ satisfy further local conditions: a condition on
 $\eta$ relative to the roots of unity of order $N$, and, over every
 imaginary quadratic field over which $W$ is irreducible, a condition
 at the places above $l$.
+\item\label{item:kc-irr}
+the restriction of $W$ to the absolute Galois group of
+$\mathbb K(\mu_{l^\infty})$ is irreducible.
 \end{enumerate}
 \end{definition}
 
@@ -11506,9 +11869,12 @@ weight $2e+1$. Then the Bloch--Kato Selmer groups of $W$ and of
 $W\otimes\theta$ vanish.
 \end{theorem}
 
-\noindent The statement is taken, in a weaker form, from
+\noindent The statement is that of
 \cite[\nolinkurl{KatoTwoW.lean}, lines~10--14]{AlpogeArchive2026},
-where it is the proposition named \texttt{KatoTwoW}. No proof of
+where it is the proposition named \texttt{KatoTwoW}, with the two
+conditions of clause~\ref{item:kc-local} not written out.
+Clause~\ref{item:kc-irr} is the one global condition on $W$ among
+the hypotheses. No proof of
 Theorem~\ref{thm:bloch-kato} is given in this book, and no
 published source for it is known to us. It is a vanishing theorem
 of Kato type \cite{Kato2004}; Kato treats elliptic modular newforms
@@ -11708,35 +12074,48 @@ cyclotomic tower, with invariants controlled only doubly
 exponentially. No growth formula is used. The windows come from
 the pigeonhole argument in the proof of
 Theorem~\ref{thm:windows-pigeonhole}, applied to a bounded number of
-exceptional twists, and the constants are only doubly exponential
-because Theorem~\ref{thm:h2-bound} is. The arithmetic input exists
+exceptional twists, for which the only bound available is the
+doubly exponential bound of Theorem~\ref{thm:h2-bound}. The
+arithmetic input exists
 only on windows, so the analytic criterion of
 Chapter~\ref{sec:landau} is windowed
-(Theorem~\ref{thm:windowed-landau}). The window exponent of the Sha bound is
-$2$, and the
+(Theorem~\ref{thm:windowed-landau}). The window exponent of the Sha
+bound is $2$, and the
 supply of hosts in Chapter~\ref{sec:assembly} is stated with the
-exponent $3/2$. How the one becomes the other is
-Question~\ref{q:window-exponent}, which follows the proof of
-Theorem~\ref{thm:host-supply}. One further constant has the
+exponent $3/2$. The one becomes the other by a change of scale by a
+constant (Proposition~\ref{prop:window-rescaling}, which follows the
+proof of
+Theorem~\ref{thm:host-supply}). One further constant has the
 same origin as the windows. The constant $401$ makes the
-budget cover $\lfloor x^{401}\rfloor$ Tate twists, while the number of
+budget cover $\lfloor x'^{401}\rfloor$ Tate twists at the scale $x'$
+of the Sha bound, while the number of
 twists needed is the rank parameter $t$ of
-Definition~\ref{def:ranks}, which satisfies $t\le x^{400}$. So $401$
-leaves a margin of one in the exponent; we do not identify a step
-that uses the margin.
+Definition~\ref{def:ranks}, which satisfies $t\le x^{400}$ at the
+scale $x$ of the host. So $401$
+leaves a margin of one in the exponent. The change of scale uses
+the margin: $x=\kappa x'$ for a constant $\kappa\ge1$, and
+$\lfloor x^{400}\rfloor\le\lfloor x'^{401}\rfloor$ once
+$x'\ge\kappa^{400}$.
 \end{remark}
 
-\begin{remark}[named inputs that the argument does not use]
+\begin{remark}[three named inputs outside the outline]
 \label{rem:unused-inputs}
-The argument for Theorem~\ref{thm:sha-windows} outlined here does not
-use Clozel's purity lemma \cite{Clozel1990}, the main theorem of
-complex multiplication or the theorem of Deligne and Ribet
-\cite{DeligneRibet1980}. The bound on traces that makes the
+Clozel's purity lemma \cite{Clozel1990}, the main theorem of
+complex multiplication and the theorem of Deligne and Ribet
+\cite{DeligneRibet1980} are among the named statements from which
+the archive derives the Sha bound, and the derivation consumes all
+three. From the theorem of Deligne and Ribet it derives a statement
+on the denominators of partial zeta values of CM fields. From the
+main theorem of complex multiplication it derives the existence of
+CM periods. The purity lemma is one of the inputs of a combined
+statement on the automorphic representations of the argument. None
+of the three enters a step outlined in this chapter. The bound on
+traces that makes the
 congruence number nonzero in Theorem~\ref{thm:plus-gk} is the
 Jacquet--Shalika bound. No bound on Satake parameters from purity is
-used, and the purity lemma in question concerns infinity types.
+used there, and the purity lemma in question concerns infinity
+types.
 \end{remark}
-\clearpage
 \clearpage
 \chapter{Galois representations and local--global compatibility}
 \label{ch:galois}\label{sec:galois}
@@ -11754,7 +12133,8 @@ Chapter~\ref{ch:assembly}, Theorem~\ref{thm:galois-reps} is the first
 step of the proof of the main theorem. It is used as a black box
 twice: as the automorphy input of the Sha bound on windows of
 Chapter~\ref{ch:sha} (Remark~\ref{thm:lgc-to-sha}), and, through its
-weak local Langlands maps, in the existence of admissible-family data
+weak local Langlands maps and truncated local--global compatibility,
+in the existence of admissible-family data
 (Theorem~\ref{thm:packages}\ref{item:packages-data},
 Chapter~\ref{ch:families}).
 
@@ -11780,6 +12160,7 @@ characters, or, when $E_w\cong\Q_p$, of twists of depth-zero cuspidal
 representations.
 \item\label{item:wl-laws} A map $\mathrm{rc}$ from the irreducible admissible
 representations of the groups $\mathrm{GL}_n(E_w)$, $n\ge1$, to
+isomorphism classes of Frobenius-semisimple
 Weil--Deligne representations of the Weil group of $E_w$
 \emph{satisfies the laws} if:
 \begin{enumerate}[label=(\alph*)]
@@ -11833,7 +12214,7 @@ complex conjugation $c$, let $l$ be a prime, $\iota\colon
 cuspidal automorphic representation of $\mathrm{GL}_a(\mathbb A_E)$.
 \begin{enumerate}[label=(\arabic*)]
 \item $\pi$ is \emph{polarized} if $\pi^c\cong\pi^\vee\otimes
-(\chi\circ N_{E/E^+})$ for a character $\chi$ of
+(\chi\circ N_{E/E^+}\circ\det)$ for a character $\chi$ of
 $\mathbb A_{E^+}^\times/(E^+)^\times$ with the sign condition at the
 real places of $E^+$.
 \item\label{item:tl-system}
@@ -11852,7 +12233,8 @@ $\mathrm{HT}_{\tau c}=\wt-\mathrm{HT}_\tau$;
 every weak local Langlands map $\mathrm{rc}$ for $(E,w)$: the
 dimensions of $\mathrm{rc}(\pi_w)$ and of $r|_{G_{E_w}}$ agree; if
 $\mathrm{rc}(\pi_w)$ is a sum of characters with monodromy $N=0$, then
-the Weil--Deligne representation of $r|_{G_{E_w}}$ is
+the Frobenius-semisimplified Weil--Deligne representation of
+$r|_{G_{E_w}}$ is
 $\mathrm{rc}(\pi_w)$; and if $E_w=\Q_p$ with $a=1$ or $p>16a^2$, and
 $\mathrm{rc}(\pi_w)$ is tame, multiplicity free and has $N=0$, then the
 Weil--Deligne representation of $r|_{G_{E_w}}$ has $N=0$ and the
@@ -11865,7 +12247,8 @@ such that $\mathrm{rc}(\pi_w)$ has $N=0$ and is either a sum of
 characters or satisfies the three conditions of~\ref{item:tl-off}, the
 restriction
 $r|_{G_{E_w}}$ is potentially semistable with these Hodge--Tate weights,
-and its Weil--Deligne representation is $\mathrm{rc}(\pi_w)$ in the
+and its Frobenius-semisimplified Weil--Deligne representation is
+$\mathrm{rc}(\pi_w)$ in the
 first case and, in the second, has $N=0$ and the same characteristic
 polynomials of inertia as $\mathrm{rc}(\pi_w)$.
 \end{enumerate}
@@ -11877,7 +12260,8 @@ compatible system for $\pi$.
 \end{enumerate}
 \end{definition}
 
-\noindent Figure~\ref{fig:truncated-lgc} lists the local clauses case by case. Compared with local--global compatibility in the
+\noindent Figure~\ref{fig:truncated-lgc} lists the local clauses
+case by case. Compared with local--global compatibility in the
 literature, nothing is asserted about the monodromy operator except
 where it vanishes, nothing about purity, and at places above $l$ only
 the cases listed in~\ref{item:tl-system}\ref{item:tl-above}.
@@ -12107,7 +12491,9 @@ average $2$. More generally an arithmetic progression
 $a,a+\delta,a+2\delta$ is never lacunary, since $\{a,a+2\delta\}$ and
 $\{a+\delta\}$ have the same average. The sets $\{1,2,4\}$,
 $\{1,10,100\}$ and $\{1,3,9,27\}$ are lacunary. Table~\ref{tab:lacunary}
-records an exhaustive check for these and a few more small sets, and Figure~\ref{fig:subset-averages} shows the subset averages of the first two.
+records an exhaustive check for these and a few more small sets, and
+Figure~\ref{fig:subset-averages} shows the subset averages of the
+first two.
 \end{example}
 
 \begin{table}[htbp]
@@ -12140,7 +12526,6 @@ compatibility implies the Sha bound on windows; a base change
 statement used along the way is also part of Alp\"oge's argument.
 \end{remark}
 
-\clearpage
 \clearpage
 \chapter{Existence of families}
 \label{ch:families}\label{sec:assembly}
@@ -12186,7 +12571,7 @@ is the group of the frame, and a positive integer $t$.
 \item\label{item:hs-good}
 Let $(x,\eps,J)$ be a scale, with $b=\exp(x^\eps)$, let
 $\mathbf k=(k,m,t)$ be ranks (Definition~\ref{def:ranks}), let
-$C_1,C_2,C_3,C_4$ be real numbers and $n_0$ a natural number. A host
+$C_1,C_2,C_3,C_4$ be real numbers and $q_0$ a prime. A host
 $\mathcal H$ for $\mathbf k$, with auxiliary primes $q,d$ and field
 $E\supset K=\Q(\sqrt{-d})$, is \emph{good at} $(x,\eps,J)$ for these
 constants if it satisfies size conditions at this scale; it has norm primes
@@ -12206,9 +12591,9 @@ system of scales of exponent $\lambda$ (Definition~\ref{def:scales}),
 such that for every scale $(x,\eps,J)$ of the system with $x\ge x_0$
 there are ranks $\mathbf k=(k,m,t)$ valid at this scale
 (Definition~\ref{def:ranks}), a host $\mathcal H$ for $\mathbf k$ with
-constant $C_5$, with top places $\Top_{\mathcal H}$, and a natural
-number $n_0$, such that $\mathcal H$ is good at $(x,\eps,J)$ for
-$C_1,C_2,C_3,C_4,n_0$ and $\mathscr R$ holds at the scale, the frame
+constant $C_5$, with top places $\Top_{\mathcal H}$, and a prime
+$q_0$, such that $\mathcal H$ is good at $(x,\eps,J)$ for
+$C_1,C_2,C_3,C_4,q_0$ and $\mathscr R$ holds at the scale, the frame
 of $\mathbf k$, $\mathcal H$, $\Top_{\mathcal H}$ and $t$.
 \item For a primitive Dirichlet character $\psi$, the
 \emph{requirement of} $\psi$ is the host requirement $\mathscr R_\psi$
@@ -12227,7 +12612,7 @@ host, the finer size conditions on $\varpi_0,\varpi_1$, the bounds and boxes
 for $\chi_q$, $\chi_d$ and
 $\chi_q\chi_d$, the bound on bad Frobenius classes, the validity of
 ranks at a scale and the constant $C_5$ of a host for given ranks
-depend on the constants and on $n_0$; clause~\ref{item:hs-good} is
+depend on the constants and on $q_0$; clause~\ref{item:hs-good} is
 schematic in the sense of Section~\ref{sec:conventions}, and these
 conditions
 are not written out here. In $\mathscr R_\psi$ the Sha budget is part
@@ -12257,30 +12642,71 @@ The two windowings are compatible, because one pair $(q,d)$ serves
 both. Theorem~\ref{thm:good-pairs} with $M=N_\psi$, $\Delta=J$ and
 $Y=X^{1/J}$, for large $X$, gives a window pair $(q,d)$ for
 $(\eps,X^{1/J})$ that is good for $(N_\psi,\eps,X^{1/J},X)$. For this
-pair the Sha bound on windows gives a window $[Y',Y'^2]\subset
-[X^{1/J},X]$. At every $x\in[Y',Y'^2]$ the pair is good for
-$(N_\psi,\eps,X^{1/J},x)$, since $X^{1/J}\le x\le X$, so
-Proposition~\ref{prop:bounded-twist-bounds} applies at $x$; the frame
-exponent of Theorem~\ref{thm:fields-exist} is taken to be $\nu(x)$,
-adapted to $(\eps,x)$ in the sense of Definition~\ref{def:sha-windows}. The Sha
-bound gives
-windows $[Y,Y^2]$, and the theorem is stated with the exponent
-$3/2$; the step between the two is not reconstructed here
-(Question~\ref{q:window-exponent}, Figure~\ref{fig:windows}).
+pair the Sha bound on windows gives a window $[W,W^2]\subset
+[X^{1/J},X]$. Let $c_\psi$ be the constant of
+Theorem~\ref{thm:fields-exist} and put
+$\kappa_\psi=c_\psi^{1/(2+8\eps)}$. For large $X$ we have
+$W\ge\kappa_\psi^{400}$. The scales of the system are the
+$x\in[\kappa_\psi W,(\kappa_\psi W)^{3/2}]$. For such $x$ put
+$x'=x/\kappa_\psi$. By Proposition~\ref{prop:window-rescaling},
+$W\le x'\le x\le W^2$. So the pair is good for
+$(N_\psi,\eps,X^{1/J},x)$, since $X^{1/J}\le x\le X$, and
+Proposition~\ref{prop:bounded-twist-bounds} applies at $x$. Its
+hypothesis on $Q_S$ is the last clause of
+Theorem~\ref{thm:fields-exist}. The frame
+exponent of Theorem~\ref{thm:fields-exist} is taken to be
+$\nu(x')$, adapted to $(\eps,x')$ in the sense of
+Definition~\ref{def:scales}, so that the order
+$\lvert A\rvert=c_\psi2^{\nu(x')}$ lies between $x^{2+8\eps}$ and
+$2x^{2+8\eps}$. The Sha bound is applied at $x'$. Its budget covers
+$\lfloor x'^{401}\rfloor\ge\lfloor x^{400}\rfloor$ twists, with the
+bound $\exp(x'^\eps)^{1/2}\le b^{1/2}$, and $t\le x^{400}$. In this
+way the windows $[W,W^2]$ of the Sha bound give windows of
+exponent $3/2$ (Figure~\ref{fig:windows}).
 \end{proof}
 
-\begin{question}[the window exponent $3/2$]\label{q:window-exponent}
-By what step do the windows $[Y,Y^2]$ of the Sha bound
-(Theorem~\ref{thm:sha-windows}) become the windows $[W,W^{3/2}]$ of
-the supply of hosts (Theorem~\ref{thm:host-supply})?
-\end{question}
+\begin{proposition}[the window exponent $3/2$: a change of scale]
+\label{prop:window-rescaling}
+Let $\eps\in(0,1/52)$, let $c\ge1$ be a real number and put
+$\kappa=c^{1/(2+8\eps)}$. Let $W\ge\kappa^{400}$, let $x$ be a real
+number with $\kappa W\le x\le(\kappa W)^{3/2}$, and put
+$x'=x/\kappa$.
+\begin{enumerate}[label=(\alph*)]
+\item\label{item:wr-window} $W\le x'\le x\le W^2$.
+\item\label{item:wr-order} If an integer $\nu$ is adapted to
+$(\eps,x')$ (Definition~\ref{def:scales}), then
+$x^{2+8\eps}\le c\,2^\nu\le2x^{2+8\eps}$.
+\item\label{item:wr-margin}
+$\lfloor x^{400}\rfloor\le\lfloor x'^{401}\rfloor$ and
+$\exp(x'^\eps)\le\exp(x^\eps)$.
+\end{enumerate}
+\end{proposition}
 
-\noindent One candidate is a rescaling by the rank: the
-analytic scale $x$ of a host would be $k$ times the scale $x'$ at
-which the Sha bound is applied, where $k$ is the first entry of the
-ranks datum, and a window $[W,W^2]$ for $x'$ would give the window
-$[kW,(kW)^{3/2}]$ for $x$, since $(kW)^{3/2}\le W^2$ once
-$W\ge k^3$. This candidate is inconsistent with the definitions.
+\begin{proof}
+We have $\kappa\ge1$, so $W\ge\kappa^{400}\ge\kappa^3\ge1$ and
+$x'\le x$. Part~\ref{item:wr-window}: $x'\ge W$ because
+$x\ge\kappa W$, and
+$(\kappa W)^3=\kappa^3W^3\le W^4$ gives $x\le(\kappa W)^{3/2}\le
+W^2$. Part~\ref{item:wr-order}: $x^{2+8\eps}=c\,x'^{2+8\eps}$.
+Part~\ref{item:wr-margin}: $x^{400}=\kappa^{400}x'^{400}\le
+W\,x'^{400}\le x'^{401}$, and $x'\le x$.
+\end{proof}
+
+\noindent This is the step by which the windows $[Y,Y^2]$ of the Sha
+bound (Theorem~\ref{thm:sha-windows}) become the windows
+$[W,W^{3/2}]$ of the supply of hosts
+(Theorem~\ref{thm:host-supply}), with $c=c_\psi$ the constant of
+Theorem~\ref{thm:fields-exist}. The smaller window is not used as
+a subset of the larger one, and the scale is not changed by the
+rank $k$ of the ranks datum. The scale is changed by the constant
+$\kappa_\psi=c_\psi^{1/(2+8\eps)}$: the Sha bound is applied at
+$x'$, and the host lives at the scale $x=\kappa_\psi x'$, where the
+order $c_\psi2^\nu$ of the group of its frame has the size that
+$x$ requires. Part~\ref{item:wr-margin} is the one place where the
+margin between the constant $401$ of the Sha bound and the
+$x^{400}$ twists that are needed is used. The exponent $3/2$ is a
+choice: the same argument gives any exponent below $2$. The rank
+is ruled out as the factor in Remark~\ref{rem:window-exponent}.
 \begin{figure}[tbp]
 \centering
 \input{book/figs/ch12-window-exponent.tex}
@@ -12288,25 +12714,30 @@ $W\ge k^3$. This candidate is inconsistent with the definitions.
 
 \begin{remark}[rescaling by the rank does not give $3/2$]
 \label{rem:window-exponent}
-Let $(k,m,t)$ be the ranks datum of a host at the scale $x$. The
-group $A$ of the frame surjects onto a group of order $2^\nu$
-(Definition~\ref{def:frame}), with $\nu$ adapted to the scale, so
-its order $|A|$ is at least $2^\nu\ge x^{2+8\eps}$; and
+Let $(k,m,t)$ be the ranks datum of a host at the scale $x$. It is
+natural to try $x=kx'$ in place of the change of scale of
+Proposition~\ref{prop:window-rescaling}, with $x'$ the scale of the
+Sha bound: a window $[W,W^2]$ for $x'$ would give the window
+$[kW,(kW)^{3/2}]$ for $x$, since $(kW)^{3/2}\le W^2$ once
+$W\ge k^3$. This is inconsistent with the definitions. A host at
+the scale $x$ has a frame whose group $A$ has order
+$\lvert A\rvert\ge x^{2+8\eps}$
+(Proposition~\ref{prop:window-rescaling}\ref{item:wr-order}), and
 Definition~\ref{def:ranks} requires $2|A|\le k$.
-Hence $k\ge2x^{2+8\eps}$ (Figure~\ref{fig:window-exponent}). Independently, the hypotheses
+Hence $k\ge2x^{2+8\eps}$ (Figure~\ref{fig:window-exponent}).
+Independently, the hypotheses
 $xm\le k$ and $m\ge x^{1/2-\eps}$ of Proposition~\ref{prop:sqrtx}
 give $k\ge x^{3/2-\eps}$. So $x=kx'$ would force
 $x'\le x^{-1-8\eps}/2<1$, whereas the Sha bound is applied at
 scales in a window $[Y,Y^2]$ with $Y$ large; and $W\ge k^3$ would
 force $W\ge8x^{6+24\eps}$, which is incompatible with $kW\le x$.
 The rank $k$ is not bounded independently of $x$, so it is not a
-fixed factor either. One observation is elementary: a set with
+fixed factor either. The inclusion
+$[Y,Y^{3/2}]\subset[Y,Y^2]$ shows that a set with
 windows of exponent $2$ has windows of exponent $3/2$
-(Definition~\ref{def:windows}), because
-$[Y,Y^{3/2}]\subset[Y,Y^2]$. Whether this is all that happens, or
-whether the scale changes between the two statements, is not
-determined here. Remark~\ref{rem:bb-open} lists it among the open
-points.
+(Definition~\ref{def:windows}). This is true and is not what
+happens between the two statements: the scale itself changes, by
+the constant $\kappa_\psi$.
 \end{remark}
 
 \section{Green's parametrization}
@@ -12358,8 +12789,9 @@ to show that the rank defect of each member is small (the irreducibility
 link, clause~\ref{item:lk-irr} of Definition~\ref{def:links}) and to label the
 local
 types in the ties. The exponent $3/2$ is the window exponent of
-Theorem~\ref{thm:host-supply}; its relation to the exponent $2$ of
-the Sha bound on windows is Question~\ref{q:window-exponent}.
+Theorem~\ref{thm:host-supply}; it comes from the exponent $2$ of
+the Sha bound on windows by the change of scale of
+Proposition~\ref{prop:window-rescaling}.
 \end{remark}
 
 \section{Admissible families}
@@ -12551,7 +12983,8 @@ coefficients; theta integrals, by M\'inguez's results
 \cite{Minguez2008}; row functions, through discrete series and the
 Casselman--Wallach theory \cite{Casselman1989,Wallach1992}; the
 covolume bound (Theorem~\ref{thm:covolume}); the weak local Langlands
-maps of Theorem~\ref{thm:galois-reps}; and a bound at the places $2$
+maps and the truncated local--global compatibility of
+Theorem~\ref{thm:galois-reps}; and a bound at the places $2$
 and $3$.
 \end{proof}
 
@@ -12642,7 +13075,9 @@ $\psi$ is trivial.
 
 \begin{proof}
 Fix a primitive $\psi$, and let $\mathcal C=\mathcal C
-_{\mathscr R_\psi}(\lambda)$; Figure~\ref{fig:choice-order} shows the order in which the proof fixes its objects. Every member of a family in
+_{\mathscr R_\psi}(\lambda)$; Figure~\ref{fig:choice-order} shows
+the order in which the proof fixes its objects. Every member of a
+family in
 $\mathcal C$ beyond the threshold meets $\mathscr R_\psi$. Hence every
 family in $\mathcal C$ satisfies the Sha hypothesis, because the Sha
 budget is part of $\mathscr R_\psi$, and the uniform explicit-formula
@@ -12725,7 +13160,7 @@ primitive $\psi$.
 \item Theorem~\ref{thm:packages}\ref{item:packages-data}: some class
 of families carries admissible-family data. Its proof uses the
 covolume bound (Theorem~\ref{thm:covolume}, Chapter~\ref{ch:covolume})
-and the weak local Langlands maps of the first item.
+and both parts of the first item.
 With Green's parametrization (Theorem~\ref{thm:green}),
 Theorem~\ref{thm:tied-families} then gives the top existence
 statement of Definition~\ref{def:admissible}.
@@ -12790,8 +13225,12 @@ is therefore AI-drafted. The results that originated with the agents
 are listed in Section~\ref{sec:ai-proofreading}, each with the place
 where the book states it. Chapters~\ref{ch:idea}--\ref{ch:assembly}
 had one review by an AI agent; Chapters~\ref{ch:landau}--%
-\ref{ch:families} had no review as chapters of this book (Figure~\ref{fig:ai-review-coverage}). No human has
-reviewed the book, and no agent review is a verification.
+\ref{ch:families} had no review as chapters of this book before
+2026-12-01 (Figure~\ref{fig:ai-review-coverage}). On 2026-12-01 the
+whole text was checked in an adversarial review by
+\texttt{claude-fable-5-2} agents and revised by
+\texttt{claude-fable-5-2} agents (Section~\ref{sec:ai-reviews}). No
+human has reviewed the book, and no agent review is a verification.
 This appendix was drafted by an AI agent (Section~\ref{sec:ai-statement}).
 
 \subsection*{Starting material}
@@ -12842,7 +13281,9 @@ with pdf\TeX{}~1.40.27
 \cite[\href{https://ctan.org/pkg/pdftex}{CTAN page}]{pdfTeX} (\TeX{}
 Live 2025) through \texttt{latexmk}~4.86a
 \cite[\href{https://ctan.org/pkg/latexmk}{CTAN page}]{Latexmk}. The
-figures are those of the sources, unchanged, drawn with TikZ/PGF
+figures are those of the sources, together with $26$ figures added
+to the book on 2026-11-21 by \texttt{claude-opus-5-5} agents
+(Section~\ref{sec:ai-agents}), drawn with TikZ/PGF
 3.1.10 \cite[\href{https://ctan.org/pkg/pgf}{CTAN page}]{Tantau2023pgf},
 pgfplots 1.18.1
 \cite[\href{https://ctan.org/pkg/pgfplots}{CTAN page}]%
@@ -12854,7 +13295,8 @@ Some builds of the survey used Xe\TeX{}
 Skills are named in \texttt{typewriter} type. Where a skill is in a
 public snapshot of the skill repository \cite[\href{\vtwoskillurl/%
 README.md}{README}]{Dupuy2026agentskills}, its name links to its copy
-there. The copies executed were loaded from a local checkout of the
+there. The copies executed were loaded from a private checkout of
+the
 workflow repository \cite[\href{https://github.com/tdupu/mathcity}%
 {repository}]{Dupuy2026mathcity}; no pinned public version of it is
 recorded, and the executed copies are not shown to equal the snapshot.
@@ -12904,6 +13346,22 @@ Two prose passes (\texttt{claude-opus-5-5}) with
 the chapters, in Chapters~\ref{ch:idea}--\ref{ch:assembly} and in the
 preface.
 
+A second round on 2026-11-21 changed the whole book. Three style
+passes (\texttt{claude-opus-5-5}) with \texttt{using-writingpowers},
+\texttt{finish-writing}, \texttt{purge-claudisms} and
+\texttt{check-ste100} covered all chapters and this appendix. Eight
+agents (\texttt{claude-opus-5-5}) with
+\texttt{check-result-statement} and \texttt{check-definition}
+rewrote statements in
+Chapters~\ref{ch:idea}--\ref{ch:families}. A
+\texttt{claude-fable-5-2} agent wrote the Introduction with
+\texttt{write-introduction}; a \texttt{claude-opus-5-5} agent
+reviewed it with \texttt{critical-review}, and a
+\texttt{claude-fable-5-2} agent revised it. A placement agent and a
+consistency agent (both \texttt{claude-fable-5-2}) moved negative
+results next to the statements they bear on and checked the
+rewritten statements.
+
 The sources had been made as follows. The account of the idea was
 written in one pass, revised after a review, and given figures by
 \texttt{claude-opus-5-5} agents with \vtwoskill{generate-graphics} and
@@ -12943,13 +13401,30 @@ recorded. They were the skeleton agent, the four writers, a subagent
 of the first writer that checked its proofs adversarially, a referee, the
 agent of the mechanical checks, a revision agent, two prose agents and
 a record-keeping agent. The writers of
-Chapters~\ref{ch:idea}--\ref{ch:assembly}, the referee and the
+Chapters~\ref{ch:idea}--\ref{ch:assembly}, the subagent of the first
+writer, the referee and the
 revision agent were \texttt{claude-fable-5-2}; the others were
 \texttt{claude-opus-5-5}. The models are those recorded in every
 billed message of each agent's transcript. The coordinator set the
 rulings for the revision and edited two sentences of
 Chapters~\ref{ch:sha} and~\ref{ch:galois} on the status of their
 results.
+
+Later tasks changed the book. The second round of 2026-11-21 had
+the same coordinating session (Claude Code 2.1.330) and seventeen
+subagents, at effort \emph{medium} where recorded, with the models of
+Section~\ref{sec:ai-typesetting}. The figures added on 2026-11-21
+came from a workflow of thirteen authors and thirteen adversarial
+referees, one pair for each of thirteen parts of the book, all
+\texttt{claude-opus-5-5} (Claude Code 2.1.330, effort \emph{medium}
+where recorded); the coordinating session inserted the $26$
+accepted figures. The account of the Gamma kernel in the proof of
+Theorem~\ref{thm:windowed-landau}
+(Propositions~\ref{prop:gamma-tails}
+and~\ref{prop:gamma-no-sigma-gain}) was written on 2026-11-21 by
+one \texttt{claude-opus-5-5} agent, a fork of a side session, after
+a report by Hilaf Hasson. The agents of 2026-12-01 are described in
+Section~\ref{sec:ai-reviews}.
 
 The sources were made by other agent teams, described in
 Section~\ref{sec:ai-typesetting}. For the survey: the reading of the
@@ -13035,7 +13510,23 @@ Chapters~\ref{ch:idea} and~\ref{ch:function-fields} checked the
 sign-only sections of Chapter~\ref{ch:function-fields} adversarially,
 following the prompt of the skill \vtwoskill{doubt} without invoking
 it. Chapters~\ref{ch:landau}--\ref{ch:families} had no referee review
-as chapters of this book.
+as chapters of this book before 2026-12-01.
+
+On 2026-12-01, at Taylor Dupuy's request, the whole text was
+checked in an adversarial review and then revised, in Claude Code
+\cite[\href{https://claude.com/claude-code}{product page}]%
+{ClaudeCode}. Five \texttt{claude-fable-5-2} agents that had not
+drafted the text reviewed it with the mandate of
+\vtwoskill{referee-report} and compared its statements about the
+archive with a copy of the archive, read as text and not built. Two
+\texttt{claude-fable-5-2} agents then revised the text with
+\vtwoskill{revise}, with read-only subagents of the same model for
+the archive and for bibliographic records. The statements about the
+archive that were added or changed on that day were read off the
+text of the archive by these agents. The review and the revision
+used one model, so they are not an independent verification. The
+records of both are kept in the project's provenance record
+(Section~\ref{sec:ai-records}).
 
 The sources had these reviews. The account of the idea had one review
 with \vtwoskill{critical-review} by a \texttt{claude-opus-5-5}
@@ -13121,9 +13612,11 @@ the skeleton agent (\texttt{claude-opus-5-5}) and revised by a prose
 agent; the AI and Software Discussion of the Introduction was drafted
 by the introduction agent (\texttt{claude-fable-5-2}). The
 disclosures of the four sources were not ported into the
-chapters; their content is in this appendix. No human has reviewed or
-accepted this appendix. The author's statement of responsibility for
-the book has not yet been written.
+chapters; their content is in this appendix. A
+\texttt{claude-fable-5-2} agent brought the appendix up to date on
+2026-12-01. No human has reviewed or accepted this appendix.
+
+This has not been checked by the author.
 
 \section{Proofreading and adversarial review}
 \label{sec:ai-proofreading}
@@ -13151,9 +13644,10 @@ in the revision.
 Definitions~\ref{def:frame} and~\ref{def:ranks} and with
 Proposition~\ref{prop:sqrtx} (Remark~\ref{rem:window-exponent}); from the
 referee, proved in the revision from the definitions. The step from
-the exponent $2$ to $3/2$ is left open
-(Question~\ref{q:window-exponent}); the archive's formal statement of
-host supply, which would decide it, was not consulted.
+the exponent $2$ to $3/2$ is a change of scale by a constant
+(Proposition~\ref{prop:window-rescaling}); read off the archive's
+proof of host supply by a \texttt{claude-fable-5-2} agent on
+2026-12-01 and proved in the text.
 \item The remarks~\ref{rem:h2-half}, \ref{rem:origin},
 \ref{rem:J-balance} and~\ref{rem:special-admissible}; from the writer
 of Chapter~\ref{ch:function-fields} and the revision, proved or
@@ -13169,6 +13663,21 @@ Theorem~\ref{thm:dichotomy}; and the restriction of an attribution to
 Kazhdan and Patterson to $n=3$; and the observation that the
 hypothesis $0\notin U$ of Theorem~\ref{thm:sign} is not used. From the
 writers and the revision, and confirmed by the referee.
+\item The exclusion of $s=1$ for the trivial character in the proof
+of Theorem~\ref{thm:zero-free-primitive} and in the proof of
+Theorem~\ref{thm:main}; from the consistency agent of the second
+round of 2026-11-21.
+\item Propositions~\ref{prop:gamma-tails}
+and~\ref{prop:gamma-no-sigma-gain} and steps~(2) and~(3) of the proof
+of Theorem~\ref{thm:windowed-landau}; from a report by Hilaf Hasson
+(human), who gave the counterexample, and a \texttt{claude-opus-5-5}
+agent on 2026-11-21 (Remark~\ref{rem:gamma-correction}), proved in
+the text.
+\item Proposition~\ref{prop:host-split}, step~(4) of the proof of
+Theorem~\ref{thm:windowed-landau} and the bound for the excess in
+the proof of Theorem~\ref{thm:gap}; from the review and the revision
+of 2026-12-01 (\texttt{claude-fable-5-2}), proved or outlined in the
+text.
 \end{enumerate}
 
 The following results came from the sources, with their origin.
@@ -13216,19 +13725,16 @@ standing hypotheses and parity character of the case split
 (Definition~\ref{def:cases}, Proposition~\ref{prop:cases-exhaustive},
 Remark~\ref{rem:cases-parity}), from a review; the deduction from the
 character of modulus~$1$ (Remark~\ref{rem:zeta-suffices}); the
-strength of the arithmetic-geometry inputs and three inputs not used
-(Remarks~\ref{rem:ag-strength} and~\ref{rem:unused-inputs}), from the
-agents' memory and a textual search, not a term-level dependency
-check; Remark~\ref{rem:green} and the exponents of
+strength of the arithmetic-geometry inputs
+(Remark~\ref{rem:ag-strength}), from the agents' memory;
+Remark~\ref{rem:green} and the exponents of
 Theorem~\ref{thm:tied-families}; corrections to
 Definitions~\ref{def:ranks} and~\ref{def:spaces} and
 Remark~\ref{rem:topspace}, made while drawing the figures; the
 interpretation of the exponent $1/2$ (Remark~\ref{rem:exponent-half});
 the hypothesis on the trivial character in
 Proposition~\ref{prop:averaged}; the size of the modulus in the idea
-of proof of Proposition~\ref{prop:meansq}; the dependence on~$\Delta$
-of the constant in the route sketched for
-Proposition~\ref{prop:box-from-headsum}; and
+of proof of Proposition~\ref{prop:meansq}; and
 part~\ref{item:packages-data} of Theorem~\ref{thm:packages}. The
 readings that produced these points were by \texttt{claude-fable-5-2}
 agents; the derivations were checked only as stated.
@@ -13294,8 +13800,26 @@ twist by a power of $|\det|$ in the normalisation of the local
 Langlands correspondence. Six entries added in the rewrite
 \cite{Kawamata1982,Viehweg1982,Nadel1990,Messing1972,%
 AnschutzLeBras2023,Walfisz1936} were checked as bibliographic records,
-not for what they say. No human has checked the references of the
-book.
+not for what they say.
+
+On 2026-12-01 a \texttt{claude-fable-5-2} agent and its read-only
+subagents checked bibliographic records and locators against the
+arXiv, Crossref, zbMATH Open, Numdam and the public PDF of
+\cite{Vakil2025}, and added the entries
+\cite{Kollar1997,AngehrnSiu1995,Lelong1957,BostGilletSoule1994,%
+GilletSoule1990,FarguesGenestierLafforgue2008,Tate1967,Zarhin1974,%
+MoretBailly1985,Lazarsfeld2004,Kawamata1981,Fujita1978,EGAIII1,%
+OhsawaTakegoshi1987,Serre1956,Sernau2026}. These were checked as
+bibliographic records. The numbered statements cited from
+\cite{Kollar1997}, \cite{Lazarsfeld2004}, \cite{Gallagher1970} and
+\cite{Kawamata1981} were read in the sources, the first in its
+arXiv version. Theorem~12.2 of \cite{Montgomery1971} was checked
+only through papers that quote it. The attributions of the inputs
+of Theorem~\ref{thm:covolume} to these sources are the agent's and
+were not compared with the formal statements in detail.
+
+No human has checked the references of the book. In particular,
+the author has not checked them.
 
 \section{Formalization}
 \label{sec:ai-formalization}
@@ -13308,7 +13832,7 @@ v4.33.1
 {Moura2021} and Mathlib revision \texttt{0df444a3}
 \cite[\href{\vtwomathlib}{commit}]{Mathlib}. It was read as text and
 never built. The formal names of the statements are kept only in
-source comments next to each statement. The readings covered
+source comments next to the statements. The readings covered
 definitions and statements, and proofs only at the top two to four
 levels of each branch, eight to twelve levels for the construction of
 the Galois representations; about $175{,}000$ of its $175{,}187$ files
@@ -13350,7 +13874,12 @@ and no ill-posed definition at the level of the final statements.
 \section{Record keeping and token accounting}
 \label{sec:ai-records}
 The project keeps one provenance record and one token record. They
-are working records and are not distributed with this book. The
+are working records and are not distributed with this book. Public
+copies are the
+\href{https://github.com/tdupu/riemann-public/blob/main/ai/ai-usage.md}%
+{provenance record} and the
+\href{https://github.com/tdupu/riemann-public/blob/main/ai/tokens.md}%
+{token record} of the repository \texttt{tdupu/riemann-public}. The
 provenance record, written only with \vtwoskill{update-ai-usage},
 gives for each task the agents with their models and harness, the
 skill chain, the inputs and their origin, the results with their
@@ -13382,6 +13911,8 @@ the archive, the introduction and Theorem~\ref{thm:main} drafted in
 the Codex app, the rewrite's coordinator after a point and the last
 turns of its body revision, the coordinator's last turns in the book's
 run, and the drafting and audit of this appendix.
+The rates recorded on 2026-12-01 for the task of that day are the
+same.
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -13435,17 +13966,32 @@ Transcription of the remark & \texttt{opus} & 2{,}320{,}296 & 1.25
 Plan & both & 12{,}720{,}908 & 10.58 & measured\\
 Skeleton, chapters, review, revision, prose & both
 & 104{,}511{,}334 & 70.73 & measured\\
+Second round: style, statements, introduction & both
+& 80{,}215{,}727 & 43.41 & measured\\
+Audit of the figures & \texttt{opus} & 16{,}547{,}429 & 13.21
+& measured\\
+New figures & \texttt{opus} & 67{,}469{,}329 & 35.46 & measured\\
+Centring of the figures, two passes & \texttt{opus}
+& 10{,}093{,}354 & 4.19 & measured\\
+Gamma kernel in the windowed criterion & \texttt{opus}
+& 2{,}999{,}923 & 1.14 & measured\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{The book (2026-12-01)}}\\
+Adversarial review and first revision pass & both
+& 104{,}841{,}724 & 70.20 & measured\\
+Second revision pass & both & 52{,}560{,}426 & 29.65 & measured\\
 \bottomrule
 \end{tabular}
 \caption{Token use of the tasks behind this book. Model names omit
 the prefix \texttt{claude-} and the version; ``both'' means agents of
 the two models, priced per model by token class. The measured rows sum
-to $617{,}167{,}699$ tokens and $342.04$ US dollars; most are lower
+to $951{,}895{,}611$ tokens and $539.30$ US dollars; most are lower
 bounds. The estimated rows of the survey sum to $12{,}597{,}530$ tokens
 and $120.45$ US dollars (bounds $43.00$ to $355.75$), and its figure
 pass is a range from $4{,}355{,}591$ to $11{,}881{,}382$ tokens,
-because its forks re-read the coordinator's context. In the book's
-run, \texttt{claude-fable-5-2} agents used $50{,}581{,}916$ tokens
+because its forks re-read the coordinator's context. In the first
+run of the book, \texttt{claude-fable-5-2} agents used
+$50{,}581{,}916$ tokens
 ($47.77$ US dollars) and \texttt{claude-opus-5-5} agents
 $53{,}929{,}418$ ($22.97$ US dollars).}
 \label{tab:ai-tokens}

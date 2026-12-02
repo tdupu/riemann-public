@@ -39,10 +39,11 @@
 \draw[v2 arr] (s3) -- (s3 |- s4.north);
 \node[v2 input, font=\scriptsize, text width=7.0cm, align=flush center]
   (lin) at (-2.4,-6.6)
-  {estimation of the errors by linear arithmetic, under the window
-  conditions and the bounds on $B_0$, $N_c$; uses again (viii)
+  {estimation of the errors: the excess $u_F$ in $\sigma$ is
+  bounded by clauses (iii)--(vii) and (x); then the window
+  conditions and the bounds on $B_0$, $N_c$, with (viii)
   ($\IO\le\Lo_P$) and (v) ($\log T(u)\le c_{\mathrm{ct}}m\Upsilon$)
-  inside $\Lo_Q$; \emph{not written out}};
+  inside $\Lo_Q$; \emph{in outline}};
 \node[bi bound box, font=\scriptsize] (res) at (4.25,-6.6)
   {$\gap(u_0)=\PS-\Main(u_0)$\\
   $\le x^{(e_{\mathrm{div}}+e_{\mathrm{loss}}+3)\eps}\Err$};
@@ -54,6 +55,7 @@
 Definition~\ref{def:size-data}; the steps are those of the proof. In
 step~(2) the slope $\mu_R$ of the test lattice and the heights cancel
 (Remark~\ref{rem:cancel}, Figure~\ref{fig:sandwich}); in step~(3) what remains of the
-archimedean sum and of the weights in clause~(v) is $\Main(u_0)$. Clauses (v) and (viii) are used twice. The last
-estimation is not written out.}
+archimedean sum and of the weights in clause~(v) is $\Main(u_0)$.
+Clauses (v) and (viii) are used twice. The last
+estimation is given in outline in the proof.}
 \label{fig:gap-flow}

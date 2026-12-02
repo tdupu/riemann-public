@@ -48,10 +48,10 @@ adds its row without approval; an unknown `.bib` key is `missing` for AI2.
 
 | Tool | Kind | Version / model id | `.bib` key | Access date | Refs verified |
 | --- | --- | --- | --- | --- | --- |
-| Claude Code | AI harness (Anthropic) | 2.1.282, 2.1.314, 2.1.316; desktop app 2026-11-20 (version not recorded) | `AnthropicClaudeCode` | 2026-09-25 to 2026-11-20 | per task entry |
-| Claude Opus 5.5 | LLM (Anthropic) | `claude-opus-5-5` | `AnthropicClaudeOpus` | 2026-09-25 to 2026-11-20 | per task entry |
+| Claude Code | AI harness (Anthropic) | 2.1.282, 2.1.314, 2.1.316; desktop app 2026-11-20 and 2026-11-25 to 2026-12-01 (version not recorded) | `AnthropicClaudeCode` | 2026-09-25 to 2026-12-01 | per task entry |
+| Claude Opus 5.5 | LLM (Anthropic) | `claude-opus-5-5` | `AnthropicClaudeOpus` | 2026-09-25 to 2026-12-01 | per task entry |
 | Claude Fable 5.1 | LLM (Anthropic) | `claude-fable-5-1` | `AnthropicClaudeFable` | 2026-09-25 to 2026-11-01 | per task entry |
-| Claude Fable 5.2 | LLM (Anthropic) | `claude-fable-5-2` | missing (`AnthropicClaudeFable` names 5.1) | 2026-11-20 | per task entry |
+| Claude Fable 5.2 | LLM (Anthropic) | `claude-fable-5-2` | missing (`AnthropicClaudeFable` names 5.1) | 2026-11-20 to 2026-12-01 | per task entry |
 | GPT-6 Astra | LLM (OpenAI) | `gpt-6-astra` | `OpenAIGPT6Astra` | 2026-09-11 to 2026-09-26 | per task entry |
 | GPT-6 Sol | LLM (OpenAI) | `gpt-6-sol` | `OpenAIGPT6Sol` | 2026-10-15 to 2026-11-01 | per task entry |
 | GPT-6.1 Sol | LLM (OpenAI) | `gpt-6.1-sol` | missing | 2026-10-14 to 2026-10-15 | per task entry |
@@ -62,17 +62,17 @@ adds its row without approval; an unknown `.bib` key is `missing` for AI2.
 | Lean 4 (pinned by the Alpöge archive `refs/alpoge-lean`) | theorem prover | v4.33.1 (`refs/alpoge-lean/lean-toolchain`); read as text, not run here | `Moura2021lean` | 2026-11-20 | n/a |
 | Mathlib (pinned by the Alpöge archive `refs/alpoge-lean`) | Lean library | `0df444a360eaa60ab8c11dca51a86af692955474` (`refs/alpoge-lean/lake-manifest.json`); not built here | `Mathlib2026library` (names the repo's own pin) | 2026-11-20 | n/a |
 | SageMath | CAS | 10.8 | `Sage2026sagemath` | 2026-10-14 | n/a |
-| LMFDB | database | not recorded | missing | 2026-09-25 to 2026-09-26 | n/a |
-| latexmk | build tool | 4.86a | missing | 2026-09 to 2026-11 | n/a |
+| LMFDB | database (2026-11-25: queried through the LMFDB MCP server, read-only SQL mirror) | not recorded | missing | 2026-09-25 to 2026-09-26; 2026-11-25 | n/a |
+| latexmk | build tool | 4.86a | missing | 2026-09 to 2026-12-01 | n/a |
 | Claude Sonnet 5.5 | LLM (Anthropic) | `claude-sonnet-5-5` | missing | 2026-11-20 | per task entry |
-| Claude Code CLI | AI harness (Anthropic) | 2.1.326, 2.1.329 | `AnthropicClaudeCode` | 2026-11-20 | per task entry |
-| ripgrep | search tool | 15.1.0 | missing | 2026-11-20 | n/a |
-| pdftotext (Poppler) | PDF text extraction | not recorded | missing | 2026-11-20 | n/a |
-| Python | language runtime | 3.13.7 | missing | 2026-11-20 | n/a |
-| Semantic Scholar MCP | literature search service | not recorded | missing | 2026-11-20 | n/a |
-| curl | HTTP client | 8.7.1 (installed version on 2026-11-20; version at run time not recorded) | missing | 2026-11-20 | n/a |
-| WebSearch | web search tool (Claude Code built-in) | not recorded | missing | 2026-11-20 | per task entry |
-| WebFetch | web page fetch tool (Claude Code built-in) | not recorded | missing | 2026-11-20 | per task entry |
+| Claude Code CLI | AI harness (Anthropic) | 2.1.326, 2.1.329; 2.1.331 (transcripts of 2026-11-25 and 2026-12-01); 2.1.333 (self-reported by one worker on 2026-12-01 and cited in `latex/grh-compact/grh-compact.bib`; its transcript records 2.1.331, a recorded conflict) | `AnthropicClaudeCode` | 2026-11-20 to 2026-12-01 | per task entry |
+| ripgrep | search tool | 15.1.0 | missing | 2026-11-20 to 2026-12-01 | n/a |
+| pdftotext (Poppler) | PDF text extraction | not recorded; 26.04.0 installed on 2026-11-25 | missing | 2026-11-20 to 2026-12-01 | n/a |
+| Python | language runtime | 3.13.7 | missing | 2026-11-20 to 2026-12-01 | n/a |
+| Semantic Scholar MCP | literature search service | not recorded | missing | 2026-11-20; 2026-12-01 (rate-limited) | n/a |
+| curl | HTTP client | 8.7.1 (installed version on 2026-11-20 and 2026-11-25; version at run time not recorded) | missing | 2026-11-20 to 2026-12-01 | n/a |
+| WebSearch | web search tool (Claude Code built-in) | not recorded | missing | 2026-11-20 to 2026-12-01 | per task entry |
+| WebFetch | web page fetch tool (Claude Code built-in) | not recorded | missing | 2026-11-20 to 2026-12-01 | per task entry |
 | TikZ/PGF | LaTeX graphics package | 3.1.10 (TeX Live 2025) | missing | 2026-11-20 | n/a |
 | pgfplots | LaTeX plotting package | 1.18.1 (TeX Live 2025) | missing | 2026-11-20 | n/a |
 | tikz-cd | LaTeX commutative-diagram package | 1.0 (2021/05/04, TeX Live 2025) | missing | 2026-11-20 | n/a |
@@ -85,6 +85,11 @@ adds its row without approval; an unknown `.bib` key is `missing` for AI2.
 | pdftoppm (Poppler) | PDF-to-raster converter | 26.04.0 (installed version on 2026-11-21) | missing | 2026-11-21 | n/a |
 | NumPy | Python numerical library | 2.3.2 (installed in the Python 3.13.7 on PATH on 2026-11-21) | missing | 2026-11-21 | n/a |
 | preview (LaTeX package) | LaTeX float-extraction package | 14.0.6 (2024/06/30, TeX Live 2025) | missing | 2026-11-21 | n/a |
+| FxTwitter API (`api.fxtwitter.com`) | third-party mirror of public X post data | not recorded (web service) | missing | 2026-11-25 to 2026-12-01 | n/a |
+| git | version control (commit and push of `tdupu.github.io`, commit `1703efe`) | not recorded | missing | 2026-12-01 | n/a |
+| ORCID public API (`pub.orcid.org`) | researcher-record lookup (an affiliation check for the website) | v3.0 (web service) | missing | 2026-12-01 | n/a |
+| Zenodo record pages | preprint repository pages (record existence checks for the website) | not recorded (web service) | missing | 2026-11-25 to 2026-12-01 | n/a |
+| GitHub REST API (`api.github.com`) | repository metadata (commit lists, directory listings), read through WebFetch | v3 (web service) | missing | 2026-11-25 to 2026-12-01 | n/a |
 
 ## Rules
 
@@ -307,3 +312,5 @@ undeclared index consolidated as a record; or an ambiguity resolved by guess.
 | 2026-11-20 | Rows added for the Lean 4 and Mathlib versions pinned by the Alpöge archive (`refs/alpoge-lean`), cited by `latex/alpoge/alpoge.tex` but not run, for task `2026-11-20T16:03-05:00__harvest-dumps__alpoge-manuscript`. | Under the declared-tools preamble (documentation, no approval needed); rows added by an agent at the coordinator's request, not separately reviewed |
 | 2026-11-21 | Rows added for plasTeX, leanblueprint, plastexdepgraph, plastexshowmore, XeTeX and dvisvgm, used to build `blueprints/alpoge/` for task `2026-11-21T05:55-05:00__create-blueprint__alpoge-blueprint`. | Under the declared-tools preamble and the repository owner's standing approval (2026-11-19); rows added by an agent, not separately reviewed |
 | 2026-11-21 | Rows added for pdftoppm (Poppler), NumPy and the LaTeX preview package, used by the figure center-of-mass measurement for task `2026-11-21T14:58:58-05:00__session__riemann-book-figure-audit`. | Under the declared-tools preamble and the repository owner's standing approval (2026-11-19); rows added by an agent, not separately reviewed |
+| 2026-11-25 | Row added for the FxTwitter API mirror; access dates extended for Claude Opus 5.5, Claude Fable 5.2, Claude Code CLI (2.1.331), LMFDB (via its MCP server), pdftotext, Python, curl, WebSearch and WebFetch, used by task `2026-11-25T00:03:00-05:00__frontier-dump__alpoge-rh-updates`. | Under the declared-tools preamble and the repository owner's standing approval (2026-11-19); rows added by an agent, not separately reviewed |
+| 2026-12-01 | Rows added for git, the ORCID public API, Zenodo record pages and the GitHub REST API; access dates extended to 2026-12-01 for Claude Code (desktop and CLI; 2.1.333 noted with its recorded conflict), Claude Opus 5.5, Claude Fable 5.2, latexmk, ripgrep, pdftotext, Python, Semantic Scholar MCP, curl, WebSearch, WebFetch and the FxTwitter mirror; used by tasks `2026-12-01T14:44:18-05:00__session__rh-updates`, `2026-12-01T15:03:58-05:00__session__riemann-webpage`, `2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting` and `2026-12-01T15:11:24-05:00__session__grh-compact-conformance`. | Taylor, in chat, 2026-12-01 ("Update it"); rows edited by an agent, not separately reviewed |

@@ -62,11 +62,9 @@
 \foreach \n/\s in {ga/1, sha/2, host/3, tied/4, zf/5, main/6}
   \node[stp] at (\n.north west) {\s};
 \node[opn, anchor=north] at (wl.south) {open 1};
-\node[opn, anchor=south east] at (gp.north east) {open 2};
-\node[opn, anchor=south east] at (sha.north east) {open 3,\,4};
-\node[opn, anchor=north] at (cov.south) {open 5};
-\node[opn, anchor=north] at (glab.south) {open 5};
-\node[opn, anchor=south east] at ([yshift=0.0cm]host.north east) {open 6};
+\node[opn, anchor=south east] at (sha.north east) {open 2};
+\node[opn, anchor=north] at (cov.south) {open 3};
+\node[opn, anchor=north] at (glab.south) {open 3};
 \begin{scope}[shift={(0.6,-8.6)}, every node/.append style={font=\scriptsize}]
 \foreach \sty/\txt/\xx/\yy in {st proof/proof/0/0, st outline/proof (outline)/3.9/0,
     st on/on the proof/7.8/0, st idea/idea of proof/0/-0.5,

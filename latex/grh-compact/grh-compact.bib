@@ -1,48 +1,117 @@
+% grh-compact.bib -- bibliography of grh-compact.tex (amsalpha).
+% amsalpha drops the url field, so every URL is in howpublished, as in
+% latex/book/riemann-book.bib. Revised 2026-12-01 (agent-claude):
+% url fields moved to howpublished, title capitals protected, entries
+% for the software of the AI appendix added.
+
 @misc{Sernau2026,
-  author = {Luke Sernau and collaborators at Anthropic and Claude},
-  title = {The Generalized Riemann Hypothesis for Dirichlet
-    {$L$}-functions, in Lean 4: compact edition},
+  author = {Sernau, Luke and {collaborators at Anthropic} and {Claude}},
+  title = {The Generalized {R}iemann Hypothesis for {D}irichlet
+    {$L$}-functions, in {L}ean 4: compact edition},
   year = {2026},
-  howpublished = {GitHub repository, commit
-    72fead102f663d5c7a407964a13dc0cf9d977207},
-  url = {https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact},
+  howpublished = {GitHub repository \texttt{lsernau/grh-lean},
+    directory \texttt{grh-compact}, commit
+    \texttt{72fead102f663d5c7a407964a13dc0cf9d977207},
+    \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}},
   note = {Accessed 27 November 2026}
 }
 
 @misc{Alpoge2026,
-  author = {Levent Alp{"o}ge},
-  title = {Remark on the Riemann hypothesis},
+  author = {Levent Alp{\"o}ge},
+  title = {Remark on the {R}iemann hypothesis},
   year = {2026},
   month = nov,
-  day = {20},
-  url = {https://alpo.ge/remark.pdf},
-  note = {Original announcement, accessed 27 November 2026}
+  howpublished = {\url{https://alpo.ge/remark.pdf}},
+  note = {Original announcement of 20 November 2026; accessed
+    27 November 2026}
 }
 
 @misc{Sutherland2026,
   author = {Andrew V. Sutherland},
-  title = {Verification files for the shorter Lean proof of
-    {RH} and of {GRH} for Dirichlet {$L$}-functions},
+  title = {Verification files for the shorter {L}ean proof of
+    {RH} and of {GRH} for {D}irichlet {$L$}-functions},
   year = {2026},
-  url = {https://math.mit.edu/~drew/shortgrh/},
+  howpublished = {\url{https://math.mit.edu/~drew/shortgrh/}},
   note = {Updated 27 November 2026, 17:27 UTC;
     accessed 27 November 2026}
 }
 
 @misc{Dupuy2026,
   author = {Taylor Dupuy},
-  title = {Notes on Alp{"o}ge's Proof of the Riemann Hypothesis},
+  title = {Notes on {A}lp{\"o}ge's Proof of the {R}iemann Hypothesis},
   year = {2026},
-  url = {https://tdupu.github.io/riemann-public/riemann-book.pdf},
-  note = {AI-generated lecture notes, printed by Taylor Dupuy;
-    accessed 27 November 2026}
+  howpublished = {\url{https://tdupu.github.io/riemann-public/riemann-book.pdf}},
+  note = {AI-generated lecture notes, printed by Taylor Dupuy,
+    version of 21 November 2026; accessed 1 December 2026}
+}
+
+@misc{Dupuy2026public,
+  author = {Taylor Dupuy},
+  title = {riemann-public: public manuscripts, sources and {AI} records
+    of the riemann project},
+  year = {2026},
+  howpublished = {GitHub repository,
+    \url{https://github.com/tdupu/riemann-public}},
+  note = {Contains \texttt{ai/ai-usage.md}, \texttt{ai/tokens.md} and
+    \texttt{AI-POLICY.md}; accessed 1 December 2026}
 }
 
 @misc{OpenAICodex,
   author = {{OpenAI}},
   title = {Codex desktop},
   year = {2026},
-  howpublished = {Agent harness used 27 November 2026},
-  url = {https://openai.com/codex},
-  note = {Exact model identifier not exposed to the child agent}
+  howpublished = {\url{https://openai.com/codex}},
+  note = {Agent harness used 27 November 2026; the app did not expose
+    the model identifier in that run}
+}
+
+@misc{ClaudeCode,
+  author = {{Anthropic}},
+  title = {Claude {C}ode},
+  year = {2026},
+  howpublished = {\url{https://claude.com/claude-code}},
+  note = {Agentic coding harness; version 2.1.333 used on
+    1 December 2026}
+}
+
+@misc{ClaudeOpus55,
+  author = {{Anthropic}},
+  title = {Claude {O}pus 5.5 (model \texttt{claude-opus-5-5})},
+  year = {2026},
+  howpublished = {\url{https://platform.claude.com/docs/en/models/opus-5-5/overview}},
+  note = {Large language model; used on 1 December 2026}
+}
+
+@misc{Dupuy2026agentskills,
+  author = {Taylor Dupuy},
+  title = {agent-skills-public: agent skills for research
+    mathematicians},
+  year = {2026},
+  howpublished = {\url{https://github.com/tdupu/agent-skills-public/tree/8d13efb5e66306aeae6e3b948bc463e7e2db1b65}},
+  note = {Public reference snapshot, commit 8d13efb5 (12 November
+    2026); the executed copies were loaded from a local checkout and
+    are not shown to equal this snapshot}
+}
+
+@misc{AMScls,
+  author = {{American Mathematical Society}},
+  title = {amscls: {AMS} document classes for {\LaTeX}; class
+    \texttt{amsbook}, version 2.20.6},
+  year = {2020},
+  howpublished = {\url{https://ctan.org/pkg/amscls}}
+}
+
+@misc{pdfTeX,
+  author = {H{\`a}n Th{\'{\^e}} Th{\`a}nh and others},
+  title = {pdf{\TeX}, version 3.141592653-2.6-1.40.27},
+  year = {2025},
+  howpublished = {\url{https://ctan.org/pkg/pdftex}},
+  note = {{\TeX} Live 2025}
+}
+
+@misc{Latexmk,
+  author = {John Collins},
+  title = {Latexmk, version 4.86a},
+  year = {2024},
+  howpublished = {\url{https://ctan.org/pkg/latexmk}}
 }

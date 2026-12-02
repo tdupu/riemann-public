@@ -1,4 +1,3 @@
-% >>> [agent-codex 2026-11-27 compact-book]
 \documentclass[11pt,oneside,openany]{amsbook}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -6,11 +5,15 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,longtable}
 \usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \emergencystretch=4em
+\setcounter{tocdepth}{1}
 
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{question}[theorem]{Question}
 \newtheorem{example}[theorem]{Example}
@@ -18,6 +21,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
 \numberwithin{equation}{section}
+\numberwithin{table}{chapter}
 
 \newcommand{\C}{\mathbb C}
 \newcommand{\Q}{\mathbb Q}
@@ -29,14 +33,27 @@
 \newcommand{\covol}{\operatorname{covol}}
 \newcommand{\Sha}{\operatorname{Sha}}
 \newcommand{\todo}[1]{\textcolor{red}{[todo: #1]}}
-\newcommand{\taylor}[1]{\textcolor{blue}{[Taylor: #1]}}
+\DeclareRobustCommand{\taylor}[1]{\textcolor{blue}{[Taylor: #1]}}
 \newcommand{\agentreply}[1]{\textcolor{gray}{[agent: #1]}}
 \newcommand{\ghroot}{https://github.com/lsernau/grh-lean/blob/}
 \newcommand{\ghrev}{72fead102f663d5c7a407964a13dc0cf9d977207}
 \newcommand{\leanfile}[2]{%
   \href{\ghroot\ghrev/grh-compact/src/#1}{\nolinkurl{#2}}}
+\newcommand{\leandoc}[1]{%
+  \href{\ghroot\ghrev/grh-compact/#1}{\nolinkurl{#1}}}
+\newcommand{\skillurl}{https://github.com/tdupu/%
+agent-skills-public/blob/8d13efb5e66306aeae6e3b948bc463e7e2db1b65}
+\newcommand{\skill}[1]{%
+\href{\skillurl/skills/#1/SKILL.md}{\texttt{#1}}}
+
+\title{The Compact Lean Argument for Dirichlet GRH}
+\author{Printed by Taylor Dupuy \\
+AI GENERATED \\[2ex]
+1 December 2026}
+\date{1 December 2026}
 
 \begin{document}
+\frontmatter
 \begin{abstract}
 This manuscript traces the compact Lean formalization of the
 Riemann hypothesis and Dirichlet GRH to a pinned source commit. It
@@ -47,17 +64,33 @@ of the critical line. The elementary comparison is proved here.
 The construction of the forms and the deep height estimates are
 stated with source locators and remain obligations for a human
 mathematical reading. The formal project has passed reported
-machine checks; this AI-drafted exposition has not been refereed.
+machine checks. AI agents wrote this exposition: an agent in the
+OpenAI Codex desktop app (model identifier not exposed) drafted it
+on 27 November 2026, and Claude Opus~5.5 in Claude Code revised it
+on 1 December 2026; no human has refereed it.
 \end{abstract}
-\title{The Compact Lean Argument for Dirichlet GRH}
-\author{Prepared for Taylor Dupuy\\[2ex]
-  Working draft, 27 November 2026\\[1ex]
-  AI GENERATED --- MATHEMATICAL REVIEW IN PROGRESS}
-\date{27 November 2026}
 \maketitle
 \tableofcontents
+\clearpage
 
+\chapter*{Preface}
+
+This manuscript explains the compact edition of the Lean proof of
+the Riemann hypothesis and of the generalized Riemann hypothesis for
+Dirichlet $L$-functions \cite{Sernau2026}. It is written for
+professional mathematicians and graduate students who want to read
+the formal argument as mathematics. The Introduction describes the
+plan, and Appendix~\ref{ch:methods} describes the software and AI
+methods used to produce the text.
+
+\subsection*{AI notice}
+AI agents wrote this text, and the AI and Software Discussion at
+the end of the Introduction (page~\pageref{intro:ai}) and
+Appendix~\ref{ch:methods} describe how.
+
+\mainmatter
 \chapter*{Introduction}
+\label{ch:introduction}
 Levent Alp\"oge announced a formal proof of the Riemann hypothesis
 and its Dirichlet $L$-function analogue on 20 November 2026
 \cite[pp.~1--4]{Alpoge2026}. Luke Sernau, colleagues at Anthropic,
@@ -76,25 +109,38 @@ read the proof through and that no paper accompanies it
 structure and checks the elementary comparison in its final argument.
 It does not supply an independent proof of the deep inputs.
 
+Throughout, \emph{the source} is the compact edition
+\cite{Sernau2026}: the directory \texttt{grh-compact} of the public
+repository \texttt{lsernau/grh-lean} at commit
+\texttt{72fead10}. Names in typewriter type, such as
+\texttt{Data.short\_forms}, are Lean declarations of the source.
+File names such as \leanfile{New/Main.lean}{New/Main.lean} are paths
+in its directory \texttt{grh-compact/src}, and each is a hyperlink
+to that file at the pinned commit. The source's guide is its file
+\leandoc{GUIDE.md}, and its overview is \leandoc{README.md}.
+
 The order follows the earlier lecture notes \cite[Chs.~1--3]{Dupuy2026}:
 the claimed theorem and an analogy, the entire argument assembled
 from named inputs, then the constructions that supply those inputs.
 The compact rewrite has different definitions and proof terms from
-the original archive, so the existing book cannot simply be relabeled
-as an explanation of this edition.
+the original archive, so the earlier lecture notes cannot simply be
+relabeled as an explanation of this edition.
 
-\subsection*{Software and AI assistance}
-An OpenAI Codex desktop agent drafted this manuscript on
-27 November 2026 \cite[\href{https://openai.com/codex}{product
-page}]{OpenAICodex}. The runtime did not expose its exact model
-identifier. The agent was given the earlier AI-generated book and
-read the pinned compact Lean source and the original Alp\"oge note.
-Its explanation follows those sources; the comparison in
-Proposition~\ref{prop:comparison} unpacks the source's
-\texttt{star\_inequality}, rather than claiming a new result.
-The source search found no independent paper on the compact rewrite.
-Responsibility for any released version rests exclusively with its
-human author. No human has reviewed this draft's mathematical claims.
+\section*{AI and Software Discussion}
+\label{intro:ai}
+AI agents wrote this text. An agent in the OpenAI Codex desktop app
+\cite[\href{https://openai.com/codex}{product page}]{OpenAICodex}
+drafted it on 27 November 2026; the app did not expose the model
+identifier. On 1 December 2026 Claude Opus~5.5
+(\texttt{claude-opus-5-5}) \cite{ClaudeOpus55}, in Claude Code
+\cite{ClaudeCode}, revised the front matter, the citations and the
+AI disclosure without changing the mathematical statements; the same
+model drafted this discussion. The mathematical content follows the
+pinned source; the elementary deductions proved here unpack source
+declarations and are not claimed as new results.
+Appendix~\ref{ch:methods} gives the methods and the citations for
+all software that was used. No human has reviewed the text.
+This has not been checked by the author.
 
 \chapter{The target and the route}
 \label{ch:target}
@@ -149,8 +195,10 @@ The Stepanov--Bombieri argument for curves over finite fields counts
 points by placing a high-order vanishing condition on an auxiliary
 function. Its zero divisor and its pole divisor then constrain each
 other. A contradiction arises if the count exceeds the square-root
-error scale. The proof is developed in the earlier book
-\cite[Ch.~2]{Dupuy2026}. The present chapter uses that argument only
+error scale.
+The proof is developed in the earlier lecture notes
+\cite[Ch.~2]{Dupuy2026}.
+The present chapter uses that argument only
 as an analogy; it is not an input to the compact Lean derivation.
 
 The compact proof replaces a single auxiliary function by a family
@@ -168,14 +216,14 @@ arithmetic estimate used below. In the compact development the
 automorphic, Galois, $p$-adic, and height inputs are proved in Lean
 files under \texttt{src/New} and \texttt{src/Lib}; this chapter
 supplies none of those arguments.
-The earlier book shows that the number-field one-sided prime
-bound corresponds to a lower point-count bound, while the
+The earlier lecture notes show that the number-field one-sided
+prime bound corresponds to a lower point-count bound, while the
 Stepanov--Bombieri argument gives an upper point-count bound
-\cite[Ch.~2, direction of the bound]{Dupuy2026}.
-Its alternative ``sign-only'' argument using $qN=M^k+R$
+\cite[Prop.~2.6.10]{Dupuy2026}.
+Their alternative ``sign-only'' argument using $qN=M^k+R$
 is conditional on a hypothesis that fails for some values of
 $k$ in the simplest quadric cases
-\cite[Ch.~2, second hypothesis]{Dupuy2026}.
+\cite[Thm.~2.10.2, Rem.~2.10.7]{Dupuy2026}.
 Neither analogy supplies a missing step in Theorems A--C.
 \end{remark}
 
@@ -785,7 +833,8 @@ identities remain imported from the formal source.
 \label{ch:data}
 \section{Scales and fields}
 The finite data are arranged to make the comparison in
-Chapter~\ref{ch:assembly} effective. The guide specifies
+Chapter~\ref{ch:assembly} effective. The source's guide
+\cite[\leandoc{GUIDE.md}]{Sernau2026} specifies
 $18480\mid N_0$, a prime $d\equiv N_0/2-1\pmod{N_0}$,
 $K=\Q(\sqrt{-d})$, and a cyclotomic extension $E=K(\zeta)$.
 The ranks $k,r$ obey $r+1=k+m$, with
@@ -916,7 +965,7 @@ $0<i<j\le L$ and $\sigma,\tau,\rho\in T$,
 Put $B=LM$. Among the $M^n$ vectors of
 $\{0,\ldots,M-1\}^n$, choose a sphere $S$ of fixed
 squared Euclidean norm containing at least
-$M^n/(nM^2)$ vectors: the squared norm has fewer than
+$M^n/(nM^2)$ vectors: the squared norm has
 at most $nM^2$ possible values. Encode a vector $v$ by
 \[
 E(v)=\sum_{a=0}^{n-1}v_aB^a,
@@ -991,8 +1040,9 @@ $r$. The finite group $G$ is a product of general linear groups
 over residue fields at chosen places. Its idempotent $e_0$ cuts
 out the row space. A Poincar\'e map from columns to rows,
 its translates by $G$, and a chain $\Theta_\vartheta$ of $m$
-theta lifts provide the forms used in Theorems A--C. The guide
-records these definitions, and
+theta lifts provide the forms used in Theorems A--C. The source's
+guide \cite[\leandoc{GUIDE.md}]{Sernau2026} records these
+definitions, and
 \leanfile{New/Trace/GoodIdempotent.lean}{GoodIdempotent.lean}
 defines the good row space.
 
@@ -1210,9 +1260,6 @@ positive gain term in \eqref{eq:weyl-bound}; its local
 norms shift the integrality condition by the same integer
 with the opposite valuation sign.
 
-% Superseded by Proposition~\ref{prop:rational-scaling} above.
-% The scale q is a product of rational prime powers; its real and
-% p-adic norms encode gains and losses with opposite signs.
 The deeper work in Theorem A lies in the projected Poincar\'e
 series, the seesaw identity, the Weyl norm estimate, and the
 local divisibility of theta lifts. The exact import chain is
@@ -2214,7 +2261,8 @@ Main inequality and GRH & \texttt{star\_inequality},
 The compact source separates \texttt{src/New}, the proof-specific
 argument, from \texttt{src/Lib}, the background developed beyond
 Mathlib. Its authors count 219 files under \texttt{New} and 573
-under \texttt{Lib} \cite[Layout]{Sernau2026}. The guide names
+under \texttt{Lib} \cite[Layout]{Sernau2026}. The source's guide
+\cite[\leandoc{GUIDE.md}]{Sernau2026} names
 class field theory, cohomology, Galois representations, $p$-adic
 comparison, and automorphic formulas among the background inputs.
 The distinction is organizational: the Lean proof includes these
@@ -2246,27 +2294,207 @@ route for that reading and leaves Question~\ref{q:human-proof}
 open.
 
 \appendix
-\chapter{Source and AI methods}
+\clearpage
+\chapter{Software and AI methods}
 \label{ch:methods}
-This manuscript was drafted on 27 November 2026 by an OpenAI
-Codex agent working for Taylor Dupuy. The child-agent interface
-did not expose its model identifier or token telemetry. The
-draft used the pinned compact source, its guide and README,
-the earlier book's teaching architecture, and the verification
-record cited above. It did not run Lean, inspect every one of
-the compact source files, or independently referee the deep
-mathematics. Its original contribution is expository text,
-elementary deductions from the source interfaces, and the
-source map. These require human review before they are
+\sloppy
+
+All material on the use of software and AI in this manuscript is
+collected in this appendix, apart from the short discussion that
+closes the Introduction (page~\pageref{intro:ai}) and one sentence of
+the abstract.
+
+\subsection*{Summary}
+An agent in the OpenAI Codex desktop app
+\cite[\href{https://openai.com/codex}{product page}]{OpenAICodex}
+drafted the whole manuscript on 27 November 2026. The app did not
+expose the model identifier, the reasoning setting or token counts.
+On 1 December 2026 Claude Opus~5.5 (\texttt{claude-opus-5-5})
+\cite[\href{https://platform.claude.com/docs/en/models/opus-5-5/overview}%
+{model page}]{ClaudeOpus55}, in Claude Code
+\cite[\href{https://claude.com/claude-code}{product page}]{ClaudeCode}
+(version 2.1.333), revised the front matter, the bibliography, the
+citation locators and this appendix to the conventions of the
+earlier lecture notes \cite{Dupuy2026}, and removed references to
+material that readers cannot access. That revision changed no
+mathematical statement, hypothesis or proof. All mathematical prose
+of the manuscript is therefore AI-drafted. No human has reviewed the
+manuscript, and no agent review is a verification. This appendix was
+drafted by an AI agent (Section~\ref{sec:ai-statement}).
+
+\subsection*{Starting material}
+The following were available before the agent work on this
+manuscript.
+\begin{enumerate}[label=(\alph*)]
+\item The compact edition of the Lean proof \cite{Sernau2026} at
+commit \texttt{72fead10}: its guide \leandoc{GUIDE.md}, its overview
+\leandoc{README.md} and its Lean files (public; written by Luke Sernau,
+colleagues at Anthropic and Claude, according to its authors).
+\item Sutherland's verification record \cite{Sutherland2026} (human,
+public) and Alp\"oge's original note \cite{Alpoge2026} (human,
+public).
+\item The earlier lecture notes \cite{Dupuy2026} (AI-generated, not
+reviewed by a human), which supplied the order of the chapters and
+the function-field analogy of Chapter~\ref{ch:model}.
+\item The request of Taylor Dupuy (human) for a manuscript that
+explains the compact edition in the manner of the earlier lecture
+notes, and on 1 December 2026 for a revision to the conventions of
+those notes without references to material that readers cannot
+access.
+\end{enumerate}
+
+\section{Typesetting}
+\label{sec:ai-typesetting}
+The manuscript is typeset with the class \texttt{amsbook}~2.20.6 of
+the AMS document classes
+\cite[\href{https://ctan.org/pkg/amscls}{CTAN page}]{AMScls} and
+built with pdf\TeX{}~1.40.27
+\cite[\href{https://ctan.org/pkg/pdftex}{CTAN page}]{pdfTeX} (\TeX{}
+Live 2025) through \texttt{latexmk}~4.86a
+\cite[\href{https://ctan.org/pkg/latexmk}{CTAN page}]{Latexmk}. It
+has no figures.
+
+Skills are named in \texttt{typewriter} type. Where a skill is in a
+public snapshot of the skill repository
+\cite[\href{\skillurl/README.md}{README}]{Dupuy2026agentskills}, its
+name links to its copy there. The executed copies were loaded from a
+local checkout and are not shown to equal the snapshot. The drafting
+agent worked under \skill{math-workflow}, followed by the prose skill
+\texttt{finish-writing} and checks of statements, definitions,
+citations and style (\texttt{check-result-statement},
+\texttt{check-definition}, \skill{check-citations},
+\skill{check-style}); the skills in plain type are not in the public
+snapshot. The revision of 1 December 2026 ran
+\skill{using-latexpowers} and \skill{purge-claudisms}, and checked the
+layout of this appendix against the criteria of
+\skill{latex-ai-statement} without running that skill's audit.
+
+\section{Agent management}
+\label{sec:ai-agents}
+The draft of 27 November 2026 was one task, done by a single agent in
+the Codex desktop app, which wrote a plan, read the sources, wrote
+the manuscript and recorded its checks. The revision of 1 December
+2026 was a second task: a coordinating Claude Code session
+(\texttt{claude-opus-5-5}) briefed one subagent
+(\texttt{claude-opus-5-5}), which made the revision and the build.
+
+\section{Natural language proofs}
+\label{sec:ai-nlp}
+The drafting agent wrote the proofs of
+Propositions~\ref{prop:comparison}, \ref{prop:one-sided-scale},
+\ref{prop:finite-error}, \ref{prop:class-pigeonhole},
+\ref{prop:rational-scaling}, \ref{prop:level-cancellation},
+\ref{prop:rows-nonzero}, \ref{prop:height-product},
+\ref{prop:compressed-det}, \ref{prop:height-comparison}
+and~\ref{prop:one-determinant}, of Theorems~\ref{thm:behrend}
+and~\ref{thm:few-translates}, and the place-count derivation of
+Section~\ref{sec:remainder-proof}. Each unpacks a declaration of the
+source, named next to the statement, and is not claimed as a new
+result. Proposition~\ref{prop:comparison} unpacks the source's
+\texttt{star\_inequality}. Theorem~\ref{thm:behrend} is a
+specialization of the source's theorem to $L\ge2$, and
+Proposition~\ref{prop:one-determinant} is a simplified form of a
+Lean theorem with its local hypotheses stated. The accounts of the
+deep automorphic, Galois, $p$-adic, height and analytic inputs are
+descriptions of the source's proofs, not proofs. No frontier-model
+query was made for this manuscript.
+
+\section{Adversarial reviews}
+\label{sec:ai-reviews}
+No adversarial or referee review of the manuscript was made, by an
+agent or by a human.
+
+\section{AI assisted computations}
+\label{sec:ai-computations}
+No computer algebra system and no Lean code was run for this
+manuscript. The file and line counts of the Introduction are those
+reported by Sutherland's record \cite[Summary]{Sutherland2026} and
+were not recomputed.
+
+\section{AI statement generation}
+\label{sec:ai-statement}
+The drafting agent wrote a first methods appendix on 27 November
+2026. On 1 December 2026 the Claude Code subagent of
+Section~\ref{sec:ai-agents} (\texttt{claude-opus-5-5}) replaced it
+by this appendix, wrote the AI notice of the preface, the AI and
+Software Discussion of the Introduction and the disclosure sentence
+of the abstract, from the drafting agent's working records and the
+earlier lecture notes, under \skill{using-latexpowers}. The skills
+\skill{write-materials-and-methods}, \skill{update-ai-usage} and
+\skill{update-tokens} were not run by that agent. No human has
+reviewed or accepted this appendix.
+
+This has not been checked by the author.
+
+\section{Proofreading and adversarial review}
+\label{sec:ai-proofreading}
+The drafting agent checked the statement bodies, the definitions and
+its elementary derivations against the declaration types of the
+source and corrected its own text in three places. The Behrend
+construction of Theorem~\ref{thm:behrend} now assumes $L\ge2$, so
+that base expansion is unique. The number of possible squared norms
+in its proof is at most $nM^2$, since a strict count fails at
+$n=M=1$. The definition of \texttt{IsPolar}
+(Definition~\ref{def:is-polar}) and the definition of spread were
+moved before their first use. These checks do not certify the deep
+Lean dependencies.
+
+The manuscript carries two negative findings of the earlier lecture
+notes that bear on its analogy, in Remark~\ref{rem:analogy-limit}:
+the one-sided number-field prime bound corresponds to a lower, not an
+upper, point-count bound, and the sign-only argument through
+$qN=M^k+R$ rests on a hypothesis that fails in some basic quadric
+cases. Neither is used by the compact proof. The further negative
+findings of those notes concern Alp\"oge's original archive and
+function-field experiments outside the dependency route of the
+compact edition, and are not repeated here.
+
+\section{Literature review}
+\label{sec:ai-literature}
+The drafting agent read the source's guide and overview, Sutherland's
+record and Alp\"oge's note directly. Its search of the sources found
+no independent paper on the compact rewrite. No search for prior
+occurrences of the elementary deductions of
+Section~\ref{sec:ai-nlp} was run; they are unpackings of source
+declarations, and their novelty is not claimed. In the revision the
+locators into the earlier lecture notes were checked against the
+published PDF of those notes, and the links to the source's guide
+and to the skill snapshot were checked to resolve. No human has
+checked the references.
+
+\section{Formalization}
+\label{sec:ai-formalization}
+This manuscript formalizes nothing, and no Lean skill was run for it.
+Its object is the compact Lean development \cite{Sernau2026}, which
+was read as text at commit \texttt{72fead10} and not built. The
+machine checks reported in Chapter~\ref{ch:boundary} are those of
+Sutherland's record \cite[Summary]{Sutherland2026}. The drafting
+agent did not inspect every one of the source files. A source file
+linked from the body is a claim about what that file states, not a
+claim that the English explanation proves its theorem. The
+expository text, the elementary deductions and the source map of
+Chapter~\ref{ch:boundary} require human review before they are
 treated as a faithful account of the complete argument.
 
-The run plan, exact selected sources, and source boundaries are
-recorded in the working repository under
-\texttt{ai/2026-11-27-grh-compact-book/}. A source file linked
-from the body is a claim about what that file states, not a
-claim that the English explanation proves its theorem.
+\section{Record keeping and token accounting}
+\label{sec:ai-records}
+The project keeps one provenance record and one token record under
+the disclosure contract of its repository. They are published with
+this manuscript in the public repository \cite{Dupuy2026public}.
+The provenance record is the file
+\href{https://github.com/tdupu/riemann-public/blob/main/ai/ai-usage.md}%
+{\texttt{ai/ai-usage.md}} there, the token record is the file
+\href{https://github.com/tdupu/riemann-public/blob/main/ai/tokens.md}%
+{\texttt{ai/tokens.md}}, and the disclosure contract is the file
+\href{https://github.com/tdupu/riemann-public/blob/main/AI-POLICY.md}%
+{\texttt{AI-POLICY.md}}. The Codex desktop app exposed no token or
+cost counts for the drafting run, and none is estimated here; ``not
+recorded'' means not measured, not zero. The token use of the
+revision of 1 December 2026 is counted by the coordinating session in
+the project's token record.
+\fussy
 
-\bibliographystyle{amsplain}
+\backmatter
+\bibliographystyle{amsalpha}
 \bibliography{grh-compact}
 \end{document}
-% <<< [agent-codex 2026-11-27 compact-book]

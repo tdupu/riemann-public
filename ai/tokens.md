@@ -86,6 +86,675 @@
 
 **Plus the Gamma-kernel correction** (task `2026-11-21T21:22:13-05:00__session__gamma-kernel-correction`: correction of step (2) of the proof of `thm:windowed-landau` after Hilaf Hasson's report): fork `a292882c96edb5439`, claude-opus-5-5, measured from its transcript up to 02:25:29Z (snapshot; later messages, including this record and the commit, unmeasured, not zero), standard speed: **2,999,923 tokens, Standard USD 1.140372**. Added to the riemann-public paragraph's subtotal (2,827,192,501 tokens, USD 1251.281005): **2,830,192,424 tokens, conditional USD 1252.421377**, token charges only.
 
+**Plus the Alpöge/Masullo online-update frontier dump** (task `2026-11-25T00:03:00-05:00__frontier-dump__alpoge-rh-updates`: update of three 2026-11-20 dumps from online sources): primary claude-fable-5-2 7,626,407 tokens / USD 9.083505; writing review claude-opus-5-5 1,016,740 / USD 0.896534; coordinator main session `36c95f1d` claude-opus-5-5 1,750,544 / USD 1.132670 (snapshot to 05:32:44Z); accounting agent claude-opus-5-5 2,634,512 / USD 1.413076 (snapshot, a lower bound); all measured from transcripts, standard speed, rates checked 2026-11-25: **13,028,203 tokens, Standard USD 12.525785**. Added to the Gamma-kernel paragraph's subtotal (2,830,192,424 tokens, USD 1252.421377): **2,843,220,627 tokens, conditional USD 1264.947162**, token charges only. About 18 WebSearch requests (billed per search) and the unmeasured coordinator and accounting tails are not in the figure (not zero). Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded.
+
+**Plus the unopened-sources follow-up dump** (task `2026-11-25T05:08:51-05:00__frontier-dump__unopened-sources`: reading of Rubinstein's, Adriazola's and Dixit's texts, the Nature article and the Lean Zulip threads left unopened by the preceding dump): primary claude-fable-5-2 7,729,762 tokens / USD 9.102697; writing review claude-opus-5-5 845,350 / USD 0.785213; coordinator main session `36c95f1d` claude-opus-5-5 999,027 / USD 0.418702 (from 10:08:51Z, snapshot to 10:34:37Z); accounting agent claude-opus-5-5 1,810,886 / USD 1.016359 (snapshot, a lower bound); all measured from transcripts, standard speed, rates checked 2026-11-25: **11,385,025 tokens, Standard USD 11.322971**. Added to the preceding paragraph's subtotal (2,843,220,627 tokens, USD 1264.947162): **2,854,605,652 tokens, conditional USD 1276.270133**, token charges only. 5 WebSearch requests (billed per search), the unmeasured coordinator and accounting tails, and the 4 coordinator messages between the two tasks (531,733 tokens, preceding task's tail, unpriced) are not in the figure (not zero). Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded.
+
+**Plus the RH-updates dump of 2026-12-01** (task `2026-12-01T14:44:18-05:00__session__rh-updates`: proof versions since 2026-11-25, the pasted links and a link recommendation list): primary claude-fable-5-2 3,506,443 tokens / USD 6.628620; coordinator main session `36c95f1d` claude-opus-5-5 3,570,777 / USD 2.515588 (from Taylor's website request at 19:26:07Z to 20:01:15Z); the coordinator's 2026-11-25 inter-task tail, claude-opus-5-5 454,326 / USD 0.151042 (the preceding task's unmeasured close, priced here once); writing-pass and accounting agent claude-opus-5-5 4,465,982 / USD 2.048407 (snapshot, a lower bound); all measured from transcripts, standard speed, rates checked 2026-12-01: **11,997,528 tokens, Standard USD 11.343657**. Added to the preceding paragraph's subtotal (2,854,605,652 tokens, USD 1276.270133): **2,866,603,180 tokens, conditional USD 1287.613790**, token charges only. 5 WebSearch requests (billed per search) and the unmeasured coordinator and accounting tails are not in the figure (not zero). Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded. The working ledger `ai/2026-11-27-grh-compact-book/tokens.md` (Codex, no telemetry, no task ID) is not consolidated here.
+
+**Plus three tasks of 2026-12-01 afternoon in main session `36c95f1d`** (tasks `2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting`: Opus dump on the reducible modularity lifting statements of the Alpöge archive; `2026-12-01T15:11:24-05:00__session__grh-compact-conformance`: style and access pass on the compact-GRH manuscript; `2026-12-01T15:03:58-05:00__session__riemann-webpage`: the Riemann page on Taylor's website). Calegari dump: primary claude-opus-5-5 15,967,374 tokens / USD 7.346767; its online-reading descendant claude-opus-5-5 3,111,162 / USD 1.748030; coordinator messages 677,390 / USD 0.283862; shared coordinator close 511,230 / USD 0.224703; shared writing-pass and accounting agent 3,624,239 / USD 1.781115 (snapshot, a lower bound); task total **23,891,395 tokens, USD 11.384477**. grh-compact: worker claude-opus-5-5 11,916,238 / USD 4.221820; coordinator messages 1,134,400 / USD 0.382658; task total **13,050,638 tokens, USD 4.604478**. Website: coordinator messages claude-opus-5-5 6,160,804 / USD 1.932337; the rh-updates task's previously unmeasured close, 209,332 / USD 0.078455 (priced here once); task total **6,370,136 tokens, USD 2.010792**. The coordinator's 38 billed messages after 20:01:15Z are each assigned whole to one task or to the shared row, never split. All measured from transcripts, standard speed, rates checked 2026-12-01: **43,312,169 tokens, Standard USD 17.999747**. Added to the preceding paragraph's subtotal (2,866,603,180 tokens, USD 1287.613790): **2,909,915,349 tokens, conditional USD 1305.613537**, token charges only. 4 WebSearch requests (billed per search), the Semantic Scholar MCP searches, and the unmeasured coordinator and accounting tails are not in the figure (not zero). Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded; `ai/2026-11-27-grh-compact-book/tokens.md` stays unconsolidated.
+
+**Plus the referee round on the book** (task `2026-12-01T15:58:54-05:00__using-latexpowers__referee-riemann-book`: adversarial review and correction of `latex/riemann-book.tex`): five reviewers claude-fable-5-2 65,875,065 tokens / USD 46.328453; reviser claude-fable-5-2 23,730,753 / USD 14.549486; its two read-only descendants claude-fable-5-2 3,072,806 / USD 2.446518 and 2,050,917 / USD 2.985057; coordinator main session `36c95f1d` claude-opus-5-5 5,075,070 / USD 1.682585 (from Taylor's request at 20:58:54Z); accounting agent claude-opus-5-5 5,037,113 / USD 2.209933 (snapshot, a lower bound); task total **104,841,724 tokens, USD 70.202032**. Plus, as a separately labelled row in the same block, the untracked coordinator tail between the afternoon tasks' close and this request (the `sources.md` fix, the AI-POLICY.md declared-tools update, the website commit `052031b`), claude-opus-5-5 3,733,337 / USD 0.989546. All measured from transcripts, standard speed, rates checked 2026-12-01: **108,575,061 tokens, Standard USD 71.191578**. Added to the preceding paragraph's subtotal (2,909,915,349 tokens, USD 1305.613537): **3,018,490,410 tokens, conditional USD 1376.805115**, token charges only. The unmeasured coordinator and accounting tails are not in the figure (not zero); no WebSearch was used (1 WebFetch by a reviewer and 1 by the accounting agent, no additional charge). Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded; `ai/2026-11-27-grh-compact-book/tokens.md` stays unconsolidated.
+
+**Plus the second correction pass on the book** (task `2026-12-01T17:40:13-05:00__using-latexpowers__referee-riemann-book-textbook-pass`: textbook pass on `latex/riemann-book.tex`): primary claude-fable-5-2 41,410,842 tokens / USD 21.099275; its two read-only descendants claude-fable-5-2 4,630,274 / USD 4.353343 and 1,217,670 / USD 1.889549; coordinator main session `36c95f1d` claude-opus-5-5 3,405,503 / USD 1.073041 (from Taylor's message at 22:40:13Z); accounting agent claude-opus-5-5 1,896,137 / USD 1.237767 (snapshot, a lower bound); task total **52,560,426 tokens, USD 29.652975**. Plus, as a separately labelled row in the same block, the untracked coordinator tail between the two tasks (the first task's close after its accounting hand-back, and Taylor's "Export it"), claude-opus-5-5 3,591,408 / USD 0.884483, counted here once and in neither task's total. All measured from transcripts, standard speed, rates checked 2026-12-01: **56,151,834 tokens, Standard USD 30.537458**. Added to the preceding paragraph's subtotal (3,018,490,410 tokens, USD 1376.805115): **3,074,642,244 tokens, conditional USD 1407.342573**, token charges only. The unmeasured coordinator and accounting tails are not in the figure (not zero); 23 WebSearch tool calls by the descendants show no `web_search_requests` in telemetry, and any per-search charge (at most USD 0.23 at USD 10 per 1,000) is not in the figure. Same incompleteness caveats; the transcription task and the Masullo estimate stay excluded; `ai/2026-11-27-grh-compact-book/tokens.md` stays unconsolidated.
+
+<!-- task-entry-begin: 2026-12-01T17:40:13-05:00__using-latexpowers__referee-riemann-book-textbook-pass -->
+## 2026-12-01T17:40:13-05:00__using-latexpowers__referee-riemann-book-textbook-pass
+
+**Record type:** Master block consolidated from `ai/2026-12-01-referee-riemann-book/tokens-textbook-pass.md` (working ledger retained, stamped); provenance entry with the same ID in `ai/ai-usage.md`. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts, deduplicated by message id (keeping the last record), by the accounting agent `a79ba8df7def80ce7` on 2026-12-01 with the method of `ai/2026-10-31-notes-lean-loop/measure_tokens.py`, extended with an upper time bound for main-session windows. Coordinator window: strictly after Taylor's first message of this task at 2026-12-01T22:40:13.006Z (10 billed messages, ending 23:26:54.864Z after launching the accounting agent). Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` records `web_search_requests: 0` and `web_fetch_requests: 0` in every message. The harness-reported subagent token totals (primary 506,782; descendants 225,738 and 124,976) are not used for pricing: they exclude most cache reads.
+
+**Rates (USD per million tokens):** checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` by this agent (no effective date shown; same figures as the earlier checks that day). Cache read is 0.025× base input for claude-fable-5-2 and 0.05× for claude-opus-5-5 (page footnotes 1 and 2); 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates for both models. Web search, where billed as a server tool, is USD 10 per 1,000 searches (same page).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | 8.00 | 40.00 | 10.00 | 16.00 | 0.20 |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `aca855c95fbdc8082`, single writer (requested `fable`) |
+| date | 2026-12-01T22:42:47.309Z – 2026-12-01T23:26:17.310Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | in 240 · out 142,018 · cache write 5m 730,910 · cache write 1h 0 · cache read 40,537,674 (total 41,410,842; 120 API messages) |
+| source | measured (transcript `agent-aca855c95fbdc8082.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 (provider publishes no effective date) |
+| cost (USD) | 21.099275, token charges only |
+| duration | 00:43:30 (span of billed messages); harness 2,611,285 ms (00:43:31). Includes waits for its descendants |
+| notes | Harness 506,782 tokens, 124 tool uses. No WebSearch or WebFetch by the primary. |
+
+#### descendants of the primary (sub-rows)
+
+| field | value |
+| --- | --- |
+| agent | `a3b87159404c0dafc` ("Verify bibliographic records"); `a7ff1e2fa3c3652cc` ("Verify Vakil/Bombieri/Stichtenoth pinpoints"); model not named by the primary, inherited |
+| date | 22:47:56.199Z – 23:00:59.825Z; 22:47:56.720Z – 22:51:28.842Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | `a3b8…`: in 58 · out 32,995 · cw5m 215,677 · cw1h 0 · cr 4,381,544 (total 4,630,274; 29 API messages) |
+| | `a7ff…`: in 24 · out 11,689 · cw5m 120,470 · cw1h 0 · cr 1,085,487 (total 1,217,670; 12) |
+| source | measured (transcripts) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 4.353343 · 1.889549, token charges only |
+| duration | 00:13:04 · 00:03:32, inside the primary's span; harness 784,854 ms and 213,834 ms |
+| notes | Harness 225,738 and 124,976 tokens; not used for pricing. WebSearch tool calls: 17 and 6 (23 in all); WebFetch: 21 and 17. `server_tool_use` records no web search requests, so no per-search charge is shown in the telemetry; if the 23 searches were billed at USD 10 per 1,000 they would add at most USD 0.23, not in the figure. WebFetch has no additional charge. Crossref, zbMATH and arXiv queries by `curl` are external and free of Anthropic charges. |
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T22:40:17.607Z – 2026-12-01T23:26:54.864Z (UTC), 10 messages |
+| model | claude-opus-5-5 |
+| tokens | in 28 · out 11,522 · cache write 5m 0 · cache write 1h 20,987 · cache read 3,372,966 (total 3,405,503; 10 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`, window after 22:40:13.006Z) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.073041, token charges only |
+| duration | 00:46:37 (span of billed messages; mostly waiting on the primary) |
+| notes | Includes saving the memory file `manuscripts-textbook-standard.md`. Coordinator turns after the accounting agent's hand-back are not measured (not zero). |
+
+### accounting (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `a79ba8df7def80ce7`, this record |
+| date | 2026-12-01T23:26:45.527Z – 2026-12-01T23:28:11.163Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 38 · out 8,610 · cache write 5m 143,316 · cache write 1h 0 · cache read 1,744,173 (total 1,896,137; 17 API messages) |
+| source | measured (transcript `agent-a79ba8df7def80ce7.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.237767, token charges only |
+| duration | 00:01:26 (snapshot span) |
+| notes | Messages after the snapshot (writing the ledgers, consolidation, the `tab:ai-tokens` edit, rebuild, hand-back) are not measured (not zero). 1 WebFetch (pricing page), no additional charge. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 52,560,426 measured: claude-fable-5-2 47,258,786 (primary 41,410,842; descendants 5,847,944); claude-opus-5-5 5,301,640 (coordinator 3,405,503; accounting snapshot 1,896,137) |
+| cost (USD) | 29.652975, priced per model and summed (claude-fable-5-2 27.342167; claude-opus-5-5 2.310808), standard rates, token charges only. Excludes the unmeasured coordinator and accounting tails and any per-search charge (at most USD 0.23) |
+| duration | 22:40:13Z (request) – 23:28:11Z (accounting snapshot) on 2026-12-01; rows overlap and are not summed |
+
+### untracked coordinator tail between the two tasks (separate shared row, not in the task total)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T21:52:23.678Z – 2026-12-01T22:39:25.793Z (UTC), 11 messages strictly after the first task's coordinator window (ended 21:46:37.609Z) and before Taylor's message at 22:40:13.006Z |
+| model | claude-opus-5-5 |
+| tokens | in 26 · out 4,320 · cache write 5m 0 · cache write 1h 10,329 · cache read 3,576,733 (total 3,591,408; 11 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.884483, token charges only |
+| duration | 00:47:02 (span of billed messages, mostly idle) |
+| notes | Two pieces: 21:52:23–21:54:02Z, 6 messages (1,946,629 tokens, USD 0.493309), the first task's close after its accounting hand-back (one wording edit to `riemann-book.tex`, rebuild to 275 pages, closing message); 22:39:00–22:39:25Z, 5 messages (1,644,779 tokens, USD 0.391174), Taylor's "Export it" (`export-public.sh` into `~/repos/riemann-public`, uncommitted). The first task's records list these turns as unmeasured; they are priced here once, in this shared row only, and are in neither task's total. |
+<!-- task-entry-end: 2026-12-01T17:40:13-05:00__using-latexpowers__referee-riemann-book-textbook-pass -->
+
+<!-- task-entry-begin: 2026-12-01T15:58:54-05:00__using-latexpowers__referee-riemann-book -->
+## 2026-12-01T15:58:54-05:00__using-latexpowers__referee-riemann-book
+
+**Record type:** Master block consolidated from `ai/2026-12-01-referee-riemann-book/tokens.md` (working ledger retained, stamped); provenance entry with the same ID in `ai/ai-usage.md`. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts, deduplicated by message id (keeping the last record), by the accounting agent `a893cb94fe99763f6` on 2026-12-01 with the method of `ai/2026-10-31-notes-lean-loop/measure_tokens.py`, extended to select main-session messages by time window. Coordinator window: strictly after Taylor's request at 2026-12-01T20:58:54.429Z (17 billed messages, ending with the brief to the accounting agent at 21:46:37Z). Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` is zero in every message. The harness-reported subagent token totals (R1 313,299; R2 386,147; R3 340,886; R4 326,819; R5 407,664; reviser 443,663; descendants 149,154 and 190,373) are not used for pricing: they exclude most cache reads.
+
+**Rates (USD per million tokens):** checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` by this agent (no effective date shown; same figures as the earlier checks that day). Cache read is 0.025× base input for claude-fable-5-2 and 0.05× for claude-opus-5-5 (page footnotes 1 and 2); 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates for both models (largest single request in this task: 440,015 tokens, reviser).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | 8.00 | 40.00 | 10.00 | 16.00 | 0.20 |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### reviewers R1–R5 (parallel)
+
+| field | value |
+| --- | --- |
+| agent | R1 `a3a091222ec3a17a7`, R2 `ae170e3067a54fb8b`, R3 `aa8a70f603aa2f3db`, R4 `ab4a0efb4fcf29c24`, R5 `ac6bd762e08e5ae2b` (requested `fable`) |
+| date | 2026-12-01T20:59:56.072Z – 2026-12-01T21:17:21.607Z (UTC), union span |
+| model | claude-fable-5-2 |
+| tokens | R1: in 78 · out 74,856 · cache write 5m 311,697 · cache write 1h 0 · cache read 8,075,395 (total 8,462,026; 39 API messages) |
+| | R2: in 126 · out 78,943 · cw5m 384,362 · cw1h 0 · cr 16,575,223 (total 17,038,654; 63) |
+| | R3: in 90 · out 89,254 · cw5m 339,503 · cw1h 0 · cr 10,278,937 (total 10,707,784; 45) |
+| | R4: in 122 · out 64,985 · cw5m 325,375 · cw1h 0 · cr 12,186,814 (total 12,577,296; 61) |
+| | R5: in 130 · out 89,752 · cw5m 406,118 · cw1h 0 · cr 16,593,305 (total 17,089,305; 65) |
+| source | measured (transcripts `agent-<id>.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 (provider publishes no effective date) |
+| cost (USD) | R1 7.726913 · R2 10.317393 · R3 9.021697 · R4 8.291489 · R5 10.970961; subtotal 65,875,065 tokens, USD 46.328453, token charges only |
+| duration | R1 00:13:24 · R2 00:16:14 · R3 00:17:24 · R4 00:14:49 · R5 00:16:04 (billed-message spans); harness 806,542 / 975,689 / 1,047,287 / 891,206 / 966,410 ms. Union 00:17:26; not summed |
+| notes | R1: 1 WebFetch (no additional charge per the pricing page). R3: 1 `curl` of the arXiv API (external, no charge recorded). No WebSearch. |
+
+### reviser
+
+| field | value |
+| --- | --- |
+| agent | `a1c5cc21c0e72e9cd`, consolidation and corrections (requested `fable`) |
+| date | 2026-12-01T21:17:55.582Z – 2026-12-01T21:46:08.317Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | in 164 · out 107,274 · cache write 5m 564,546 · cache write 1h 0 · cache read 23,058,769 (total 23,730,753; 80 API messages) |
+| source | measured (transcript `agent-a1c5cc21c0e72e9cd.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 14.549486, token charges only |
+| duration | 00:28:13 (span of billed messages); harness 1,694,321 ms (00:28:14). Includes waits for its descendants |
+| notes | Harness 443,663 tokens, 86 tool uses (transcript: 87 tool calls including the hand-back). |
+
+#### descendants of the reviser (sub-rows)
+
+| field | value |
+| --- | --- |
+| agent | `a1b3a928d8cc24549` ("Lean check R4-01 and R2-10"); `a00b0119dc7e22fd6` ("Lean check R4-03 and R3-02b"); model not named by the reviser, inherited |
+| date | 21:19:08.454Z – 21:21:53.968Z; 21:19:08.467Z – 21:28:25.078Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | `a1b3…`: in 54 · out 10,117 · cw5m 145,804 · cw1h 0 · cr 2,916,831 (total 3,072,806; 27 API messages) |
+| | `a00b…`: in 30 · out 20,030 · cw5m 181,372 · cw1h 0 · cr 1,849,485 (total 2,050,917; 15) |
+| source | measured (transcripts) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 2.446518 · 2.985057, token charges only |
+| duration | 00:02:46 · 00:09:17, inside the reviser's span; harness 167,770 ms and 558,900 ms |
+| notes | Harness 149,154 and 190,373 tokens; not used for pricing. Read-only (no Edit/Write call; Bash read commands only). |
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T20:58:58.744Z – 2026-12-01T21:46:37.609Z (UTC), 17 messages |
+| model | claude-opus-5-5 |
+| tokens | in 50 · out 14,784 · cache write 5m 0 · cache write 1h 48,033 · cache read 5,012,203 (total 5,075,070; 17 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`, window after 20:58:54.429Z) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.682585, token charges only |
+| duration | 00:47:39 (span of billed messages; mostly waiting on subagents) |
+| notes | Coordinator turns after the accounting agent's hand-back are not measured (not zero). |
+
+### accounting (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `a893cb94fe99763f6`, this record |
+| date | 2026-12-01T21:46:37.240Z – 2026-12-01T21:50:32.616Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 76 · out 24,743 · cache write 5m 148,398 · cache write 1h 0 · cache read 4,863,896 (total 5,037,113; 36 API messages) |
+| source | measured (transcript `agent-a893cb94fe99763f6.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 2.209933, token charges only |
+| duration | 00:03:55 (snapshot span) |
+| notes | Messages after the snapshot (writing the ledgers, consolidation, hand-back) are not measured (not zero). 1 WebFetch (pricing page), no additional charge. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 104,841,724 measured: claude-fable-5-2 94,729,541 (reviewers 65,875,065; reviser and descendants 28,854,476); claude-opus-5-5 10,112,183 (coordinator 5,075,070; accounting snapshot 5,037,113) |
+| cost (USD) | 70.202032, priced per model and summed (claude-fable-5-2 66.309514; claude-opus-5-5 3.892518), standard rates, token charges only. Excludes the unmeasured coordinator and accounting tails |
+| duration | 20:58:54Z (request) – 21:50:32Z (accounting snapshot) on 2026-12-01; rows overlap and are not summed |
+
+### untracked coordinator tail before this task (separate shared row, not in the task total)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T20:44:24.679Z – 2026-12-01T20:58:28.660Z (UTC), 14 messages strictly after the afternoon tasks' recorded close (20:37:59.742Z) and before Taylor's request |
+| model | claude-opus-5-5 |
+| tokens | in 36 · out 5,844 · cache write 5m 0 · cache write 1h 16,286 · cache read 3,711,171 (total 3,733,337; 14 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.989546, token charges only |
+| duration | 00:14:04 (span of billed messages, mostly idle) |
+| notes | Three small untracked pieces, not split: 20:44:24–20:44:40Z, 5 messages (1,307,405 tokens), the `sources.md` fix and close of the three afternoon tasks; 20:56:58–20:57:32Z, 6 messages (1,611,910), Taylor's "Update it" (AI-POLICY.md declared-tools rows and change-log row, plus moving Nelson's workbook first in `tdupu.github.io/riemann.html`); 20:58:21–20:58:28Z, 3 messages (814,022), Taylor's "Commit and push" (commit `052031b`, website repo). No provenance entry exists for these pieces; they are priced here once so they are not lost. |
+<!-- task-entry-end: 2026-12-01T15:58:54-05:00__using-latexpowers__referee-riemann-book -->
+
+<!-- task-entry-begin: 2026-12-01T15:11:24-05:00__session__grh-compact-conformance -->
+## 2026-12-01T15:11:24-05:00__session__grh-compact-conformance
+
+**Record type:** Master-only priced block (no working ledger; no artifact folder). Provenance entry with the same ID in `ai/ai-usage.md`. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** As for `2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting` (same session, same method, same message-assignment rule). Coordinator messages assigned to this task: 5 (20:11:39 and 20:11:42 checks, 20:12:03 brief to the worker, 20:19:29 verification, 20:19:36 reply). The 20:12:03Z message also made two WebFetch calls for the website task; it is not split and is priced here. Standard speed and tier in every message.
+
+**Rates (USD per million tokens):** claude-opus-5-5: input 4.00 · output 20.00 · cache write 5m 5.00 · cache write 1h 8.00 · cache read 0.20 (0.05× base input). Checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown).
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `a37a4575ae46e7116`, grh-compact conformance worker (default model) |
+| date | 2026-12-01T20:12:04.861Z – 2026-12-01T20:19:25.351Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 128 · out 43,500 · cache write 5m 203,497 · cache write 1h 0 · cache read 11,669,113 (total 11,916,238; 63 API messages) |
+| source | measured (transcript `agent-a37a4575ae46e7116.jsonl`) |
+| rates | claude-opus-5-5 as above |
+| rate basis | checked 2026-12-01 (provider publishes no effective date) |
+| cost (USD) | 4.221820, token charges only |
+| duration | 00:07:20 (span of billed messages); harness reported 441,735 ms (00:07:22) |
+| notes | Harness-reported 250,866 tokens and 66 tool uses; not used for pricing. No web tools. |
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, messages assigned to this task |
+| date | 2026-12-01T20:11:36.742Z – 2026-12-01T20:19:36.421Z (UTC), 5 messages |
+| model | claude-opus-5-5 |
+| tokens | in 14 · out 4,687 · cache write 5m 0 · cache write 1h 8,067 · cache read 1,121,632 (total 1,134,400; 5 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`, by message assignment) |
+| rates | claude-opus-5-5 as above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.382658, token charges only |
+| duration | not a contiguous span |
+| notes | The shared coordinator close and the shared accounting agent are priced under `2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting`, not here. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 13,050,638 measured |
+| cost (USD) | 4.604478 (claude-opus-5-5 only), standard rates, token charges only |
+| duration | 20:11:36Z – 20:19:36Z on 2026-12-01; rows overlap and are not summed |
+<!-- task-entry-end: 2026-12-01T15:11:24-05:00__session__grh-compact-conformance -->
+
+<!-- task-entry-begin: 2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting -->
+## 2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting
+
+**Record type:** Master block consolidated from `ai/2026-12-01-calegari-modularity-lifting/tokens.md` (working ledger retained, stamped); provenance entry with the same ID in `ai/ai-usage.md`. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts, deduplicated by message id (keeping the last record), by the writing-and-accounting agent on 2026-12-01 with the same method as `ai/2026-10-31-notes-lean-loop/measure_tokens.py`, extended to select main-session messages by id. The main session after the preceding task's recorded end (2026-12-01T20:01:15.249Z) holds 38 billed messages, which interleave three tasks. Each message is assigned whole to one task by the work its tool calls and text did; no message is split. Assignment for this task: 3 messages (20:05:48 brief, 20:05:53 reply, 20:37:23 rename and spot-check; the last also ran a one-line `curl` of the live website). Two closing messages (20:37:46 brief to the accounting agent, 20:37:59 final reply) serve all three tasks; they are priced once, here, as a shared row. Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` is zero in every message (built-in WebSearch/WebFetch run as separate requests not in these transcripts).
+
+**Rates (USD per million tokens):** checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown; same figures as the earlier check that day). Cache read for claude-opus-5-5 is 0.05× base input (page footnote 2); 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates (largest single request in this task: 362,687 tokens, primary).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `a1988c247d3b5e472`, research worker (requested `opus`) |
+| date | 2026-12-01T20:05:50.449Z – 2026-12-01T20:37:19.322Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 148 · out 109,441 · cache write 5m 413,708 · cache write 1h 0 · cache read 15,444,077 (total 15,967,374; 74 API messages) |
+| source | measured (transcript `agent-a1988c247d3b5e472.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 (provider publishes no effective date) |
+| cost (USD) | 7.346767, token charges only |
+| duration | 00:31:29 (span of billed messages); harness reported 1,890,326 ms (00:31:30) |
+| notes | Harness-reported 366,143 tokens and 77 tool uses; not used for pricing (the scalar excludes most cache reads). Includes the wait for the descendant. |
+
+#### descendant (sub-row of the primary's run)
+
+| field | value |
+| --- | --- |
+| agent | `a39e40825ce181730`, online reading for the primary |
+| date | 2026-12-01T20:08:19.708Z – 2026-12-01T20:16:31.055Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 60 · out 23,933 · cache write 5m 135,770 · cache write 1h 0 · cache read 2,951,399 (total 3,111,162; 29 API messages) |
+| source | measured (transcript `agent-a39e40825ce181730.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.748030, token charges only |
+| duration | 00:08:11, inside the primary's span |
+| notes | 4 WebSearch requests (transcript count) are billed per search outside these figures (Claude API web search: USD 10 per 1,000 searches on the pricing page; whether Claude Code's built-in WebSearch is billed at that rate is not recorded), so not added. 36 WebFetch requests carry no additional charge per the pricing page. 5 Semantic Scholar MCP searches: external service, no charge recorded. |
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, messages assigned to this task |
+| date | 2026-12-01T20:05:23.121Z – 2026-12-01T20:37:23.254Z (UTC), 3 messages |
+| model | claude-opus-5-5 |
+| tokens | in 10 · out 4,011 · cache write 5m 0 · cache write 1h 8,837 · cache read 664,532 (total 677,390; 3 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`, by message assignment) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.283862, token charges only |
+| duration | not a contiguous span; the coordinator worked on the other two tasks in between |
+| notes | The 20:03:58Z reply that agreed an Opus dump could answer Calegari's question also built the website preview; it is priced under `2026-12-01T15:03:58-05:00__session__riemann-webpage`. |
+
+### coordinator close, shared by three tasks
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T20:37:26.525Z – 2026-12-01T20:37:59.742Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 4 · out 4,137 · cache write 5m 0 · cache write 1h 5,196 · cache read 501,893 (total 511,230; 2 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.224703, token charges only |
+| duration | 00:00:33 |
+| notes | Brief to the accounting agent and the final reply, covering this task, `2026-12-01T15:11:24-05:00__session__grh-compact-conformance` and `2026-12-01T15:03:58-05:00__session__riemann-webpage`. Not split; priced only here. Coordinator turns after the accounting agent's hand-back are not measured (not zero). |
+
+### writing pass and accounting, shared by three tasks (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `ae1933fd3371426d0`, writing pass on `report.md` and the records of three tasks |
+| date | 2026-12-01T20:37:48.545Z – 2026-12-01T20:40:46.597Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 62 · out 17,580 · cache write 5m 147,489 · cache write 1h 0 · cache read 3,459,108 (total 3,624,239; 26 API messages) |
+| source | measured (transcript `agent-ae1933fd3371426d0.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.781115, token charges only |
+| duration | 00:02:58 (snapshot span of logged billed messages) |
+| notes | Covers all three tasks; not split, priced only here. Messages after the snapshot (writing the ledgers, consolidation, the hand-back) are not measured (not zero). 1 WebFetch (pricing page), no additional charge. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 23,891,395 measured (the writing-and-accounting row is a snapshot; two rows are shared with the other two tasks of this session and priced only here) |
+| cost (USD) | 11.384477 (claude-opus-5-5 only), standard rates, token charges only; excludes 4 WebSearch requests and the unmeasured tails. Without the two shared rows: 19,755,926 tokens, USD 9.378659. |
+| duration | union span 20:05:23Z – 20:40:46Z on 2026-12-01 (snapshot end); rows overlap and are not summed |
+<!-- task-entry-end: 2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting -->
+
+<!-- task-entry-begin: 2026-12-01T15:03:58-05:00__session__riemann-webpage -->
+## 2026-12-01T15:03:58-05:00__session__riemann-webpage
+
+**Record type:** Master-only priced block (coordinator-only work, no working ledger). Provenance entry with the same ID in `ai/ai-usage.md`. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** As for `2026-12-01T15:05:20-05:00__session__calegari-modularity-lifting` (same session, same method, same message-assignment rule). Coordinator messages assigned to this task: 27, from 20:04:08Z to 20:36:41Z, including the 20:05:10Z reply that also answered the Calegari question (built mostly of website content; not split). One further message, 20:05:20Z, closed the preceding task `2026-12-01T14:44:18-05:00__session__rh-updates` after its accounting agent's hand-back; that task's ledger marks its close "not measured (not zero)", so it is priced here once, as a separate row, and not added to that task's block. Standard speed and tier in every message.
+
+**Rates (USD per million tokens):** claude-opus-5-5: input 4.00 · output 20.00 · cache write 5m 5.00 · cache write 1h 8.00 · cache read 0.20 (0.05× base input). Checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown).
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, messages assigned to this task |
+| date | 2026-12-01T20:04:07.737Z – 2026-12-01T20:36:41.701Z (UTC), 27 messages |
+| model | claude-opus-5-5 |
+| tokens | in 64 · out 19,435 · cache write 5m 0 · cache write 1h 40,400 · cache read 6,100,905 (total 6,160,804; 27 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`, by message assignment) |
+| rates | claude-opus-5-5 as above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 1.932337, token charges only |
+| duration | not a contiguous span (interleaved with the other two tasks) |
+| notes | 6 WebFetch requests in these messages, no additional charge per the pricing page. About 44 `curl` header requests (local tool, no charge). |
+
+### coordinator close of the preceding task
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` |
+| date | 2026-12-01T20:05:17.383Z – 2026-12-01T20:05:20.559Z (UTC), 1 message |
+| model | claude-opus-5-5 |
+| tokens | in 4 · out 427 · cache write 5m 0 · cache write 1h 3,605 · cache read 205,296 (total 209,332; 1 API message) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 as above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.078455, token charges only |
+| duration | 00:00:03 |
+| notes | Reply on the completion of `2026-12-01T14:44:18-05:00__session__rh-updates`. Priced here once so the main session has no unpriced gap. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 6,370,136 measured |
+| cost (USD) | 2.010792 (claude-opus-5-5 only), standard rates, token charges only |
+| duration | 20:04:07Z – 20:36:41Z on 2026-12-01 (interleaved) |
+<!-- task-entry-end: 2026-12-01T15:03:58-05:00__session__riemann-webpage -->
+
+<!-- task-entry-begin: 2026-12-01T14:44:18-05:00__session__rh-updates -->
+## 2026-12-01T14:44:18-05:00__session__rh-updates
+
+**Record type:** Master token record consolidated from `ai/2026-12-01-rh-updates/tokens.md` (working ledger retained, stamped). Working token ledger for `ai/2026-12-01-rh-updates/`; provenance entry with the same ID in `ai-usage.md` beside it. Task date 2026-12-01, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts (deduplicated by message id, keeping the last record) with `ai/2026-10-31-notes-lean-loop/measure_tokens.py`, run 2026-12-01 by the writing-and-accounting agent. The coordinator is counted in two windows of the main session: the inter-task tail strictly after 2026-11-25T10:34:37.987Z (the preceding task's coordinator snapshot) and before 2026-12-01T19:26:07.070Z (Taylor's website request), and this task's window from 19:26:07.070Z up to the last message before Taylor's next, unrelated message at 20:03:58.762Z. Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` is zero in every message (the built-in WebSearch/WebFetch run as separate requests not in these transcripts).
+
+**Rates (USD per million tokens):** checked 2026-12-01 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown; unchanged from the 2026-11-25 check). Cache read is 0.025× base input for claude-fable-5-2 and 0.05× for claude-opus-5-5 (page footnotes); 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates for these models (largest single request in this task: 283,756 tokens, primary).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | 8.00 | 40.00 | 10.00 | 16.00 | 0.20 |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `a24971e550881955f`, research worker (requested `fable`) |
+| date | 2026-12-01T19:44:56.912Z – 2026-12-01T20:00:32.450Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | in 40 · out 79,051 · cache write 5m 283,754 · cache write 1h 0 · cache read 3,143,598 (total 3,506,443; 20 API messages) |
+| source | measured (transcript `agent-a24971e550881955f.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-12-01 (provider publishes no effective date) |
+| cost (USD) | 6.628620, token charges only |
+| duration | 00:15:36 (span of billed messages); harness reported 936,935 ms (00:15:37) |
+| notes | Harness-reported 287,607 tokens and 96 tool uses; not used for pricing (the scalar excludes most cache reads). 5 WebSearch requests (transcript count) are billed per search outside these figures (Claude API web search: USD 10 per 1,000 searches on the pricing page; whether Claude Code's built-in WebSearch is billed at that rate is not recorded), so not added. 76 WebFetch requests (transcript count; self-report about 77) carry no additional charge per the pricing page. |
+
+### coordinator (main session)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, from Taylor's website request at 19:26:07Z |
+| date | 2026-12-01T19:26:10.087Z – 2026-12-01T20:01:15.249Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 52 · out 16,513 · cache write 5m 0 · cache write 1h 189,010 · cache read 3,365,202 (total 3,570,777; 21 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 2.515588, token charges only |
+| duration | 00:35:05 (span of billed messages) |
+| notes | Covers the website planning turns, the Lichtman fetch, the brief, the rename and the GitHub API spot-check (2 WebFetch, no additional charge). Coordinator turns after 20:03:58Z belong to Taylor's next request and are not priced here. Turns spent closing this task after this record, if any, are not measured (not zero). |
+
+### coordinator inter-task tail (2026-11-25)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, after the preceding task's snapshot |
+| date | 2026-11-25T10:37:39.430Z – 2026-11-25T10:37:58.934Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 8 · out 1,809 · cache write 5m 0 · cache write 1h 3,119 · cache read 449,390 (total 454,326; 3 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 0.151042, token charges only |
+| duration | 00:00:20 |
+| notes | The close of task `2026-11-25T05:08:51-05:00__frontier-dump__unopened-sources` (git status check and wrap-up), which that task's ledger marked "not measured (not zero)". Priced here, once, so the main session has no unpriced gap between the two tasks; not added to the preceding task's block. |
+
+### writing pass and accounting (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `a02758cf4e6e1a4e0`, writing pass on `report.md` and these records |
+| date | 2026-12-01T20:01:00.255Z – 2026-12-01T20:04:12.107Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 74 · out 20,018 · cache write 5m 158,036 · cache write 1h 0 · cache read 4,287,854 (total 4,465,982; 31 API messages) |
+| source | measured (transcript `agent-a02758cf4e6e1a4e0.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-12-01 |
+| cost (USD) | 2.048407, token charges only |
+| duration | 00:03:12 (snapshot span of logged billed messages) |
+| notes | Messages after the snapshot (writing these ledgers, consolidation and the hand-back) are not measured (not zero). 1 WebFetch (pricing page), no additional charge. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 11,997,528 measured (the writing-and-accounting row is a snapshot) |
+| cost (USD) | 11.343657 (claude-fable-5-2 6.628620 + claude-opus-5-5 4.715037, priced per model), standard rates, token charges only; excludes 5 WebSearch requests and the unmeasured tails |
+| duration | union span 19:26:10Z – 20:04:12Z on 2026-12-01 (snapshot end), plus the 20-second 2026-11-25 tail; rows overlap where the coordinator waited, and are not summed |
+<!-- task-entry-end: 2026-12-01T14:44:18-05:00__session__rh-updates -->
+
+<!-- task-entry-begin: 2026-11-25T05:08:51-05:00__frontier-dump__unopened-sources -->
+## 2026-11-25T05:08:51-05:00__frontier-dump__unopened-sources
+
+**Record type:** Master token record consolidated from `ai/2026-11-25-unopened-sources/tokens.md` (working ledger retained, stamped). Working token ledger for `ai/2026-11-25-unopened-sources/`; provenance entry with the same ID in `ai-usage.md` beside it. Task date 2026-11-25, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts (deduplicated by message id, keeping the last record) with `ai/2026-10-31-notes-lean-loop/measure_tokens.py`, run 2026-11-25 by the accounting agent. The coordinator is counted from strictly after 2026-11-25T10:08:51Z (Taylor's "Check these"). Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` is zero in every message (the built-in WebSearch/WebFetch run as separate requests not in these transcripts).
+
+**Rates (USD per million tokens):** as checked 2026-11-25 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown) for the preceding task's ledger (`ai/2026-11-25-alpoge-rh-updates/tokens.md`); same day, not re-fetched. Cache read is 0.025× base input for claude-fable-5-2 and 0.05× for claude-opus-5-5, as that check recorded; 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates for these models (largest single request in this task: 359,397 tokens, primary).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | 8.00 | 40.00 | 10.00 | 16.00 | 0.20 |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `afe127fc2cb48d7b2`, frontier-dump primary (requested `fable`) |
+| date | 2026-11-25T10:09:22.529Z – 2026-11-25T10:32:51.016Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | in 70 · out 101,360 · cache write 5m 359,395 · cache write 1h 0 · cache read 7,268,937 (total 7,729,762; 35 API messages) |
+| source | measured (transcript `agent-afe127fc2cb48d7b2.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-11-25 (provider publishes no effective date) |
+| cost (USD) | 9.102697, token charges only |
+| duration | 00:23:28 (span of billed messages); harness reported 1,411,255 ms (00:23:31) |
+| notes | Harness-reported 362,395 tokens and 88 tool uses; not used for pricing (the scalar excludes most cache reads). 5 WebSearch requests (transcript count) are billed per search outside these figures (Claude API web search: USD 10 per 1,000 searches on the pricing page; whether Claude Code's built-in WebSearch is billed at that rate is not recorded), so not added. 57 WebFetch requests carry no recorded charge. |
+
+### writing review
+
+| field | value |
+| --- | --- |
+| agent | `a6de6663060f90309`, writing pass on `report.md` |
+| date | 2026-11-25T10:33:10.195Z – 2026-11-25T10:34:20.256Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 22 · out 5,718 · cache write 5m 104,759 · cache write 1h 0 · cache read 734,851 (total 845,350; 9 API messages) |
+| source | measured (transcript `agent-a6de6663060f90309.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 0.785213, token charges only |
+| duration | 00:01:10 (span of billed messages) |
+| notes | — |
+
+### coordinator (main session, snapshot)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a`, from 10:08:51Z |
+| date | 2026-11-25T10:08:58.877Z – 2026-11-25T10:34:37.987Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 20 · out 5,640 · cache write 5m 0 · cache write 1h 13,737 · cache read 979,630 (total 999,027; 7 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`), snapshot to 10:34:37Z |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 0.418702, token charges only |
+| duration | 00:25:39 (snapshot span) |
+| notes | Coordinator turns after 10:34:37Z (waiting on and closing after this record) are not measured (not zero). The 4 coordinator messages between the preceding task's snapshot (05:32:44Z) and 10:08:51Z (531,733 tokens; the preceding task's close and the "Keep it" turn) belong to the preceding task and are not priced here. |
+
+### accounting (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `ad34ea8e12c1157e1`, this record |
+| date | 2026-11-25T10:34:37.922Z – 2026-11-25T10:36:42.959Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 36 · out 11,779 · cache write 5m 87,671 · cache write 1h 0 · cache read 1,711,400 (total 1,810,886; 17 API messages) |
+| source | measured (transcript `agent-ad34ea8e12c1157e1.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 1.016359, token charges only |
+| notes | Messages after the snapshot (writing these ledgers and the hand-back) are not measured (not zero). |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 11,385,025 measured (coordinator and accounting are snapshots) |
+| cost (USD) | 11.322971 (claude-fable-5-2 9.102697 + claude-opus-5-5 2.220274, priced per model), standard rates, token charges only; excludes 5 WebSearch requests and the unmeasured tails |
+| duration | union span 10:08:58Z – 2026-11-25T10:36:42.959Z (snapshot end); rows overlap only where the coordinator waited, and are not summed |
+<!-- task-entry-end: 2026-11-25T05:08:51-05:00__frontier-dump__unopened-sources -->
+
+<!-- task-entry-begin: 2026-11-25T00:03:00-05:00__frontier-dump__alpoge-rh-updates -->
+## 2026-11-25T00:03:00-05:00__frontier-dump__alpoge-rh-updates
+
+**Record type:** Master token record consolidated from `ai/2026-11-25-alpoge-rh-updates/tokens.md` (working ledger retained, stamped). Working token ledger for `ai/2026-11-25-alpoge-rh-updates/`; provenance entry with the same ID in `ai-usage.md` beside it. Task date 2026-11-25, America/New_York (−05:00). Token charges only.
+
+**Measurement:** Per-message `usage` summed from the Claude Code transcripts (deduplicated by message id, keeping the last record; same method as `ai/2026-10-31-notes-lean-loop/measure_tokens.py`), run 2026-11-25 by the accounting agent. Every billed message records `speed: standard` and `service_tier: standard`; `server_tool_use` is zero in every message (the built-in WebSearch/WebFetch run as separate requests not in these transcripts).
+
+**Rates (USD per million tokens):** checked 2026-11-25 on `https://platform.claude.com/docs/en/about-claude/pricing` (no effective date shown); unchanged from the 2026-11-20 check. Cache read is 0.025× base input for claude-fable-5-2 and 0.05× for claude-opus-5-5, as the page states; 5m write 1.25×, 1h write 2×. The full 1M context is billed at standard rates for these models (largest single request: 368,317 tokens, primary).
+
+| model | input | output | cache write 5m | cache write 1h | cache read |
+| --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | 8.00 | 40.00 | 10.00 | 16.00 | 0.20 |
+| claude-opus-5-5 | 4.00 | 20.00 | 5.00 | 8.00 | 0.20 |
+
+### primary
+
+| field | value |
+| --- | --- |
+| agent | `a1f1d481fbae9cf2c`, frontier-dump primary (requested `fable`) |
+| date | 2026-11-25T05:04:08.728Z – 2026-11-25T05:29:49.720Z (UTC) |
+| model | claude-fable-5-2 |
+| tokens | in 66 · out 110,164 · cache write 5m 323,794 · cache write 1h 0 · cache read 7,192,383 (total 7,626,407; 33 API messages) |
+| source | measured (transcript `agent-a1f1d481fbae9cf2c.jsonl`) |
+| rates | claude-fable-5-2 row above |
+| rate basis | checked 2026-11-25 (provider publishes no effective date) |
+| cost (USD) | 9.083505, token charges only |
+| duration | 00:25:41 (span of billed messages); harness reported 1,546,079 ms (00:25:46) |
+| notes | Harness-reported 371,348 tokens and 115 tool uses; not used for pricing (the scalar excludes most cache reads). About 17 WebSearch requests (self-reported) are billed per search outside these figures (Claude API web search: USD 10 per 1,000 searches on the pricing page; whether Claude Code's built-in WebSearch is billed at that rate is not recorded), so not added. About 78 WebFetch requests, 3 LMFDB MCP queries and `curl` requests carry no recorded charge. |
+
+### writing review
+
+| field | value |
+| --- | --- |
+| agent | `a5b60951a01dbce31`, writing pass on `report.md` |
+| date | 2026-11-25T05:30:51.514Z – 2026-11-25T05:32:14.861Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 26 · out 7,689 · cache write 5m 112,676 · cache write 1h 0 · cache read 896,349 (total 1,016,740; 11 API messages) |
+| source | measured (transcript `agent-a5b60951a01dbce31.jsonl`) |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 0.896534, token charges only |
+| duration | 00:01:23 (span of billed messages); harness reported 87,013 ms |
+| notes | Harness-reported 113,828 tokens, 11 tool uses; not used for pricing. |
+
+### coordinator (main session, snapshot)
+
+| field | value |
+| --- | --- |
+| agent | main session `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a` (dedicated to this task from the `/frontier-dump` invocation) |
+| date | 2026-11-25T05:03:08.289Z – 2026-11-25T05:32:44.642Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 34 · out 9,250 · cache write 5m 0 · cache write 1h 76,831 · cache read 1,664,429 (total 1,750,544; 15 API messages) |
+| source | measured (transcript `36c95f1d-9cc5-4d26-8b8f-eeaa6f741e1a.jsonl`), snapshot to 05:32:44Z |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 1.132670, token charges only |
+| duration | 00:29:36 (snapshot span) |
+| notes | Coordinator turns after 05:32:44Z (waiting on and closing after this record) are not measured (not zero). One WebSearch request is outside the figure. |
+
+### accounting (snapshot)
+
+| field | value |
+| --- | --- |
+| agent | `ae9e993807ea1f922`, this record |
+| date | 2026-11-25T05:32:44.576Z – 2026-11-25T05:36:42.770Z (UTC) |
+| model | claude-opus-5-5 |
+| tokens | in 52 · out 18,546 · cache write 5m 108,076 · cache write 1h 0 · cache read 2,507,838 (total 2,634,512; 23 API messages) |
+| source | measured (transcript `agent-ae9e993807ea1f922.jsonl`), snapshot; a lower bound |
+| rates | claude-opus-5-5 row above |
+| rate basis | checked 2026-11-25 |
+| cost (USD) | 1.413076, token charges only |
+| notes | Messages after the snapshot (the final edits and hand-back) are not measured (not zero). One WebFetch of the pricing page carries no recorded charge. |
+
+### task total
+
+| field | value |
+| --- | --- |
+| tokens | 13,028,203 measured (coordinator and accounting are snapshots) |
+| cost (USD) | 12.525785 (claude-fable-5-2 9.083505 + claude-opus-5-5 3.442280, priced per model), standard rates, token charges only; excludes about 18 WebSearch requests and the unmeasured tails |
+| duration | union span 05:03:08Z – 2026-11-25T05:36:42.770Z (snapshot end); rows overlap only where the coordinator waited, and are not summed |
+<!-- task-entry-end: 2026-11-25T00:03:00-05:00__frontier-dump__alpoge-rh-updates -->
+
 <!-- task-entry-begin: 2026-11-21T21:22:13-05:00__session__gamma-kernel-correction -->
 ## 2026-11-21T21:22:13-05:00__session__gamma-kernel-correction
 
