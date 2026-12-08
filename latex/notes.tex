@@ -9991,8 +9991,10 @@ $\rho=\tfrac12+111.029535543\ldots i$ (the $34$th zero), they amount to
 Conrey and Li normalize $\xi=s(s-1)\Lambda$, which multiplies the first
 value by four, giving $-5.38910050718\cdot10^{-69}$; there is no complex
 conjugation in the product. An evaluation at $65$ significant digits
-with the \texttt{mpmath} library, recorded in the research record of
-this repository, reproduces both values and signs; it is a
+with the \texttt{mpmath} library, retained in a dated research package
+listed in the
+\href{https://github.com/tdupu/riemann-public/blob/main/ai/ai-usage.md}{provenance record},
+reproduces both values and signs; it is a
 high-precision evaluation, not an interval-certified one. These
 witnesses refute the specific positivity conditions, not de Branges
 theory, not the identity of Suzuki discussed in
@@ -12474,6 +12476,65 @@ source audit are retained in dated packages recorded in the
 No human verification or mathematical
 acceptance is established by these agent checks.
 
+\subsection{Revisions from 17 October to 8 December 2026}
+The later revisions are listed by date, with the models named in the
+provenance record.\footnote{The mathematical text of these notes was settled by 1~November 2026,
+apart from the correction of 20~November listed below. On 20~November
+2026 Alp\"oge announced a Lean proof of the Riemann hypothesis
+\cite{AlpogeRemark2026}; these notes were written before that
+announcement and do not discuss it. The revisions made after it are
+small: the correction of one definition, a new title, the removal of
+local file paths, and on 8~December an update of this section, of the
+formalization section and of the token appendix to the provenance
+records, with no change to the mathematics.}
+\begin{itemize}
+\item \emph{17 October.} An OpenAI \nolinkurl{gpt-6-astra} agent at
+\nolinkurl{ultra} effort, run through \nolinkurl{frontier-dump} in the
+Codex desktop harness, investigated the axioms of positive weight and
+proved the obstruction now stated as
+Proposition~\ref{prop:weighted-algebra-obstruction}. A
+\nolinkurl{gpt-6-sol} agent at \nolinkurl{xhigh} effort in the same
+harness then restricted the internal axioms to weight zero and inserted
+the proposition
+\cite{OpenAIGPT6Astra,OpenAIGPT6Sol,OpenAICodex}.
+\item \emph{31 October.} Claude Opus~5.5 in Claude Code~2.1.314
+and~2.1.316 checked each recorded correction against the text and
+added the paragraph after
+Proposition~\ref{prop:weighted-algebra-obstruction}. With research
+reports by Claude Fable~5.1 and Claude Opus~5.5 on the source
+category, on conditional dynamical cohomology, and on the absence of a
+functorial definition, it reorganized the axioms around compactified
+schemes and the Deninger structures of
+Definitions~\ref{def:weil-cohomology} and~\ref{def:deninger-theory},
+and added Table~\ref{tab:dyn-realizations}, with one Claude
+Sonnet~5.5 subagent on the Lean side of the reorganization. The same
+day it ran Lean rounds 6--64
+\cite{AnthropicClaudeOpus,AnthropicClaudeFable,AnthropicClaudeSonnet,%
+AnthropicClaudeCode}.
+\item \emph{1 November.} A \nolinkurl{gpt-6-sol} agent at
+\nolinkurl{xhigh} effort in the Codex desktop harness replaced the
+target category of a Deninger theory by $\Den^\natural$ and proved
+Proposition~\ref{prop:den-disjoint-obstruction}. A
+\nolinkurl{gpt-6-luna} agent at \nolinkurl{medium} effort checked the
+final proposition \cite{OpenAIGPT6Sol,OpenAIGPT6Luna,OpenAICodex}.
+\item \emph{20 November.} Claude Opus~5.5 in the Claude Code desktop
+application ran Lean rounds 65--81, surveyed and checked the black
+boxes of Section~\ref{sec:lean}, and ran an independent fidelity review
+after each group of rounds. One review found that
+Definition~\ref{def:regdet} did not fix the domain of continuation;
+on the author's instruction the definition now requires a half-plane.
+\item \emph{21 November and 1 December.} Claude Opus~5.5 in Claude
+Code~2.1.330 retitled the notes for publication. In Claude
+Code~2.1.331 it removed local file paths from this section and the
+bibliography.
+\item \emph{8 December.} Claude Opus~5.5 in the Claude Code desktop
+application updated Section~\ref{sec:lean}, this subsection, and
+Appendix~\ref{app:tokens} to the state of the records. It also
+replaced references to a local repository with links to the public
+one.
+\end{itemize}
+None of these revisions was reviewed by a human.
+
 \subsection{Proofreading and adversarial review}
 The Opus drafting passes and Opus or Fable reviewer passes of
 25--26~September~2026 used the harnesses stated above. Reviews caught
@@ -12525,6 +12586,12 @@ and the method comparisons recorded in Subsection~\ref{subsec:provenance}.
 \item The later cochain comparison was harvested into
 Section~\ref{sec:kunneth}, with the corrections described under
 ``Proofreading and adversarial review.''
+\item The internal axioms were restricted to weight zero after
+Proposition~\ref{prop:weighted-algebra-obstruction} showed that the
+positive-weight unital package has no nonzero model, and
+Definition~\ref{def:regdet} was made to fix its domain of
+continuation. Neither change affects Theorem~\ref{thm:A}, which is
+stated in weight zero and uses \ref{ax:AW2} in the divisor form.
 \end{itemize}
 These drafting and research contributions were produced by the Opus,
 Fable, and Codex passes dated and identified above. Their proofs and the
@@ -12977,8 +13044,12 @@ The source audit is retained in a dated report (recorded in the
 \href{https://github.com/tdupu/riemann-public/blob/main/ai/ai-usage.md}{provenance record}).
 
 \subsection{Formalization}\label{sec:lean}
-The Lean formalization was written on 25--26~September~2026 by Claude
-Opus~5.5 in Claude Code~2.1.282. It uses Lean~4.34.1
+The Lean formalization was written in three periods, all by Claude
+Opus~5.5 in Claude Code: rounds 1--5 on 25--26~September~2026 (Claude
+Code~2.1.282), rounds 6--64 on 31~October~2026, and rounds 65--81 on
+20~November~2026. On 1~November~2026 an OpenAI GPT-6 Sol agent in the
+Codex desktop harness generalized the morphisms of Deninger structures
+across dimensions and units. It uses Lean~4.34.1
 \cite[pp.~625--635]{Moura2021lean} and mathlib at tag
 \nolinkurl{v4.34.1}
 \cite[\href{https://github.com/leanprover-community/mathlib4}
@@ -12989,19 +13060,45 @@ The finite-dimensional reductions and their proof checking do not
 construct the arithmetic cohomology or discharge the analytic inputs.
 Machine checking is not human review of the formalization choices.
 
-The \texttt{lean/} directory of this repository contains a Lean~4
-formalization (Lean~4.34.1 with Mathlib~v4.34.1) of the statements
-listed below, by claim identifier; the tree contains no
-\texttt{axiom} declaration and no \texttt{sorry}, so every declaration
-in it depends only on the standard axioms \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}; the script
-\texttt{lean/scripts/PrintAxioms.lean} prints the axioms of $202$
-declarations, among them every theorem named in the table below
-(definitions such as \texttt{completedXi} and \texttt{dirichletDatum}
-are not among the $202$).
- The formal
+The Lean~4 formalization (Lean~4.34.1 with Mathlib~v4.34.1) is in
+136~modules of the \texttt{lean/} directory of the public repository
+of these notes, \ghlink{Dupuy2026riemannpublic}{tdupu/riemann-public}. The tree contains no \texttt{axiom} declaration and no
+\texttt{sorry}. Its axiom script, \texttt{PrintAxioms.lean} in the
+folder \texttt{lean/\allowbreak scripts}, prints the axioms of
+$1{,}708$ declarations, among them every theorem
+named in the table below, and in the recorded run after round~81 each
+of them depends on at most the standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The formal
 statements are conditional in the same way as the text: they take the
 axioms as hypotheses and never assert the Riemann hypothesis.
+
+Some results also depend on published theorems that are missing from
+Mathlib at this version. Each such theorem is stated as a proposition
+(a \emph{black box}) and enters a result as an explicit hypothesis, so
+the dependence is visible in the type of the result and is not an
+\texttt{axiom}. A result that uses a black box is conditional on it.
+The black boxes are the following; the label B5 was not used.
+\begin{itemize}
+\item B1 (\texttt{HeckePackage}): Hecke's theorem for $\Lambda_K$, that
+is, holomorphy on $\C\setminus\{0,1\}$, the functional equation, the
+Euler product on $\Re s>1$, and an order-one growth bound for $\xi_K$.
+\item B2$'$ (\texttt{WeilConjectures}): Deligne's theorem on the
+Frobenius eigenvalues of a smooth projective variety over a finite
+field, with the Lefschetz point count.
+\item B3 (\texttt{HadamardOrderOne}) and B3$'$
+(\texttt{HadamardOrderOneLU}): Hadamard factorization of entire
+functions of order at most one; B3$'$ is its locally uniform form.
+\item B4 (\texttt{StirlingBox}) and its sectorial form B4$'$
+(\texttt{LogGammaStirling}): Stirling's formula for $\Gamma$; B4 has no
+consumers.
+\item B6 (\texttt{RiemannVonMangoldt}): the Riemann--von~Mangoldt
+formula for the number of zeros of $\zeta$ up to height $T$.
+\end{itemize}
+A proof of each black box exists in Lean at another Mathlib version.
+Each was kernel-checked at its source version except B2$'$, whose
+statement was compared with the source but which was not
+kernel-checked here. Results that use none of the black boxes are unconditional
+apart from the hypotheses they state.
 
 The central formal fact is an equivalence about the structure
 \[
@@ -13317,17 +13414,25 @@ conventions differ from the text in one point that is proved harmless:
 Mathlib's inner product is linear in the second argument, and the
 formal statements use the form $h(u,v)=\langle v,u\rangle$, for which
 identity \eqref{eq:inf-pol} with real $j$ is equivalent in either
-convention. The remaining formal obligations are the regularized
-determinants and AW-det, the continuation of $\Lambda_K$ in Mathlib,
-parts~\ref{item:A-hecke}--\ref{item:A-artin} of Theorem~\ref{thm:A},
-the Hilbert realization \ref{ax:AW5}, Proposition~\ref{prop:R4}, the
-full suspension of Section~\ref{subsec:suspension}, and the
-determinant and trace-formula statements of
-Sections~\ref{subsec:det-normalization} and~\ref{subsec:trace-axiom}.
- The file
-\texttt{lean/README.md} records, for each declaration, the
-correspondence with the statement it formalizes, and the script
+convention.
+
+The table lists the claims formalized by the rounds of September and
+October. After those rounds the remaining formal obligations were the
+regularized determinants and AW-det, the continuation of $\Lambda_K$
+in Mathlib, parts~\ref{item:A-hecke}--\ref{item:A-artin} of
+Theorem~\ref{thm:A}, the Hilbert realization \ref{ax:AW5},
+Proposition~\ref{prop:R4}, the full suspension of
+Section~\ref{subsec:suspension}, and the determinant and trace-formula
+statements of Sections~\ref{subsec:det-normalization}
+and~\ref{subsec:trace-axiom}. Rounds 65--81 addressed some of these
+and further statements of these notes, several of them conditionally
+on the black boxes above; they are not entered in the table. The file
+\texttt{lean/README.md} of the public repository records, for each
+declaration, the statement it formalizes, its fidelity notes, and the
+black boxes it uses, and the script
 \texttt{lean/scripts/PrintTypes.lean} prints its full type.
+Independent agent reviews compared each round of 65--81 with the
+statements of these notes; they are not human reviews.
 
 \appendix
 \section{Token accounting}\label{app:tokens}
@@ -13352,6 +13457,17 @@ recovered. Approximation signs distinguish budget estimates from
 retained aggregate counters; neither is a complete project total.
 The model identifiers and harness versions are given in
 Section~\ref{sec:ai}.
+
+The last six rows, from 15~October to 1~December~2026, are measured
+from the session logs, summed by message, and valued at the
+provider rates recorded with each task: an OpenAI Enterprise
+token-based Standard rate for the Codex rows and the Anthropic list
+rates for the Claude Code rows. They are token charges only, not
+amounts billed. Together they record 1,899,349,874 tokens, and their
+valuations sum to USD~720.36. The rows are lower bounds: some record
+keeping and closing turns were not measured, and the revision of
+8~December~2026 is not included. The 31~October row excludes one
+unrelated task of that day.
 
 {\small
 \begin{longtable}{@{}p{0.32\textwidth}p{0.24\textwidth}
@@ -13409,6 +13525,21 @@ Other primary-agent work and 11 September research & Models as
 disclosed in Section~\ref{sec:ai} & not recorded & not recorded\\
 14 October revision and reviews & GPT-6 family; requested Astra,
 Sol, and Luna; Codex desktop & not exposed & not computed\\
+15--17 October research packages, revision, and weight-zero repair &
+GPT-6 Astra, Sol, Luna, and 6.1 Sol; Codex desktop & 263,607,039 measured &
+210.63 Standard; 421.27 Fast\\
+31 October reorganization, research, and Lean rounds 6--64 &
+Opus 5.5, Fable 5.1, Sonnet 5.5; Claude Code & 1,140,309,071 measured
+& 348.26\\
+1 November $\Den^\natural$ repair & GPT-6 Sol and Luna; Codex desktop
+& 16,936,024 measured & 4.19 Standard\\
+20 November Lean rounds 65--81, reviews, and
+Definition~\ref{def:regdet} & Opus 5.5; Claude Code & 458,669,755
+measured & 148.61\\
+21 November publication & Opus 5.5; Claude Code & 15,459,393 measured
+& 6.64\\
+1 December path removal & Opus 5.5; Claude Code & 4,368,592 measured &
+2.02\\
 \end{longtable}
 }
 
